@@ -151,7 +151,7 @@ Several examples are also slow, so fixing these helps both runs. For example, `2
 
 `aoc -e` ran 50 days with at least one failing example variant. Three of those are simply the missing modules (`2018/24`, `2021/23`, `2021/25`), leaving **47 implemented days with example failures**.
 
-This section only covers implemented days. Days with no example data are listed separately below.
+This section only covers implemented days.
 
 ### 2015
 
@@ -254,14 +254,3 @@ This section only covers implemented days. Days with no example data are listed 
 | Day | Failing examples | Observed | Likely adaptation |
 | --- | --- | --- | --- |
 | [2025/12](2025/12.py) | 1 | Part A `0` instead of `2` | The fitting check only handles the simple 3×3-block case |
-
-## Days with no example data
-
-The following days have no `aoc -e` coverage, so their example compatibility is unknown:
-
-- 2015/16, 2015/20, 2015/21, 2015/22
-- 2016/25
-- 2017/23
-- 2019/02, 2019/11, 2019/13, 2019/15, 2019/17, 2019/19, 2019/21, 2019/22, 2019/23, 2019/25
-
-`2018/21` and `2021/24` also have no example data, but both are missing implementations.
