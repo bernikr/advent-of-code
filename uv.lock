@@ -155,29 +155,29 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "advent-of-code-data", specifier = ">=2.1.1" },
+    { name = "advent-of-code-data", specifier = ">=2.2.1" },
     { name = "bernikr-advent-of-code", specifier = ">=0.1.0" },
-    { name = "cpmpy", specifier = ">=0.9.28" },
-    { name = "frozendict", specifier = ">=2.4.7" },
-    { name = "more-itertools", specifier = ">=10.8.0" },
-    { name = "networkx", specifier = ">=3.6.1" },
-    { name = "numpy", specifier = ">=2.3.5" },
-    { name = "portion", specifier = ">=2.6.1" },
-    { name = "regex", specifier = ">=2025.11.3" },
-    { name = "scipy", specifier = ">=1.16.3" },
-    { name = "setuptools", specifier = ">=80.9.0" },
-    { name = "shapely", specifier = ">=2.1.2" },
+    { name = "cpmpy", specifier = ">=1.1.1" },
+    { name = "frozendict", specifier = ">=2.5.1" },
+    { name = "more-itertools", specifier = ">=11.2.1" },
+    { name = "networkx", specifier = ">=3.7" },
+    { name = "numpy", specifier = ">=2.5.5" },
+    { name = "portion", specifier = ">=2.6.3" },
+    { name = "regex", specifier = ">=2026.11.30" },
+    { name = "scipy", specifier = ">=1.18.1" },
+    { name = "setuptools", specifier = ">=84.2.1" },
+    { name = "shapely", specifier = ">=2.2.0" },
     { name = "sympy", specifier = ">=1.14.0" },
-    { name = "tqdm", specifier = ">=4.67.1" },
+    { name = "tqdm", specifier = ">=4.70.1" },
 ]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "mypy", specifier = ">=1.19.1" },
-    { name = "ruff", specifier = ">=0.14.9" },
-    { name = "types-networkx", specifier = ">=3.6.1.20251212" },
-    { name = "types-shapely", specifier = ">=2.1.0.20250917" },
-    { name = "types-tqdm", specifier = ">=4.67.0.20250809" },
+    { name = "mypy", specifier = ">=2.4.1" },
+    { name = "ruff", specifier = ">=0.17.6" },
+    { name = "types-networkx", specifier = ">=3.6.1.20261126" },
+    { name = "types-shapely", specifier = ">=2.2.0.20261122" },
+    { name = "types-tqdm", specifier = ">=4.70.0.20261201" },
 ]
 
 [[package]]

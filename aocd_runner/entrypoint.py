@@ -14,12 +14,14 @@ def no_output() -> Generator[None]:
     sys.stdout = io.StringIO()
     save_stderr = sys.stderr
     sys.stderr = io.StringIO()
-    yield
-    sys.stdout = save_stdout
-    sys.stderr = save_stderr
+    try:
+        yield
+    finally:
+        sys.stdout = save_stdout
+        sys.stderr = save_stderr
 
 
-def solve(year: int, day: int, data: str) -> tuple[str | int | None, str | int | None]:  # noqa: C901
+def solve(year: int, day: int, data: str) -> tuple[str | int | None, str | int | None]:  # ruff: ignore[complex-structure]
     with no_output():
         mod_name = f"{year}.{day:02}"
         mod = importlib.import_module(mod_name)
@@ -29,12 +31,12 @@ def solve(year: int, day: int, data: str) -> tuple[str | int | None, str | int |
             and inspect.signature(mod.solve).parameters.get("extra") is None
         ):
             try:
-                a = mod.solve(data, True)  # noqa: FBT003
-            except:  # noqa: E722
+                a = mod.solve(data, True)  # ruff: ignore[boolean-positional-value-in-call]
+            except:  # ruff: ignore[bare-except]
                 a = None
             try:
-                b = mod.solve(data, False)  # noqa: FBT003
-            except:  # noqa: E722
+                b = mod.solve(data, False)  # ruff: ignore[boolean-positional-value-in-call]
+            except:  # ruff: ignore[bare-except]
                 b = None
             return a, b
         if (
@@ -48,7 +50,7 @@ def solve(year: int, day: int, data: str) -> tuple[str | int | None, str | int |
                     sol[part - 1] = solution
                     if all(sol):
                         break
-            except:  # noqa: E722, S110
+            except:  # ruff: ignore[bare-except, try-except-pass]
                 pass
             return tuple(sol)  # type: ignore[return-value]
         if len(inspect.signature(mod.solve).parameters) == 1:
@@ -58,7 +60,7 @@ def solve(year: int, day: int, data: str) -> tuple[str | int | None, str | int |
                     sol[part - 1] = solution
                     if all(sol):
                         break
-            except:  # noqa: E722, S110
+            except:  # ruff: ignore[bare-except, try-except-pass]
                 pass
             return tuple(sol)  # type: ignore[return-value]
 

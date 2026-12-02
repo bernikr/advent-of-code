@@ -19,7 +19,7 @@ def aocd_run_solver(
     only_example: int = 0,
     skip_examples: bool = False,
 ) -> None:
-    from aocd import puzzle  # noqa: PLC0415
+    from aocd import puzzle  # ruff: ignore[import-outside-top-level]
 
     if not skip_examples:
         run_examples(solve, puzzle, only_example=only_example)
