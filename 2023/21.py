@@ -18,7 +18,7 @@ def solve(inp, part1):
             front = {p + d for p in front for d in dirs4 if p + d not in walls and p + d not in seen}
         return count
     else:
-        n, _ = Vec(1, 1) + map(max, zip(*mapp))
+        n, _ = Vec(1, 1) + Vec(map(max, zip(*mapp)))
         steps = 26501365
         x, r = steps // n, steps % n  # repeats and remainder
 
