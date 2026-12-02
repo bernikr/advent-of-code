@@ -17,4 +17,4 @@ def distance(a: str, b: str) -> int:
 
 
 if __name__ == "__main__":
-    aocd_run_solver(solve, skip_examples=True)
+    aocd_run_solver(solve)
