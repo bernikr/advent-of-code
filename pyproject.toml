@@ -1,11 +1,11 @@
 [project]
-name = "advent-of-code"
+name = "bernikr-advent-of-code"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "advent-of-code>=0.1.0",
+    "bernikr-advent-of-code>=0.1.0",
     "frozendict>=2.4.7",
     "tqdm>=4.67.1",
     "sympy>=1.14.0",

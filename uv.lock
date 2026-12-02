@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.13"
 resolution-markers = [
     "python_full_version >= '3.15' and sys_platform == 'win32'",
@@ -20,62 +20,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/1f/1d/58e2b5a6e4d703ccb2a029943d665974cb3d5a4fb2b3e3675dd03a9df10e/absl_py-2.5.1.tar.gz", hash = "sha256:286e71c82c1a38e75bbcf185f9b37d0305ad7786535107cb49bf4df9ff2e1f95", size = 118387, upload-time = "2026-10-09T08:38:58.037Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b3/7d/01e62f59e4166af1be6238d9f2b7f3453630c51b8044b412d05b5606532a/absl_py-2.5.1-py3-none-any.whl", hash = "sha256:721200f2f0e9960f2ca9dc3a2a706b201f5f75d812c158f059cbbe29eeafbdb8", size = 137673, upload-time = "2026-10-09T08:38:56.629Z" },
-]
-
-[[package]]
-name = "advent-of-code"
-version = "0.1.0"
-source = { editable = "." }
-dependencies = [
-    { name = "advent-of-code-data" },
-    { name = "cpmpy" },
-    { name = "frozendict" },
-    { name = "more-itertools" },
-    { name = "networkx" },
-    { name = "numpy" },
-    { name = "portion" },
-    { name = "regex" },
-    { name = "scipy" },
-    { name = "setuptools" },
-    { name = "shapely" },
-    { name = "sympy" },
-    { name = "tqdm" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "mypy" },
-    { name = "ruff" },
-    { name = "types-networkx" },
-    { name = "types-shapely" },
-    { name = "types-tqdm" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "advent-of-code", specifier = ">=0.1.0" },
-    { name = "advent-of-code-data", specifier = ">=2.1.1" },
-    { name = "cpmpy", specifier = ">=0.9.28" },
-    { name = "frozendict", specifier = ">=2.4.7" },
-    { name = "more-itertools", specifier = ">=10.8.0" },
-    { name = "networkx", specifier = ">=3.6.1" },
-    { name = "numpy", specifier = ">=2.3.5" },
-    { name = "portion", specifier = ">=2.6.1" },
-    { name = "regex", specifier = ">=2025.11.3" },
-    { name = "scipy", specifier = ">=1.16.3" },
-    { name = "setuptools", specifier = ">=80.9.0" },
-    { name = "shapely", specifier = ">=2.1.2" },
-    { name = "sympy", specifier = ">=1.14.0" },
-    { name = "tqdm", specifier = ">=4.67.1" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "mypy", specifier = ">=1.19.1" },
-    { name = "ruff", specifier = ">=0.14.9" },
-    { name = "types-networkx", specifier = ">=3.6.1.20251212" },
-    { name = "types-shapely", specifier = ">=2.1.0.20250917" },
-    { name = "types-tqdm", specifier = ">=4.67.0.20250809" },
 ]
 
 [[package]]
@@ -178,6 +122,62 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/43/65/318323f98dbee45d42dff61d8f047181bc6f2268a9068cfad035a46be5af/beautifulsoup4-4.15.0.tar.gz", hash = "sha256:288e3ca7d54b06f2ac191970bc275c1939cb46d450b255bf6718b04aa37ab4f7", size = 632571, upload-time = "2026-06-07T16:44:20.453Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/88/c6/92fcd42f1ba33e1184263f25bfabf3d27c383410470f169e4b8163bf9c17/beautifulsoup4-4.15.0-py3-none-any.whl", hash = "sha256:d6f88de62e1d4e38ecb1077eb9724cd0eff29d2a08ca16a401e9b9e93f117cf9", size = 109924, upload-time = "2026-06-07T16:44:21.566Z" },
+]
+
+[[package]]
+name = "bernikr-advent-of-code"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "advent-of-code-data" },
+    { name = "cpmpy" },
+    { name = "frozendict" },
+    { name = "more-itertools" },
+    { name = "networkx" },
+    { name = "numpy" },
+    { name = "portion" },
+    { name = "regex" },
+    { name = "scipy" },
+    { name = "setuptools" },
+    { name = "shapely" },
+    { name = "sympy" },
+    { name = "tqdm" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "mypy" },
+    { name = "ruff" },
+    { name = "types-networkx" },
+    { name = "types-shapely" },
+    { name = "types-tqdm" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "advent-of-code-data", specifier = ">=2.1.1" },
+    { name = "bernikr-advent-of-code", specifier = ">=0.1.0" },
+    { name = "cpmpy", specifier = ">=0.9.28" },
+    { name = "frozendict", specifier = ">=2.4.7" },
+    { name = "more-itertools", specifier = ">=10.8.0" },
+    { name = "networkx", specifier = ">=3.6.1" },
+    { name = "numpy", specifier = ">=2.3.5" },
+    { name = "portion", specifier = ">=2.6.1" },
+    { name = "regex", specifier = ">=2025.11.3" },
+    { name = "scipy", specifier = ">=1.16.3" },
+    { name = "setuptools", specifier = ">=80.9.0" },
+    { name = "shapely", specifier = ">=2.1.2" },
+    { name = "sympy", specifier = ">=1.14.0" },
+    { name = "tqdm", specifier = ">=4.67.1" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "mypy", specifier = ">=1.19.1" },
+    { name = "ruff", specifier = ">=0.14.9" },
+    { name = "types-networkx", specifier = ">=3.6.1.20251212" },
+    { name = "types-shapely", specifier = ">=2.1.0.20250917" },
+    { name = "types-tqdm", specifier = ">=4.67.0.20250809" },
 ]
 
 [[package]]
