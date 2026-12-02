@@ -18,7 +18,7 @@ def calculate_checksum_for_disk(inp, l):
     return checksum(next(s for s in generate_dragon_curve(inp) if len(s) >= l)[0:l])
 
 
-def solve(inp: str, extra: dict[str, Any] = NO_EXTRA) -> Iterable[tuple[int, int | str]]:
+def solve(inp: str, extra=NO_EXTRA):
     yield 1, calculate_checksum_for_disk(inp, extra.get("disk_length", 272))
     yield 2, calculate_checksum_for_disk(inp, extra.get("disk_length", 35651584))
 
