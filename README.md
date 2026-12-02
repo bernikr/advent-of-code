@@ -5,9 +5,9 @@ Status snapshot for this repository, based on:
 - `aoc -t 120` — full solver run with a 120 second timeout.
 - `aoc -e` — example run with a 60 second timeout per example.
 
-Snapshot date: 2026-12-02. `2016/16` was re-checked after the original snapshot and is confirmed solved.
+Snapshot date: 2026-12-02.
 
-A day counts as **solved** when both parts are accepted, or when the day is a one-part final day and part A is accepted. The original full run predates commit `1474690` (`2016 16 fix`); a follow-up run after that commit passes both parts, and `aoc -e` passes both examples.
+A day counts as **solved** when both parts are accepted, or when the day is a one-part final day and part A is accepted.
 
 ## At a glance
 
@@ -45,7 +45,7 @@ The 264 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 ### Complete years
 
 - **2015** — 25/25
-- **2016** — 25/25 (verified after the `2016/16` fix)
+- **2016** — 25/25
 - **2017** — 25/25
 - **2024** — 25/25
 - **2025** — 12/12
@@ -265,12 +265,3 @@ The following days have no `aoc -e` coverage, so their example compatibility is 
 - 2019/02, 2019/11, 2019/13, 2019/15, 2019/17, 2019/19, 2019/21, 2019/22, 2019/23, 2019/25
 
 `2018/21` and `2021/24` also have no example data, but both are missing implementations.
-
-## Suggested order
-
-1. Finish the five missing days: `2018/21`, `2018/24`, `2021/23`, `2021/24`, `2021/25`.
-2. Complete the two unknown part B answers: `2018/22` and `2018/23`.
-3. Replace the `2019/22` part B placeholder and make `2020/21` deterministic.
-4. Attack the four timeouts: `2018/19`, `2021/22`, `2022/16`, `2023/23`.
-5. Work down the 10 s+ optimization list, starting with `2024/24`, `2018/15`, `2019/20`, and `2022/15`.
-6. Fix example assumptions, prioritizing days that also have real-solution problems (`2018/19`, `2018/22`, `2018/23`) and the low-effort hardcoded cases (`2019/04`, `2019/12`, `2019/24`, `2020/09`, `2020/20`, `2022/15`, `2023/11`, `2023/21`, `2024/24`).
