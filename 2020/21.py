@@ -15,7 +15,7 @@ def part1(a):
     allergen_ingredients = set(itertools.chain.from_iterable(get_possible_ingredients(a).values()))
     return sum(len(i.difference(allergen_ingredients)) for i, _ in a)
 
-
+# TODO: this is non-deterministic and only works sometimes
 def part2(a):
     ingredients = {}
     for allergen, possible_ingredients in sorted(get_possible_ingredients(a).items(), key=lambda x: len(x[1])):

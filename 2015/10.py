@@ -1,5 +1,8 @@
+from aocd_runner import NO_EXTRA, aocd_run_solver
+
+
 def look_and_say(s):
-    out = ''
+    out = ""
     char = s[0]
     count = 1
     for c in s[1:]:
@@ -19,11 +22,13 @@ def solve(inp, part1):
     return len(inp)
 
 
-if __name__ == '__main__':
-    from aocd import data, submit, AocdError
+def solve(inp: str, extra=NO_EXTRA):
+    for i in range(50):
+        if i == extra.get("iterations", 40):
+            yield 1, len(inp)
+        inp = look_and_say(inp)
+    yield 2, len(inp)
 
-    try:
-        submit(solve(data, True), part="a")
-        submit(solve(data, False), part="b")
-    except AocdError as e:
-        print(e)
+
+if __name__ == "__main__":
+    aocd_run_solver(solve)

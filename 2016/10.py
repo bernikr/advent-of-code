@@ -1,9 +1,14 @@
 import operator
 import re
 from collections import defaultdict
+from collections.abc import Iterable
 from functools import reduce
+from typing import Any
+
+from aocd_runner import NO_EXTRA, aocd_run_solver
 
 p1 = ""
+limits = ()
 
 
 class Bot:
@@ -25,7 +30,7 @@ class Bot:
             low = min(self.saved_num, i)
 
             # part1
-            if (high, low) == (61, 17):
+            if (high, low) == limits:
                 global p1
                 p1 = self.id
 
@@ -35,31 +40,26 @@ class Bot:
 
 def simulate(a):
     bots = defaultdict(list)
-    for b in a['rules']:
+    for b in a["rules"]:
         bots[b[0]] = Bot(*b, bots)
-    for v, id in a['input']:
+    for v, id in a["input"]:
         bots[id].append(int(v))
 
     # part2
-    return reduce(operator.mul, [bots['output {}'.format(i)][0] for i in range(3)])
+    return reduce(operator.mul, [bots[f"output {i}"][0] for i in range(3)])
 
 
-def solve(inp, part1):
-    inp = {"rules": re.findall(r"^(\w+ \d+) gives low to (\w+ \d+) and high to (\w+ \d+)$", inp, re.MULTILINE),
-           "input": re.findall(r"^value (\d+) goes to (\w+ \d+)$", inp, re.MULTILINE)}
+def solve(inp: str, extra: dict[str, Any] = NO_EXTRA) -> Iterable[tuple[int, int | str]]:
+    inp = {
+        "rules": re.findall(r"^(\w+ \d+) gives low to (\w+ \d+) and high to (\w+ \d+)$", inp, re.MULTILINE),
+        "input": re.findall(r"^value (\d+) goes to (\w+ \d+)$", inp, re.MULTILINE),
+    }
+    global limits
+    limits = (extra.get("chip1", 61), extra.get("chip2", 17))
     p2 = simulate(inp)
-    if part1:
-        global p1
-        return p1[4:]
-    else:
-        return p2
+    yield 1, p1[4:]
+    yield 2, p2
 
 
-if __name__ == '__main__':
-    from aocd import data, submit, AocdError
-
-    try:
-        submit(solve(data, True), part="a")
-        submit(solve(data, False), part="b")
-    except AocdError as e:
-        print(e)
+if __name__ == "__main__":
+    aocd_run_solver(solve)

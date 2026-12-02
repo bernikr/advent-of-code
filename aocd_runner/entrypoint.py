@@ -3,9 +3,16 @@ import importlib
 import inspect
 import io
 import json
+import multiprocessing
 import os
 import sys
 from collections.abc import Generator
+
+# Python 3.14 defaults to the forkserver start method on Linux. aocd's runner passes
+# per-example extras through os.environ, but a forkserver keeps the environment from
+# when it was first started, so later examples would see stale extras. Forking keeps
+# later environment changes visible in the child.
+multiprocessing.set_start_method("fork", force=True)
 
 
 @contextlib.contextmanager
