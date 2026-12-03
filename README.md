@@ -22,6 +22,9 @@ the two runs that hit the 120 s timeout. The example run covered 599 variants
 across 247 days and reported 1539.81 s, including 18 runs that hit the 60 s
 timeout.
 
+Days whose solutions changed after the full run were rerun individually; only
+those days' results below were updated.
+
 A day counts as **solved** when both parts are accepted, or when the day is a one-part final day and part A is accepted.
 
 ## At a glance
@@ -36,7 +39,7 @@ A day counts as **solved** when both parts are accepted, or when the day is a on
 | — Part B unknown / unimplemented | 2 |
 | — Part B placeholder | 1 |
 | — Part B flaky | 1 |
-| Implemented days with a failing example | 47 |
+| Implemented days with a failing example | 42 |
 
 The 265 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), and the 3 released days of 2026.
 
@@ -98,7 +101,7 @@ The 265 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 
 ## Optimization backlog
 
-Times come from the full run on the benchmark machine above. A day at 120 s or more did not finish before the runner timeout, so its real runtime is unknown. Roughly 0.10 s is process startup overhead, so these times should be compared relatively.
+Times come from the last full run on the benchmark machine above; days changed since then were rerun individually. A day at 120 s or more did not finish before the runner timeout, so its real runtime is unknown. Roughly 0.10 s is process startup overhead, so these times should be compared relatively.
 
 ### Critical: did not finish
 
@@ -113,7 +116,7 @@ Times come from the full run on the benchmark machine above. A day at 120 s or m
 | --- | --- | ---: |
 | [2023/23](2023/23.py) | A Long Walk | 112.41 s |
 | [2019/20](2019/20.py) | Donut Maze | 41.88 s |
-| [2024/24](2024/24.py) | Crossed Wires | 37.42 s |
+| [2024/24](2024/24.py) | Crossed Wires | 34.26 s |
 
 `2023/23` finishes only 7.6 s before the 120 s timeout.
 
@@ -153,7 +156,7 @@ Several examples are also slow, so fixing these helps both runs. The seven
 
 ## Example compatibility
 
-`aoc -e` ran 50 days with at least one failing example variant. Three of those are simply the missing modules (`2018/24`, `2021/23`, `2021/25`), leaving **47 implemented days with example failures**.
+`aoc -e` ran 45 days with at least one failing example variant. Three of those are simply the missing modules (`2018/24`, `2021/23`, `2021/25`), leaving **42 implemented days with example failures**.
 
 This section only covers implemented days.
 
@@ -240,18 +243,13 @@ This section only covers implemented days.
 
 | Day | Failing examples | Observed | Likely adaptation |
 | --- | --- | --- | --- |
-| [2023/04](2023/04.py) | 1 | Part A `12` instead of `13`; part B `26` instead of `30` | Card header parsing assumes the padded full-input format |
-| [2023/10](2023/10.py) | 6 | Entry point returned no answers; examples 1–5 pass | Handle the layout used by example 6 |
-| [2023/11](2023/11.py) | 1 | Part B `82000210` instead of `8410`; part A passes | Expansion factor is fixed to 1,000,000; the example uses 10 |
-| [2023/21](2023/21.py) | 1–7 | Part A wrong for example 1; part B returns the real-input result for every example | Step count is fixed to 26,501,365 |
-| [2023/24](2023/24.py) | 1 | Part A `0` instead of `2`; part B passes | Test area 200,000,000,000,000–400,000,000,000,000 is fixed |
+| [2023/21](2023/21.py) | 3–7 | Part B `1648` vs `1594`, `5978` vs `6536`, `185413` vs `167004`, `761540` vs `668697`; example 7 times out | Part B extrapolates an infinite grid, which does not apply to the smaller example step counts |
 
 ### 2024
 
 | Day | Failing examples | Observed | Likely adaptation |
 | --- | --- | --- | --- |
-| [2024/08](2024/08.py) | 2 | Part B `23` instead of `9`; example 1 passes | Review resonant-antinode geometry |
-| [2024/24](2024/24.py) | 3 | Part B `None` instead of `z00,z01,z02,z05` | Input size is fixed to 45 bits; the example uses far fewer |
+| [2024/24](2024/24.py) | 3 | Part B `not supported` instead of `z00,z01,z02,z05` | Input size is fixed to 45 bits; the example uses far fewer |
 
 ### 2025
 
