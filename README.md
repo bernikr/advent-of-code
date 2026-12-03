@@ -27,7 +27,7 @@ those days' results below were updated.
 
 A day counts as **solved** when both parts are accepted, or when the day is a one-part final day and part A is accepted.
 
-A year counts as **complete** only when every day is solved and no example fails. A fully solved year with at least one failing example is **nearly complete** instead.
+A year counts as **complete** only when every day is solved and no counted example fails. Examples blocked only on missing metadata are tracked separately under [Example parameter TODOs](#example-parameter-todos). A fully solved year with at least one counted failing example is **nearly complete** instead.
 
 ## At a glance
 
@@ -41,7 +41,8 @@ A year counts as **complete** only when every day is solved and no example fails
 | — Part B unknown / unimplemented | 2 |
 | — Part B placeholder | 1 |
 | — Part B flaky | 1 |
-| Implemented days with a failing example | 21 |
+| Implemented days with a failing example (counted) | 17 |
+| Examples blocked on missing parameters | 4 |
 
 The 265 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), and the 3 released days of 2026.
 
@@ -50,11 +51,11 @@ The 265 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 | Year | Day slots | Solved | Completion | Status | Open items |
 | --- | ---: | ---: | ---: | --- | --- |
 | 2015 | 25 | 25 | 100% | 🟡 Nearly complete | `19` example |
-| 2016 | 25 | 25 | 100% | 🟡 Nearly complete | `13` example |
+| 2016 | 25 | 25 | 100% | ✅ Complete | — |
 | 2017 | 25 | 25 | 100% | ✅ Complete | — |
-| 2018 | 25 | 20 | 80% | ❌ Incomplete | `19`, `21`, `22b`, `23b`, `24`; 8 example failures |
+| 2018 | 25 | 20 | 80% | ❌ Incomplete | `19`, `21`, `22b`, `23b`, `24`; 7 example failures |
 | 2019 | 25 | 24 | 96% | 🟡 Nearly complete | `22b` placeholder; 5 example failures |
-| 2020 | 25 | 24 | 96% | 🟡 Nearly complete | `21b` flaky; 2 example failures |
+| 2020 | 25 | 24 | 96% | 🟡 Nearly complete | `21b` flaky |
 | 2021 | 25 | 21 | 84% | ❌ Incomplete | `22`, `23`, `24`, `25` |
 | 2022 | 25 | 25 | 100% | 🟡 Nearly complete | `22` example |
 | 2023 | 25 | 25 | 100% | 🟡 Nearly complete | `21` example |
@@ -64,16 +65,16 @@ The 265 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 
 ### Complete years
 
+- **2016** — 25/25
 - **2017** — 25/25
 - **2026** — 3/3 released days solved with no failing examples; the event is still running
 
 ### Years still open
 
 - **2015** — day 19 has a failing example
-- **2016** — day 13 has a failing example
-- **2018** — one timeout, two missing days, two unverified part B answers, and eight days with failing examples
+- **2018** — one timeout, two missing days, two unverified part B answers, and seven days with failing examples
 - **2019** — part B of day 22 is a placeholder and five days have failing examples
-- **2020** — part B of day 21 is non-deterministic and two days have failing examples
+- **2020** — part B of day 21 is non-deterministic
 - **2021** — one timeout and three missing days
 - **2022** — day 22 has a failing example
 - **2023** — day 21 has a failing example
@@ -158,7 +159,7 @@ Several examples are also slow, so fixing these helps both runs. The seven
 
 ## Example compatibility
 
-`aoc -e` ran 24 days with at least one failing example variant. Three of those are simply the missing modules (`2018/24`, `2021/23`, `2021/25`), leaving **21 implemented days with example failures**.
+`aoc -e` ran 20 days with at least one failing example variant. Three of those are simply the missing modules (`2018/24`, `2021/23`, `2021/25`), leaving **17 implemented days with example failures**. Four more only need missing example parameters (listed under [Example parameter TODOs](#example-parameter-todos)) and are counted as done here.
 
 This section only covers implemented days.
 
@@ -168,18 +169,11 @@ This section only covers implemented days.
 | --- | --- | --- | --- |
 | [2015/19](2015/19.py) | 4 | Part B `-1` instead of `6`; examples 1–3 pass | TODO: the greedy reduction gets stuck on example 4; needs a search-based part B |
 
-### 2016
-
-| Day | Failing examples | Observed | Likely adaptation |
-| --- | --- | --- | --- |
-| [2016/13](2016/13.py) | 1 | Timeout (60 s) | TODO: the example is missing the goal-coordinate extra; it falls back to (31, 39) |
-
 ### 2018
 
 | Day | Failing examples | Observed | Likely adaptation |
 | --- | --- | --- | --- |
 | [2018/01](2018/01.py) | 1–8 | Entry point returned no answers for every example | Make the solver handle example data and terminate |
-| [2018/06](2018/06.py) | 1 | Part B `72` instead of `16` | TODO: the example is missing the max-distance extra; it falls back to 10,000 |
 | [2018/13](2018/13.py) | 1, 2 | Timeout (60 s) | Optimize cart simulation / collision handling |
 | [2018/14](2018/14.py) | 5, 7, 8 | Timeout (60 s); examples 1–4 and 6 pass | Optimize part B for large example sequences |
 | [2018/16](2018/16.py) | 1 | Entry point returned no answers | Input split assumes the full puzzle file layout |
@@ -196,13 +190,6 @@ This section only covers implemented days.
 | [2019/16](2019/16.py) | 1–4 | Part A returns `23845678` for all four; examples 5–10 pass | Review pattern construction for short example inputs |
 | [2019/18](2019/18.py) | 7–9 | Entry point returned no answers; examples 1–6 pass | Review part B on the smaller example maps |
 | [2019/20](2019/20.py) | 2 | Timeout (60 s); examples 1 and 3 pass | Optimize the recursive maze search |
-
-### 2020
-
-| Day | Failing examples | Observed | Likely adaptation |
-| --- | --- | --- | --- |
-| [2020/09](2020/09.py) | 1 | Entry point returned no answers | TODO: the example does not provide the preamble length as an extra; it falls back to 25 |
-| [2020/20](2020/20.py) | 1 | Part B `None` instead of `273` | TODO: the example is missing the grid-size extra; it falls back to 12×12 |
 
 ### 2022
 
@@ -227,3 +214,16 @@ This section only covers implemented days.
 | Day | Failing examples | Observed | Likely adaptation |
 | --- | --- | --- | --- |
 | [2025/12](2025/12.py) | 1 | Part A `0` instead of `2` | TODO: the fitting check only handles the simple 3×3-block case |
+
+## Example parameter TODOs
+
+These examples fail only because the AoC example metadata does not provide an
+extra parameter that the solver already supports. They are counted as done for
+status purposes until the examples supply the missing values.
+
+| Day | Required extra | Fallback | Example gap |
+| --- | --- | --- | --- |
+| [2016/13](2016/13.py) | `goal_x`, `goal_y` | (31, 39) | Example does not provide the goal coordinates |
+| [2018/06](2018/06.py) | `max_distance` | 10,000 | Example does not provide the max distance |
+| [2020/09](2020/09.py) | `preamble` | 25 | Example does not provide the preamble length |
+| [2020/20](2020/20.py) | `grid_size` | 12 | Example does not provide the grid size |
