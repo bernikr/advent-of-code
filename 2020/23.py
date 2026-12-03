@@ -1,27 +1,11 @@
-from collections import deque
+from collections.abc import Iterable
 
-
-# too slow for part 2
-def play_queue(starting_arrangement, rounds):
-    max_num = max(starting_arrangement)
-    circle = deque(starting_arrangement)
-    for _ in range(rounds):
-        current = circle.popleft()
-        pickup1 = circle.popleft()
-        pickup2 = circle.popleft()
-        pickup3 = circle.popleft()
-        next_index = next(circle.index((current - i + max_num - 1) % max_num + 1)
-                          for i in range(4) if (current - i + max_num - 1) % max_num + 1 in circle)
-        circle.insert(next_index + 1, pickup1)
-        circle.insert(next_index + 2, pickup2)
-        circle.insert(next_index + 3, pickup3)
-        circle.append(current)
-    return list(circle)
+from aocd_runner import aocd_run_solver
 
 
 def part1(a):
-    res = ''.join(map(str, play_queue(a, 100)))
-    return (res + res).split('1')[1]
+    res = "".join(map(str, play_linked_list(a, 100)))
+    return (res + res).split("1")[1]
 
 
 class Cup:
@@ -68,9 +52,9 @@ def play_linked_list(starting_arrangement, rounds):
     for _ in range(rounds):
         first_pickup_node = current_cup.next
         pickup_nums = [first_pickup_node.n, first_pickup_node.next.n, first_pickup_node.next.next.n]
-        next_num = next(j for j in
-                        ((current_cup.n - i + max_num - 2) % max_num + 1 for i in range(4))
-                        if j not in pickup_nums)
+        next_num = next(
+            j for j in ((current_cup.n - i + max_num - 2) % max_num + 1 for i in range(4)) if j not in pickup_nums
+        )
         next_node = l[next_num]
         # rearange nodes
         current_cup.next = first_pickup_node.next.next.next
@@ -89,16 +73,11 @@ def part2(a):
     return res[i + 1] * res[i + 2]
 
 
-def solve(inp, ispart1):
+def solve(inp: str) -> Iterable[tuple[int, int | str]]:
     inp = list(map(int, inp))
-    return part1(inp) if ispart1 else part2(inp)
+    yield 1, part1(inp)
+    yield 2, part2(inp)
 
 
-if __name__ == '__main__':
-    from aocd import data, submit, AocdError
-
-    try:
-        submit(solve(data, True), part="a")
-        submit(solve(data, False), part="b")
-    except AocdError as e:
-        print(e)
+if __name__ == "__main__":
+    aocd_run_solver(solve)

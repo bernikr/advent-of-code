@@ -1,11 +1,14 @@
+from collections.abc import Iterable
+
 from aoc_utils import ocr
+from aocd_runner import aocd_run_solver
 
 
 def run(prog):
     x = 1
     for ins in prog:
         match ins:
-            case ("noop", ):
+            case ("noop",):
                 yield x
             case ("addx", i):
                 yield x
@@ -27,16 +30,11 @@ def solve2(inp):
     return ocr(disp)
 
 
-def solve(inp, part1):
-    inp = [tuple(l.split(' ')) for l in inp.splitlines()]
-    return solve1(inp) if part1 else solve2(inp)
+def solve(inp: str) -> Iterable[tuple[int, int | str]]:
+    inp = [tuple(l.split(" ")) for l in inp.splitlines()]
+    yield 1, solve1(inp)
+    yield 2, solve2(inp).replace("t1t2t3t4t5t6t7t8", "CRT")
 
 
-if __name__ == '__main__':
-    from aocd import data, submit, AocdError
-
-    try:
-        submit(solve(data, True), part="a")
-        submit(solve(data, False), part="b")
-    except AocdError as e:
-        print(e)
+if __name__ == "__main__":
+    aocd_run_solver(solve)

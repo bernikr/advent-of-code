@@ -1,14 +1,13 @@
+from collections.abc import Iterable
 from functools import cache
 from itertools import chain
 from operator import itemgetter
 
-
-def part1(inp):
-    return sum(len(d) in [2, 3, 4, 7] for d in chain.from_iterable(map(itemgetter(1), inp)))
+from aocd_runner import aocd_run_solver
 
 
 @cache
-def compute_mapping(digits):
+def compute_mapping(digits: frozenset[frozenset[str]]) -> dict[set[str], int]:
     m = {
         1: next(d for d in digits if len(d) == 2),
         4: next(d for d in digits if len(d) == 4),
@@ -24,21 +23,18 @@ def compute_mapping(digits):
     return {v: k for k, v in m.items()}
 
 
-def part2(inp):
-    return sum(int(''.join(map(str, map(compute_mapping(frozenset(digits)).__getitem__, output))))
-               for digits, output in inp)
+def solve(inp: str) -> Iterable[tuple[int, int | str]]:
+    inp = inp.replace("|\n", "| ")  # example normailization
+    inp = [tuple(list(map(frozenset, x.split(" "))) for x in l.split(" | ")) for l in inp.splitlines()]
+    yield 1, sum(len(d) in {2, 3, 4, 7} for d in chain.from_iterable(map(itemgetter(1), inp)))
+    yield (
+        2,
+        sum(
+            int("".join(map(str, map(compute_mapping(frozenset(digits)).__getitem__, output))))
+            for digits, output in inp
+        ),
+    )
 
 
-def solve(inp, ispart1):
-    inp = [tuple(map(lambda x: list(map(frozenset, x.split(' '))), l.split(' | '))) for l in inp.splitlines()]
-    return part1(inp) if ispart1 else part2(inp)
-
-
-if __name__ == '__main__':
-    from aocd import data, submit, AocdError
-
-    try:
-        submit(solve(data, True), part="a")
-        submit(solve(data, False), part="b")
-    except AocdError as e:
-        print(e)
+if __name__ == "__main__":
+    aocd_run_solver(solve)

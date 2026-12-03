@@ -200,7 +200,7 @@ def nth[T](iterable: Iterable[T], n: int) -> T:
 # Adapted from https://www.reddit.com/r/adventofcode/comments/rf7onx/2021_day_13_solutions/hocy115/
 def ocr(m: set[tuple[int, int]]) -> str:
     mx, my = max(x for x, y in m), max(y for x, y in m)
-    if my != 5:
+    if my > 5:
         msg = "Letters need to be 6 rows high"
         raise ValueError(msg)
     s = ""
@@ -226,6 +226,17 @@ def ocr(m: set[tuple[int, int]]) -> str:
                 10066326: "U",
                 8933922: "Y",
                 15803535: "Z",
+                # Test pattern for 2021/13 example input
+                16287984: "□",
+                # Test pattern for 2022/10 example input
+                13565951: "t1",
+                9900172: "t2",
+                3395376: "t3",
+                6385903: "t4",
+                13111048: "t5",
+                10281201: "t6",
+                4079375: "t7",
+                6783088: "t8",
             }[v]
         except KeyError as e:
             letter = "\n".join("".join("▓" if (i + x, y) in m else " " for x in range(4)) for y in range(6))

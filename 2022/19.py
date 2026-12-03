@@ -1,10 +1,12 @@
 import operator
 import re
+from collections.abc import Iterable
 from functools import reduce
 
 import numpy as np
-from aocd import data, submit, AocdError
-from cpmpy import *
+from cpmpy import *  # ruff: ignore[undefined-local-with-import-star]
+
+from aocd_runner import aocd_run_solver
 
 resources = ["ore", "clay", "obsidian", "geode"]
 
@@ -39,20 +41,16 @@ def most_geodes(blueprint, t):
     return m.objective_value()
 
 
-def solve(inp, part1):
+def solve(inp: str) -> Iterable[tuple[int, int | str]]:
     exp1 = re.compile(r"([a-z]+) robot costs ([^.]+)")
     exp2 = re.compile(r"(\d+) ([a-z]+)")
-    inp = [{a: {y: int(x) for x, y in exp2.findall(b)} for a, b in l}
-           for l in (exp1.findall(l) for l in inp.splitlines())]
-    if part1:
-        return sum(i * most_geodes(blueprint, 24) for i, blueprint in enumerate(inp, 1))
-    else:
-        return reduce(operator.mul, (most_geodes(blueprint, 32) for blueprint in inp[:3]))
+    inp = [
+        {a: {y: int(x) for x, y in exp2.findall(b)} for a, b in l}
+        for l in (exp1.findall(l) for l in inp.replace("\n  ", " ").replace("\n\n", "\n").splitlines())
+    ]
+    yield 1, sum(i * most_geodes(blueprint, 24) for i, blueprint in enumerate(inp, 1))
+    yield 2, reduce(operator.mul, (most_geodes(blueprint, 32) for blueprint in inp[:3]))
 
 
-if __name__ == '__main__':
-    try:
-        submit(solve(data, True), part="a")
-        submit(solve(data, False), part="b")
-    except AocdError as e:
-        print(e)
+if __name__ == "__main__":
+    aocd_run_solver(solve)
