@@ -39,7 +39,7 @@ A day counts as **solved** when both parts are accepted, or when the day is a on
 | — Part B unknown / unimplemented | 2 |
 | — Part B placeholder | 1 |
 | — Part B flaky | 1 |
-| Implemented days with a failing example | 42 |
+| Implemented days with a failing example | 34 |
 
 The 265 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), and the 3 released days of 2026.
 
@@ -128,8 +128,8 @@ Times come from the last full run on the benchmark machine above; days changed s
 | [2018/15](2018/15.py) | Beverage Bandits | 28.15 s |
 | [2022/18](2022/18.py) | Boiling Boulders | 24.04 s |
 | [2020/15](2020/15.py) | Rambunctious Recitation | 23.45 s |
+| [2022/15](2022/15.py) | Beacon Exclusion Zone | 23.05 s |
 | [2016/05](2016/05.py) | How About a Nice Game of Chess? | 22.69 s |
-| [2022/15](2022/15.py) | Beacon Exclusion Zone | 22.54 s |
 | [2017/15](2017/15.py) | Dueling Generators | 21.94 s |
 | [2024/14](2024/14.py) | Restroom Redoubt | 20.64 s |
 | [2024/06](2024/06.py) | Guard Gallivant | 20.14 s |
@@ -138,7 +138,7 @@ Times come from the last full run on the benchmark machine above; days changed s
 | [2018/18](2018/18.py) | Settlers of The North Pole | 12.93 s |
 | [2017/22](2017/22.py) | Sporifica Virus | 12.22 s |
 | [2018/14](2018/14.py) | Chocolate Charts | 12.03 s |
-| [2020/23](2020/23.py) | Crab Cups | 11.43 s |
+| [2020/23](2020/23.py) | Crab Cups | 11.33 s |
 | [2016/11](2016/11.py) | Radioisotope Thermoelectric Generators | 11.32 s |
 | [2016/12](2016/12.py) | Leonardo's Monorail | 10.82 s |
 | [2022/23](2022/23.py) | Unstable Diffusion | 10.82 s |
@@ -156,7 +156,7 @@ Several examples are also slow, so fixing these helps both runs. The seven
 
 ## Example compatibility
 
-`aoc -e` ran 45 days with at least one failing example variant. Three of those are simply the missing modules (`2018/24`, `2021/23`, `2021/25`), leaving **42 implemented days with example failures**.
+`aoc -e` ran 37 days with at least one failing example variant. Three of those are simply the missing modules (`2018/24`, `2021/23`, `2021/25`), leaving **34 implemented days with example failures**.
 
 This section only covers implemented days.
 
@@ -217,42 +217,29 @@ This section only covers implemented days.
 
 | Day | Failing examples | Observed | Likely adaptation |
 | --- | --- | --- | --- |
-| [2020/09](2020/09.py) | 1 | Entry point returned no answers | Target value `1639024365` and preamble size 25 are fixed |
-| [2020/12](2020/12.py) | 1 | Part A `9` instead of `25`; part B passes | Review the direction/rotation logic |
-| [2020/14](2020/14.py) | 1 | Timeout (60 s); example 2 passes | Review why example 1 does not finish |
-| [2020/20](2020/20.py) | 1 | Part B `None` instead of `273` | Grid size is fixed to 12×12; the example is 3×3 |
-| [2020/23](2020/23.py) | 1 | Part A `None` instead of `67384529`; part B passes | Make part A work on the short example arrangement |
-
-### 2021
-
-| Day | Failing examples | Observed | Likely adaptation |
-| --- | --- | --- | --- |
-| [2021/08](2021/08.py) | 1, 2 | Entry point returned no answers | Make the example inputs return answers |
-| [2021/13](2021/13.py) | 1 | Part B `None` instead of the expected glyph; part A passes | OCR output is not matched |
+| [2020/09](2020/09.py) | 1 | Entry point returned no answers | TODO: the example does not provide the preamble length as an extra; it falls back to 25 |
+| [2020/20](2020/20.py) | 1 | Part B `None` instead of `273` | TODO: the example is missing the grid-size extra; it falls back to 12×12 |
 
 ### 2022
 
 | Day | Failing examples | Observed | Likely adaptation |
 | --- | --- | --- | --- |
-| [2022/10](2022/10.py) | 1 | Part B `None` instead of `CRT`; part A passes | OCR output is not matched |
-| [2022/15](2022/15.py) | 1 | Part A `None` instead of `26`; part B passes | Row 2,000,000 and the 4,000,000 search bound are fixed |
-| [2022/19](2022/19.py) | 1 | Entry point returned no answers | Make the CP-SAT model return an example answer |
 | [2022/22](2022/22.py) | 1 | Part B `None` instead of `5031`; part A passes | Cube edge mapping is hardcoded for the 50×50 input |
 
 ### 2023
 
 | Day | Failing examples | Observed | Likely adaptation |
 | --- | --- | --- | --- |
-| [2023/21](2023/21.py) | 3–7 | Part B `1648` vs `1594`, `5978` vs `6536`, `185413` vs `167004`, `761540` vs `668697`; example 7 times out | Part B extrapolates an infinite grid, which does not apply to the smaller example step counts |
+| [2023/21](2023/21.py) | 3–7 | Part B `1648` vs `1594`, `5978` vs `6536`, `185413` vs `167004`, `761540` vs `668697`; example 7 times out | TODO: example 3 uses a non-square map; part B's infinite-grid extrapolation assumes a square grid |
 
 ### 2024
 
 | Day | Failing examples | Observed | Likely adaptation |
 | --- | --- | --- | --- |
-| [2024/24](2024/24.py) | 3 | Part B `not supported` instead of `z00,z01,z02,z05` | Input size is fixed to 45 bits; the example uses far fewer |
+| [2024/24](2024/24.py) | 3 | Part B `not supported` instead of `z00,z01,z02,z05` | TODO: examples for part 2 still fail; part 2 is guarded to 45-bit inputs |
 
 ### 2025
 
 | Day | Failing examples | Observed | Likely adaptation |
 | --- | --- | --- | --- |
-| [2025/12](2025/12.py) | 1 | Part A `0` instead of `2` | The fitting check only handles the simple 3×3-block case |
+| [2025/12](2025/12.py) | 1 | Part A `0` instead of `2` | TODO: the fitting check only handles the simple 3×3-block case |
