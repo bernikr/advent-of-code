@@ -1,13 +1,17 @@
 from collections import Counter, defaultdict
+from collections.abc import Iterable
+from typing import Any
 
 from aoc_utils import Vec
+from aocd_runner import NO_EXTRA, aocd_run_solver
 
 
 def parse_pattern(p):
-    lines = p.split('/')
+    lines = p.split("/")
     s = len(lines)
     return s, frozenset(
-        {Vec(x - (s - 1) / 2, y - (s - 1) / 2) for y, l in enumerate(lines) for x, c in enumerate(l) if c == '#'})
+        {Vec(x - (s - 1) / 2, y - (s - 1) / 2) for y, l in enumerate(lines) for x, c in enumerate(l) if c == "#"}
+    )
 
 
 def rotate_and_flip(pattern):
@@ -42,8 +46,9 @@ def split_into_tiles(grid):
     for sx in sector_coord_range(grid_s, sector_size):
         for sy in sector_coord_range(grid_s, sector_size):
             tile_pos = Vec(sx, sy)
-            sector = frozenset(filter(lambda p: all(abs(c) <= (sector_size - 1) / 2 for c in p),
-                                      {p - tile_pos for p in grid_p}))
+            sector = frozenset(
+                filter(lambda p: all(abs(c) <= (sector_size - 1) / 2 for c in p), {p - tile_pos for p in grid_p})
+            )
             tiles[tile_pos] = (sector_size, sector)
     return tiles
 
@@ -65,16 +70,25 @@ def step(grid, rules):
     return grid_s // sector_size * new_sector_size, frozenset(new_grid)
 
 
-def solve(inp, part1):
-    inp = [l.split(' => ') for l in inp.splitlines()]
+def solve_part(inp: str, iterations: int) -> int:
+    inp = [l.split(" => ") for l in inp.splitlines()]
     pattern_to_id = {}
     pattern_fill = {}
     pattern_rules = {}
     for i, (pattern, result) in enumerate(inp):
-        pattern_fill[i] = sum(1 if c == '#' else 0 for c in pattern)
+        pattern_fill[i] = sum(1 if c == "#" else 0 for c in pattern)
         for s, p in rotate_and_flip(parse_pattern(pattern)):
             pattern_to_id[s, frozenset(p)] = i
             pattern_rules[s, frozenset(p)] = parse_pattern(result)
+
+    # load the initial grid and step it manually until the remaining steps are a multiple of 3
+    grid = parse_pattern(".#./..#/###")
+    while iterations % 3 != 0:
+        grid = step(grid, pattern_rules)
+        iterations -= 1
+
+    if iterations == 0:
+        return len(grid[1])
 
     # every third iteration is not divisible by 3
     # so we can step every tile 3 times and record the ids and count of the resulting tiles
@@ -85,13 +99,6 @@ def solve(inp, part1):
         for _ in range(3):
             p = step(p, pattern_rules)
         tripplestep_map[i] = dict(Counter([pattern_to_id[t] for t in split_into_tiles(p).values()]))
-
-    # load the initial grid and step it manually until the remaining steps are a multiple of 3
-    grid = parse_pattern('.#./..#/###')
-    iterations = 5 if part1 else 18
-    while iterations % 3 != 0:
-        grid = step(grid, pattern_rules)
-        iterations -= 1
 
     # do the remaining iterations 3 at a time while only keeping track of the used tiles
     grid_counter = dict(Counter([pattern_to_id[t] for t in split_into_tiles(grid).values()]))
@@ -104,11 +111,10 @@ def solve(inp, part1):
     return sum(pattern_fill[p] * c for p, c in grid_counter.items())
 
 
-if __name__ == '__main__':
-    from aocd import data, submit, AocdError
+def solve(inp: str, extra: dict[str, Any] = NO_EXTRA) -> Iterable[tuple[int, int | str]]:
+    yield 1, solve_part(inp, extra.get("iterations", 5))
+    yield 2, solve_part(inp, extra.get("iterations", 18))
 
-    try:
-        submit(solve(data, True), part="a")
-        submit(solve(data, False), part="b")
-    except AocdError as e:
-        print(e)
+
+if __name__ == "__main__":
+    aocd_run_solver(solve)

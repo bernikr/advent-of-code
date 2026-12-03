@@ -1,36 +1,32 @@
-def part1(inp):
+from collections.abc import Iterable
+from typing import Any
+
+from aocd_runner import NO_EXTRA, aocd_run_solver
+
+
+def solve(inp: str, extra: dict[str, Any] = NO_EXTRA) -> Iterable[tuple[int, int | str]]:
+    max_val = extra.get("max_val", 4294967295)
+    inp = [tuple(map(int, l.split("-"))) for l in inp.splitlines()]
+
     i = 0
     while any(a <= i <= b for a, b in inp):
         for a, b in inp:
             if a <= i <= b:
                 i = b + 1
-    return i
+    yield 1, i
 
-
-def part2(inp):
     i = 0
     valid = 0
-    while i <= 4294967295:
+    while i <= max_val:
         while any(a <= i <= b for a, b in inp):
             for a, b in inp:
                 if a <= i <= b:
                     i = b + 1
-        if i <= 4294967295:
+        if i <= max_val:
             valid += 1
             i += 1
-    return valid
+    yield 2, valid
 
 
-def solve(inp, ispart1):
-    inp = [tuple(map(int, l.split('-'))) for l in inp.splitlines()]
-    return part1(inp) if ispart1 else part2(inp)
-
-
-if __name__ == '__main__':
-    from aocd import data, submit, AocdError
-
-    try:
-        submit(solve(data, True), part="a")
-        submit(solve(data, False), part="b")
-    except AocdError as e:
-        print(e)
+if __name__ == "__main__":
+    aocd_run_solver(solve)

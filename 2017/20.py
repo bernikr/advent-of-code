@@ -1,11 +1,9 @@
 import re
 from collections import Counter
+from collections.abc import Iterable
 
 from aoc_utils import Vec
-
-
-def part1(inp):
-    return min(((a.manhatten(), v.manhatten(), p.manhatten(), n) for n, (p, v, a) in enumerate(inp)))[3]
+from aocd_runner import aocd_run_solver
 
 
 def move(p):
@@ -23,18 +21,16 @@ def part2(inp):
     return len(parts)
 
 
-def solve(inp, ispart1):
-    inp = [tuple(map(lambda x: Vec(*map(int, x.split(','))),
-                     re.match(r'^p=<([\d,-]+)>, v=<([\d,-]+)>, a=<([\d,-]+)>$', l).groups()))
-           for l in inp.splitlines()]
-    return part1(inp) if ispart1 else part2(inp)
+def solve(inp: str) -> Iterable[tuple[int, int | str]]:
+    inp = [
+        tuple(
+            Vec(*map(int, x.split(","))) for x in re.match(r"^p=<([\d\s\,\-]+)>, v=<([\d\s\,\-]+)>, a=<([\d\s\,\-]+)>$", l).groups()
+        )
+        for l in inp.splitlines()
+    ]
+    yield 1, min(((a.manhatten(), v.manhatten(), p.manhatten(), n) for n, (p, v, a) in enumerate(inp)))[3]
+    yield 2, part2(inp)
 
 
-if __name__ == '__main__':
-    from aocd import data, submit, AocdError
-
-    try:
-        submit(solve(data, True), part="a")
-        submit(solve(data, False), part="b")
-    except AocdError as e:
-        print(e)
+if __name__ == "__main__":
+    aocd_run_solver(solve)
