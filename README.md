@@ -5,7 +5,22 @@ Status snapshot for this repository, based on:
 - `aoc -t 120` — full solver run with a 120 second timeout.
 - `aoc -e` — example run with a 60 second timeout per example.
 
-Snapshot date: 2026-12-02.
+Snapshot date: 2026-12-03.
+
+## Benchmark environment
+
+All timings in this snapshot were measured on the following machine, which is
+the reference for future timing comparisons:
+
+- CPU: 11th Gen Intel Core i5-1135G7 @ 2.40 GHz (4 vCPU KVM guest)
+- Memory: 7.6 GiB
+- OS: Debian 13, Linux 6.12.117
+- Python: 3.14.10
+
+The full run reported 980.31 s of summed solver time, including 241 s spent in
+the two runs that hit the 120 s timeout. The example run covered 599 variants
+across 247 days and reported 1539.81 s, including 18 runs that hit the 60 s
+timeout.
 
 A day counts as **solved** when both parts are accepted, or when the day is a one-part final day and part A is accepted.
 
@@ -13,17 +28,17 @@ A day counts as **solved** when both parts are accepted, or when the day is a on
 
 | Area | Count |
 | --- | ---: |
-| Day slots in scope | 264 |
-| Solved | 251 (95.1%) |
-| Open | 13 |
+| Day slots in scope | 265 |
+| Solved | 254 (95.8%) |
+| Open | 11 |
 | — Missing implementation | 5 |
-| — Timed out (≥ 120 s) | 4 |
+| — Timed out (≥ 120 s) | 2 |
 | — Part B unknown / unimplemented | 2 |
 | — Part B placeholder | 1 |
 | — Part B flaky | 1 |
 | Implemented days with a failing example | 47 |
 
-The 264 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), and the 2 released days of 2026.
+The 265 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), and the 3 released days of 2026.
 
 ## Per-year status
 
@@ -36,20 +51,22 @@ The 264 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 | 2019 | 25 | 24 | 96% | 🟡 Nearly complete | `22b` placeholder |
 | 2020 | 25 | 24 | 96% | 🟡 Nearly complete | `21b` flaky |
 | 2021 | 25 | 21 | 84% | ❌ Incomplete | `22`, `23`, `24`, `25` |
-| 2022 | 25 | 24 | 96% | 🟡 Nearly complete | `16` |
-| 2023 | 25 | 24 | 96% | 🟡 Nearly complete | `23` |
+| 2022 | 25 | 25 | 100% | ✅ Complete | — |
+| 2023 | 25 | 25 | 100% | ✅ Complete | — |
 | 2024 | 25 | 25 | 100% | ✅ Complete | — |
 | 2025 | 12 | 12 | 100% | ✅ Complete | — |
-| 2026 | 2 | 2 | 100% of released | 🟢 In progress | Event ongoing |
+| 2026 | 3 | 3 | 100% of released | 🟢 In progress | Event ongoing |
 
 ### Complete years
 
 - **2015** — 25/25
 - **2016** — 25/25
 - **2017** — 25/25
+- **2022** — 25/25
+- **2023** — 25/25
 - **2024** — 25/25
 - **2025** — 12/12
-- **2026** — 2/2 released days solved; the event is still running
+- **2026** — 3/3 released days solved; the event is still running
 
 ### Years still open
 
@@ -57,8 +74,6 @@ The 264 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 - **2019** — part B of day 22 is a placeholder
 - **2020** — part B of day 21 is non-deterministic
 - **2021** — one timeout and three missing days
-- **2022** — one timeout
-- **2023** — one timeout
 
 ## Missing implementations
 
@@ -80,72 +95,61 @@ The 264 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 | [2019/22](2019/22.py) | Slam Shuffle | b | 🚧 Placeholder | Part A passes; part B prints a “Wolfram Alpha this” equation instead of an answer |
 | [2020/21](2020/21.py) | Allergen Assessment | b | 🎲 Flaky | Part A passes; part B returned `None` in this run. The source has a TODO saying it is non-deterministic |
 | [2021/22](2021/22.py) | Reactor Reboot | both | ⏱️ Timeout | No result within 120 s; examples pass |
-| [2022/16](2022/16.py) | Proboscidea Volcanium | both | ⏱️ Timeout | No result within 120 s; example passes in about 1.7 s |
-| [2023/23](2023/23.py) | A Long Walk | both | ⏱️ Timeout | No result within 120 s; example passes in under 1 s |
 
 ## Optimization backlog
 
-Times come from the full run. A day at 120 s or more did not finish before the runner timeout, so its real runtime is unknown. Roughly 0.10 s is process startup overhead, so these times should be compared relatively.
+Times come from the full run on the benchmark machine above. A day at 120 s or more did not finish before the runner timeout, so its real runtime is unknown. Roughly 0.10 s is process startup overhead, so these times should be compared relatively.
 
 ### Critical: did not finish
 
 | Day | Title | Reported |
 | --- | --- | ---: |
-| [2022/16](2022/16.py) | Proboscidea Volcanium | 124.21 s |
-| [2023/23](2023/23.py) | A Long Walk | 120.59 s |
-| [2021/22](2021/22.py) | Reactor Reboot | 120.57 s |
-| [2018/19](2018/19.py) | Go With The Flow | 120.56 s |
+| [2018/19](2018/19.py) | Go With The Flow | 120.57 s |
+| [2021/22](2021/22.py) | Reactor Reboot | 120.52 s |
 
 ### Heavy: 30–120 s
 
 | Day | Title | Time |
 | --- | --- | ---: |
-| [2024/24](2024/24.py) | Crossed Wires | 110.27 s |
-| [2018/15](2018/15.py) | Beverage Bandits | 85.70 s |
-| [2019/20](2019/20.py) | Donut Maze | 77.28 s |
-| [2022/15](2022/15.py) | Beacon Exclusion Zone | 56.22 s |
-| [2022/18](2022/18.py) | Boiling Boulders | 55.53 s |
-| [2016/05](2016/05.py) | How About a Nice Game of Chess? | 50.82 s |
-| [2024/14](2024/14.py) | Restroom Redoubt | 47.82 s |
-| [2017/15](2017/15.py) | Dueling Generators | 44.71 s |
-| [2024/06](2024/06.py) | Guard Gallivant | 43.31 s |
-| [2016/14](2016/14.py) | One-Time Pad | 41.00 s |
-| [2018/05](2018/05.py) | Alchemical Reduction | 38.79 s |
-| [2016/11](2016/11.py) | Radioisotope Thermoelectric Generators | 35.68 s |
-| [2020/15](2020/15.py) | Rambunctious Recitation | 34.88 s |
-| [2018/18](2018/18.py) | Settlers of The North Pole | 32.07 s |
+| [2023/23](2023/23.py) | A Long Walk | 112.41 s |
+| [2019/20](2019/20.py) | Donut Maze | 41.88 s |
+| [2024/24](2024/24.py) | Crossed Wires | 37.42 s |
+
+`2023/23` finishes only 7.6 s before the 120 s timeout.
 
 ### Moderate: 10–30 s
 
 | Day | Title | Time |
 | --- | --- | ---: |
-| [2017/22](2017/22.py) | Sporifica Virus | 28.26 s |
-| [2018/14](2018/14.py) | Chocolate Charts | 26.66 s |
-| [2016/12](2016/12.py) | Leonardo's Monorail | 25.06 s |
-| [2022/23](2022/23.py) | Unstable Diffusion | 24.87 s |
-| [2020/23](2020/23.py) | Crab Cups | 21.95 s |
-| [2021/18](2021/18.py) | Snailfish | 21.75 s |
-| [2016/18](2016/18.py) | Like a Rogue | 21.05 s |
-| [2021/20](2021/20.py) | Trench Map | 19.95 s |
-| [2022/24](2022/24.py) | Blizzard Basin | 16.85 s |
-| [2015/22](2015/22.py) | Wizard Simulator 20XX | 16.54 s |
-| [2024/20](2024/20.py) | Race Condition | 14.64 s |
-| [2015/20](2015/20.py) | Infinite Elves and Infinite Houses | 14.33 s |
-| [2024/07](2024/07.py) | Bridge Repair | 13.44 s |
-| [2017/17](2017/17.py) | Spinlock | 12.14 s |
-| [2018/09](2018/09.py) | Marble Mania | 10.73 s |
-| [2022/08](2022/08.py) | Treetop Tree House | 10.63 s |
-| [2018/06](2018/06.py) | Chronal Coordinates | 10.43 s |
-| [2019/16](2019/16.py) | Flawed Frequency Transmission | 10.33 s |
-| [2022/20](2022/20.py) | Grove Positioning System | 10.13 s |
+| [2022/16](2022/16.py) | Proboscidea Volcanium | 28.80 s |
+| [2018/15](2018/15.py) | Beverage Bandits | 28.15 s |
+| [2022/18](2022/18.py) | Boiling Boulders | 24.04 s |
+| [2020/15](2020/15.py) | Rambunctious Recitation | 23.45 s |
+| [2016/05](2016/05.py) | How About a Nice Game of Chess? | 22.69 s |
+| [2022/15](2022/15.py) | Beacon Exclusion Zone | 22.54 s |
+| [2017/15](2017/15.py) | Dueling Generators | 21.94 s |
+| [2024/14](2024/14.py) | Restroom Redoubt | 20.64 s |
+| [2024/06](2024/06.py) | Guard Gallivant | 20.14 s |
+| [2016/14](2016/14.py) | One-Time Pad | 18.14 s |
+| [2018/05](2018/05.py) | Alchemical Reduction | 17.73 s |
+| [2018/18](2018/18.py) | Settlers of The North Pole | 12.93 s |
+| [2017/22](2017/22.py) | Sporifica Virus | 12.22 s |
+| [2018/14](2018/14.py) | Chocolate Charts | 12.03 s |
+| [2020/23](2020/23.py) | Crab Cups | 11.43 s |
+| [2016/11](2016/11.py) | Radioisotope Thermoelectric Generators | 11.32 s |
+| [2016/12](2016/12.py) | Leonardo's Monorail | 10.82 s |
+| [2022/23](2022/23.py) | Unstable Diffusion | 10.82 s |
 
 ### Borderline: 5–10 s
 
 These are not yet a problem, but they are close enough to the 10 s line to watch:
 
-`2019/25` 9.93 s, `2020/11` 9.42 s, `2017/14` 8.72 s, `2017/24` 8.02 s, `2017/25` 8.02 s, `2024/22` 7.92 s, `2022/14` 7.62 s, `2021/15` 7.22 s, `2017/05` 7.12 s, `2022/19` 6.44 s, `2021/19` 5.82 s, `2025/08` 5.82 s, `2019/18` 5.62 s, `2022/17` 5.22 s, `2015/04` 5.12 s, `2021/17` 5.11 s.
+`2021/20` 9.32 s, `2016/18` 8.92 s, `2021/18` 8.82 s, `2015/20` 8.42 s, `2022/24` 7.72 s, `2015/22` 7.31 s, `2024/07` 6.71 s, `2017/17` 6.31 s, `2024/20` 6.11 s, `2018/09` 5.21 s, `2018/06` 5.11 s.
 
-Several examples are also slow, so fixing these helps both runs. For example, `2017/15` takes about 51 s on its example and `2016/14` about 47 s.
+Several examples are also slow, so fixing these helps both runs. The seven
+`2020/15` examples take about 22 s each, while `2017/15` takes 22.7 s and
+`2016/14` takes 20.4 s. `2018/14` example 6 finishes just under the limit at
+57.6 s.
 
 ## Example compatibility
 
@@ -187,7 +191,7 @@ This section only covers implemented days.
 | [2018/07](2018/07.py) | 1 | Part B `253` instead of `15` | Worker count and 60 s step time are fixed |
 | [2018/10](2018/10.py) | 1 | Part A `None` instead of `HI` | OCR/message output is not matched |
 | [2018/13](2018/13.py) | 1, 2 | Timeout (60 s) | Optimize cart simulation / collision handling |
-| [2018/14](2018/14.py) | 5–8 | Timeout (60 s); examples 1–4 pass | Optimize part B for large example sequences |
+| [2018/14](2018/14.py) | 5, 7, 8 | Timeout (60 s); examples 1–4 and 6 pass | Optimize part B for large example sequences |
 | [2018/16](2018/16.py) | 1 | Entry point returned no answers | Input split assumes the full puzzle file layout |
 | [2018/19](2018/19.py) | 1 | Timeout (60 s) | Optimize the register machine |
 | [2018/22](2018/22.py) | 1 | Part B `None` instead of `45` | Part B is not implemented |
@@ -239,7 +243,7 @@ This section only covers implemented days.
 | [2023/04](2023/04.py) | 1 | Part A `12` instead of `13`; part B `26` instead of `30` | Card header parsing assumes the padded full-input format |
 | [2023/10](2023/10.py) | 6 | Entry point returned no answers; examples 1–5 pass | Handle the layout used by example 6 |
 | [2023/11](2023/11.py) | 1 | Part B `82000210` instead of `8410`; part A passes | Expansion factor is fixed to 1,000,000; the example uses 10 |
-| [2023/21](2023/21.py) | 1–7 | Part A and B wrong; part B returns the real-input result for every example | Step count is fixed to 26,501,365 |
+| [2023/21](2023/21.py) | 1–7 | Part A wrong for example 1; part B returns the real-input result for every example | Step count is fixed to 26,501,365 |
 | [2023/24](2023/24.py) | 1 | Part A `0` instead of `2`; part B passes | Test area 200,000,000,000,000–400,000,000,000,000 is fixed |
 
 ### 2024
