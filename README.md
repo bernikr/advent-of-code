@@ -39,7 +39,7 @@ A day counts as **solved** when both parts are accepted, or when the day is a on
 | — Part B unknown / unimplemented | 2 |
 | — Part B placeholder | 1 |
 | — Part B flaky | 1 |
-| Implemented days with a failing example | 34 |
+| Implemented days with a failing example | 28 |
 
 The 265 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), and the 3 released days of 2026.
 
@@ -136,7 +136,7 @@ Times come from the last full run on the benchmark machine above; days changed s
 | [2016/14](2016/14.py) | One-Time Pad | 18.14 s |
 | [2018/05](2018/05.py) | Alchemical Reduction | 17.73 s |
 | [2018/18](2018/18.py) | Settlers of The North Pole | 12.93 s |
-| [2017/22](2017/22.py) | Sporifica Virus | 12.22 s |
+| [2017/22](2017/22.py) | Sporifica Virus | 12.52 s |
 | [2018/14](2018/14.py) | Chocolate Charts | 12.03 s |
 | [2020/23](2020/23.py) | Crab Cups | 11.33 s |
 | [2016/11](2016/11.py) | Radioisotope Thermoelectric Generators | 11.32 s |
@@ -147,7 +147,7 @@ Times come from the last full run on the benchmark machine above; days changed s
 
 These are not yet a problem, but they are close enough to the 10 s line to watch:
 
-`2021/20` 9.32 s, `2016/18` 8.92 s, `2021/18` 8.82 s, `2015/20` 8.42 s, `2022/24` 7.72 s, `2015/22` 7.31 s, `2024/07` 6.71 s, `2017/17` 6.31 s, `2024/20` 6.11 s, `2018/09` 5.21 s, `2018/06` 5.11 s.
+`2021/20` 9.32 s, `2016/18` 8.92 s, `2021/18` 8.82 s, `2015/20` 8.42 s, `2022/24` 7.72 s, `2015/22` 7.31 s, `2024/07` 6.71 s, `2017/17` 6.31 s, `2024/20` 6.11 s, `2018/09` 5.21 s.
 
 Several examples are also slow, so fixing these helps both runs. The seven
 `2020/15` examples take about 22 s each, while `2017/15` takes 22.7 s and
@@ -156,7 +156,7 @@ Several examples are also slow, so fixing these helps both runs. The seven
 
 ## Example compatibility
 
-`aoc -e` ran 37 days with at least one failing example variant. Three of those are simply the missing modules (`2018/24`, `2021/23`, `2021/25`), leaving **34 implemented days with example failures**.
+`aoc -e` ran 31 days with at least one failing example variant. Three of those are simply the missing modules (`2018/24`, `2021/23`, `2021/25`), leaving **28 implemented days with example failures**.
 
 This section only covers implemented days.
 
@@ -183,16 +183,13 @@ This section only covers implemented days.
 | [2017/18](2017/18.py) | 2 | `PicklingError` on a local lambda | Avoid the unpicklable closure |
 | [2017/20](2017/20.py) | 1, 2 | Entry point returned no answers | Make example inputs return answers |
 | [2017/21](2017/21.py) | 1 | Entry point returned no answers | Make example inputs return answers |
-| [2017/22](2017/22.py) | 1, 2, 4 | Wrong part A for examples 1–2; wrong part B for example 4; example 3 passes | Iteration counts are fixed to 10,000 / 10,000,000 |
 
 ### 2018
 
 | Day | Failing examples | Observed | Likely adaptation |
 | --- | --- | --- | --- |
 | [2018/01](2018/01.py) | 1–8 | Entry point returned no answers for every example | Make the solver handle example data and terminate |
-| [2018/06](2018/06.py) | 1 | Part B `72` instead of `16` | The 10,000 distance threshold is fixed; the example uses 32 |
-| [2018/07](2018/07.py) | 1 | Part B `253` instead of `15` | Worker count and 60 s step time are fixed |
-| [2018/10](2018/10.py) | 1 | Part A `None` instead of `HI` | OCR/message output is not matched |
+| [2018/06](2018/06.py) | 1 | Part B `72` instead of `16` | TODO: the example is missing the max-distance extra; it falls back to 10,000 |
 | [2018/13](2018/13.py) | 1, 2 | Timeout (60 s) | Optimize cart simulation / collision handling |
 | [2018/14](2018/14.py) | 5, 7, 8 | Timeout (60 s); examples 1–4 and 6 pass | Optimize part B for large example sequences |
 | [2018/16](2018/16.py) | 1 | Entry point returned no answers | Input split assumes the full puzzle file layout |
@@ -205,13 +202,10 @@ This section only covers implemented days.
 | Day | Failing examples | Observed | Likely adaptation |
 | --- | --- | --- | --- |
 | [2019/04](2019/04.py) | 1, 4, 5, 6 | Part A wrong; part B wrong for examples 4 and 6 | The range end is excluded, so equal start/end examples produce an empty range |
-| [2019/08](2019/08.py) | 1, 2 | Part A `4` instead of `1`; part B `None` instead of the glyph | Image dimensions are fixed to 25×6; OCR output is not matched |
 | [2019/09](2019/09.py) | 1 | Part A `109` instead of the full output sequence | Only the first output value is emitted |
-| [2019/12](2019/12.py) | 1, 2 | Part A wrong; part B passes | 1,000 simulation steps are fixed; examples use 10 and 100 |
 | [2019/16](2019/16.py) | 1–4 | Part A returns `23845678` for all four; examples 5–10 pass | Review pattern construction for short example inputs |
 | [2019/18](2019/18.py) | 7–9 | Entry point returned no answers; examples 1–6 pass | Review part B on the smaller example maps |
 | [2019/20](2019/20.py) | 2 | Timeout (60 s); examples 1 and 3 pass | Optimize the recursive maze search |
-| [2019/24](2019/24.py) | 1 | Part B `1922` instead of `99` | 200 minutes is fixed; the example expects 10 |
 
 ### 2020
 
