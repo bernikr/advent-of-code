@@ -41,7 +41,7 @@ A year counts as **complete** only when every day is solved and no example fails
 | — Part B unknown / unimplemented | 2 |
 | — Part B placeholder | 1 |
 | — Part B flaky | 1 |
-| Implemented days with a failing example | 28 |
+| Implemented days with a failing example | 21 |
 
 The 265 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), and the 3 released days of 2026.
 
@@ -50,8 +50,8 @@ The 265 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 | Year | Day slots | Solved | Completion | Status | Open items |
 | --- | ---: | ---: | ---: | --- | --- |
 | 2015 | 25 | 25 | 100% | 🟡 Nearly complete | `19` example |
-| 2016 | 25 | 25 | 100% | 🟡 Nearly complete | `09`, `13`, `20`, `22` examples |
-| 2017 | 25 | 25 | 100% | 🟡 Nearly complete | `16`, `18`, `20`, `21` examples |
+| 2016 | 25 | 25 | 100% | 🟡 Nearly complete | `13` example |
+| 2017 | 25 | 25 | 100% | ✅ Complete | — |
 | 2018 | 25 | 20 | 80% | ❌ Incomplete | `19`, `21`, `22b`, `23b`, `24`; 8 example failures |
 | 2019 | 25 | 24 | 96% | 🟡 Nearly complete | `22b` placeholder; 5 example failures |
 | 2020 | 25 | 24 | 96% | 🟡 Nearly complete | `21b` flaky; 2 example failures |
@@ -64,13 +64,13 @@ The 265 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 
 ### Complete years
 
+- **2017** — 25/25
 - **2026** — 3/3 released days solved with no failing examples; the event is still running
 
 ### Years still open
 
 - **2015** — day 19 has a failing example
-- **2016** — days 09, 13, 20, and 22 have failing examples
-- **2017** — days 16, 18, 20, and 21 have failing examples
+- **2016** — day 13 has a failing example
 - **2018** — one timeout, two missing days, two unverified part B answers, and eight days with failing examples
 - **2019** — part B of day 22 is a placeholder and five days have failing examples
 - **2020** — part B of day 21 is non-deterministic and two days have failing examples
@@ -158,7 +158,7 @@ Several examples are also slow, so fixing these helps both runs. The seven
 
 ## Example compatibility
 
-`aoc -e` ran 31 days with at least one failing example variant. Three of those are simply the missing modules (`2018/24`, `2021/23`, `2021/25`), leaving **28 implemented days with example failures**.
+`aoc -e` ran 24 days with at least one failing example variant. Three of those are simply the missing modules (`2018/24`, `2021/23`, `2021/25`), leaving **21 implemented days with example failures**.
 
 This section only covers implemented days.
 
@@ -166,25 +166,13 @@ This section only covers implemented days.
 
 | Day | Failing examples | Observed | Likely adaptation |
 | --- | --- | --- | --- |
-| [2015/19](2015/19.py) | 1, 2, 4 | Timeout (60 s); example 3 passes | Optimize the example search path |
+| [2015/19](2015/19.py) | 4 | Part B `-1` instead of `6`; examples 1–3 pass | TODO: the greedy reduction gets stuck on example 4; needs a search-based part B |
 
 ### 2016
 
 | Day | Failing examples | Observed | Likely adaptation |
 | --- | --- | --- | --- |
-| [2016/09](2016/09.py) | 1, 2, 4, 6 | Timeout (60 s) | Optimize decompression for long example inputs |
-| [2016/13](2016/13.py) | 1 | Timeout (60 s) | Avoid exploring the full space for small inputs |
-| [2016/20](2016/20.py) | 1 | Timeout (60 s) | Review search bounds |
-| [2016/22](2016/22.py) | 1 | Timeout (60 s) | Review search strategy |
-
-### 2017
-
-| Day | Failing examples | Observed | Likely adaptation |
-| --- | --- | --- | --- |
-| [2017/16](2017/16.py) | 1 | Part A and B wrong; fixed 16-letter alphabet, example uses 5 | Derive dance size from the input |
-| [2017/18](2017/18.py) | 2 | `PicklingError` on a local lambda | Avoid the unpicklable closure |
-| [2017/20](2017/20.py) | 1, 2 | Entry point returned no answers | Make example inputs return answers |
-| [2017/21](2017/21.py) | 1 | Entry point returned no answers | Make example inputs return answers |
+| [2016/13](2016/13.py) | 1 | Timeout (60 s) | TODO: the example is missing the goal-coordinate extra; it falls back to (31, 39) |
 
 ### 2018
 
