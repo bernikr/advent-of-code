@@ -1,16 +1,19 @@
 import operator
 import re
+from collections.abc import Iterable
 from copy import deepcopy
-
 from itertools import combinations, count
 from math import lcm
+from typing import Any
+
+from aocd_runner import NO_EXTRA, aocd_run_solver
 
 
-def part1(a):
+def part1(a, iters):
     pos = deepcopy(a)
     vel = [[0, 0, 0] for _ in a]
 
-    for _ in range(1000):
+    for _ in range(iters):
         for a, b in combinations(range(len(pos)), 2):
             for i in range(3):
                 if pos[a][i] > pos[b][i]:
@@ -48,16 +51,12 @@ def part2(a):
     return lcm(*period)
 
 
-def solve(inp, ispart1):
-    inp = [tuple(map(int, re.match(r'^<x=(-?\d+), y=(-?\d+), z=(-?\d+)>$', l).groups())) for l in inp.splitlines()]
-    return part1(inp) if ispart1 else part2(inp)
+def solve(inp: str, extra: dict[str, Any] = NO_EXTRA) -> Iterable[tuple[int, int | str]]:
+    iterations = extra.get("iterations", 1000)
+    inp = [tuple(map(int, re.match(r"^<x=(-?\d+), y=(-?\d+), z=(-?\d+)>$", l).groups())) for l in inp.splitlines()]
+    yield 1, part1(inp, iterations)
+    yield 2, part2(inp)
 
 
-if __name__ == '__main__':
-    from aocd import data, submit, AocdError
-
-    try:
-        submit(solve(data, True), part="a")
-        submit(solve(data, False), part="b")
-    except AocdError as e:
-        print(e)
+if __name__ == "__main__":
+    aocd_run_solver(solve)

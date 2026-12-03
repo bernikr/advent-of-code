@@ -1,7 +1,11 @@
 from collections import defaultdict
+from collections.abc import Iterable
+from typing import Any
 
-from aoc_utils import Vec, Dir
 from tqdm import tqdm
+
+from aoc_utils import Dir, Vec
+from aocd_runner import NO_EXTRA, aocd_run_solver
 
 rules1 = {
     ".": ("#", lambda d: d.turn_left()),
@@ -16,15 +20,13 @@ rules2 = {
 }
 
 
-def solve(inp, part1):
-    inp = inp.splitlines()
+def solve_part(inp, rules, iterations):
     sizex, sizey = len(inp[0]), len(inp)
     mapp = defaultdict(lambda: ".", {Vec(x, y): c for y, l in enumerate(inp) for x, c in enumerate(l)})
     pos = Vec(sizex // 2, sizey // 2)
     dir = Dir.UP
     count = 0
-    rules = rules1 if part1 else rules2
-    for _ in tqdm(range(10000 if part1 else 10000000)):
+    for _ in tqdm(range(iterations)):
         new_state, action = rules[mapp[pos]]
         mapp[pos] = new_state
         dir = action(dir)
@@ -34,11 +36,11 @@ def solve(inp, part1):
     return count
 
 
-if __name__ == '__main__':
-    from aocd import data, submit, AocdError
+def solve(inp: str, extra: dict[str, Any] = NO_EXTRA) -> Iterable[tuple[int, int | str]]:
+    inp = inp.splitlines()
+    yield 1, solve_part(inp, rules1, extra.get("iterations", 10000))
+    yield 2, solve_part(inp, rules2, extra.get("iterations", 10000000))
 
-    try:
-        submit(solve(data, True), part="a")
-        submit(solve(data, False), part="b")
-    except AocdError as e:
-        print(e)
+
+if __name__ == "__main__":
+    aocd_run_solver(solve)

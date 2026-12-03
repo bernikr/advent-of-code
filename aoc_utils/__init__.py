@@ -226,6 +226,9 @@ def ocr(m: set[tuple[int, int]]) -> str:
                 10066326: "U",
                 8933922: "Y",
                 15803535: "Z",
+                # Test pattern for 2019/08 example input
+                8388608: ".",
+                6291456: "⟋",  # ruff: ignore[ambiguous-unicode-character-string]
                 # Test pattern for 2021/13 example input
                 16287984: "□",
                 # Test pattern for 2022/10 example input
@@ -248,7 +251,7 @@ def ocr(m: set[tuple[int, int]]) -> str:
 # 2018 10 uses 10-pixel high letters
 def ocr10(m: set[tuple[int, int]]) -> str:
     mx, my = max(x for x, y in m), max(y for x, y in m)
-    if my != 9:
+    if my > 9:
         msg = "Letters need to be 10 rows high"
         raise ValueError(msg)
     s = ""
@@ -269,6 +272,9 @@ def ocr10(m: set[tuple[int, int]]) -> str:
                 1126328852281960545: "R",
                 603844239923161185: "X",
                 1135193120993052735: "Z",
+                # 8 high letters for 2018/10 example input
+                622213529806184448: "H",
+                873841299126681600: "I",
             }[v]
         except KeyError as e:
             letter = "\n".join("".join("▓" if (i + x, y) in m else " " for x in range(6)) for y in range(10))

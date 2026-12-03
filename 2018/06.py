@@ -1,3 +1,6 @@
+from aocd_runner import NO_EXTRA, aocd_run_solver
+from collections.abc import Iterable
+from typing import Any
 from collections import Counter
 
 
@@ -26,26 +29,22 @@ def part1(a):
     return max(c for a, c in Counter(area.values()).items() if a not in infinite_areas)
 
 
-def part2(a):
+def part2(a, max_distance):
     area = {}
     x_min, x_max = min(x[0] for x in a), max(x[0] for x in a)
     y_min, y_max = min(x[1] for x in a), max(x[1] for x in a)
     for i in range(x_min, x_max + 1):
         for j in range(y_min, y_max + 1):
-            area[(i, j)] = sum(distance((i, j), c) for c in a) < 10000
+            area[(i, j)] = sum(distance((i, j), c) for c in a) < max_distance
     return sum(area.values())
 
+# TODO example is missing the extra parameter for the max distance
+def solve(inp: str, extra: dict[str, Any] = NO_EXTRA) -> Iterable[tuple[int, int | str]]:
+    max_distance = extra.get("max_distance", 10000)
+    inp = [tuple(map(int, l.split(", "))) for l in inp.splitlines()]
+    yield 1, part1(inp)
+    yield 2, part2(inp, max_distance)
 
-def solve(inp, ispart1):
-    inp = [tuple(map(int, l.split(', '))) for l in inp.splitlines()]
-    return part1(inp) if ispart1 else part2(inp)
 
-
-if __name__ == '__main__':
-    from aocd import data, submit, AocdError
-
-    try:
-        submit(solve(data, True), part="a")
-        submit(solve(data, False), part="b")
-    except AocdError as e:
-        print(e)
+if __name__ == "__main__":
+    aocd_run_solver(solve)

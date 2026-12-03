@@ -1,3 +1,6 @@
+from aocd_runner import NO_EXTRA, aocd_run_solver
+from typing import Any
+from collections.abc import Iterable
 import itertools
 import re
 from collections import defaultdict
@@ -22,10 +25,10 @@ def part1(a):
         for l in dep.values():
             if next_step in l:
                 l.remove(next_step)
-    return ''.join(order)
+    return "".join(order)
 
 
-def part2(a):
+def part2(a, delay, n_workers):
     dep = get_dependencies(a)
     workers = []
     for t in itertools.count():
@@ -35,25 +38,23 @@ def part2(a):
                     if step in l:
                         l.remove(step)
                 workers.remove((finished, step))
-        while len(workers) < 5 and any(len(l) == 0 for l in dep.values()):
+        while len(workers) < n_workers and any(len(l) == 0 for l in dep.values()):
             next_step = min(s for s in dep.keys() if len(dep[s]) == 0)
             del dep[next_step]
-            workers.append((t + 60 + ord(next_step) - ord('A') + 1, next_step))
+            workers.append((t + delay + ord(next_step) - ord("A") + 1, next_step))
         if len(workers) == 0:
             return t
 
 
-def solve(inp, ispart1):
-    inp = [re.match(r'Step ([A-Z]) must be finished before step ([A-Z]) can begin.', l).groups()
-           for l in inp.splitlines()]
-    return part1(inp) if ispart1 else part2(inp)
+def solve(inp: str, extra: dict[str, Any] = NO_EXTRA) -> Iterable[tuple[int, int | str]]:
+    delay = extra.get("delay", 60)
+    n_workers = extra.get("n_workers", 5)
+    inp = [
+        re.match(r"Step ([A-Z]) must be finished before step ([A-Z]) can begin.", l).groups() for l in inp.splitlines()
+    ]
+    yield 1, part1(inp)
+    yield 2, part2(inp, delay, n_workers)
 
 
-if __name__ == '__main__':
-    from aocd import data, submit, AocdError
-
-    try:
-        submit(solve(data, True), part="a")
-        submit(solve(data, False), part="b")
-    except AocdError as e:
-        print(e)
+if __name__ == "__main__":
+    aocd_run_solver(solve)

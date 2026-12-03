@@ -1,4 +1,8 @@
+from collections.abc import Iterable
 from itertools import chain
+from typing import Any
+
+from aocd_runner import NO_EXTRA, aocd_run_solver
 
 
 def get_neighbors(x, y):
@@ -24,13 +28,17 @@ def part1(inp):
                 nf += f
         field = nf
         if field in layouts:
-            return sum(2 ** n for n, c in enumerate(field) if c == '#')
+            return sum(2**n for n, c in enumerate(field) if c == "#")
         layouts.append(field)
 
 
 def get_recursive_neighbors(x, y, d):
-    neighbors = list(filter(lambda c: 0 <= c[0] < 5 and 0 <= c[1] < 5 and not c[:2] == (2, 2),
-                            [(x - 1, y, d), (x + 1, y, d), (x, y - 1, d), (x, y + 1, d)]))
+    neighbors = list(
+        filter(
+            lambda c: 0 <= c[0] < 5 and 0 <= c[1] < 5 and not c[:2] == (2, 2),
+            [(x - 1, y, d), (x + 1, y, d), (x, y - 1, d), (x, y + 1, d)],
+        )
+    )
     if x == 0:
         neighbors.append((1, 2, d - 1))
     if x == 4:
@@ -50,9 +58,9 @@ def get_recursive_neighbors(x, y, d):
     return neighbors
 
 
-def part2(inp):
-    bugs = {(i % 5, i // 5, 0) for i, c in enumerate(inp) if c == '#'}
-    for _ in range(200):
+def part2(inp, iterations):
+    bugs = {(i % 5, i // 5, 0) for i, c in enumerate(inp) if c == "#"}
+    for _ in range(iterations):
         poi = set(chain(chain.from_iterable(get_recursive_neighbors(*b) for b in bugs), bugs))
         nb = set()
         for p in poi:
@@ -63,16 +71,12 @@ def part2(inp):
     return len(bugs)
 
 
-def solve(inp, ispart1):
-    inp = ''.join(inp.splitlines())
-    return part1(inp) if ispart1 else part2(inp)
+def solve(inp: str, extra: dict[str, Any] = NO_EXTRA) -> Iterable[tuple[int, int | str]]:
+    iterations = extra.get("iterations", 200)
+    inp = "".join(inp.splitlines())
+    yield 1, part1(inp)
+    yield 2, part2(inp, iterations)
 
 
-if __name__ == '__main__':
-    from aocd import data, submit, AocdError
-
-    try:
-        submit(solve(data, True), part="a")
-        submit(solve(data, False), part="b")
-    except AocdError as e:
-        print(e)
+if __name__ == "__main__":
+    aocd_run_solver(solve)
