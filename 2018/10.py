@@ -4,7 +4,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import Any
 
-from aoc_utils import Vec, ocr10
+from aoc_utils import Vec, ocr
 from aocd_runner import NO_EXTRA, aocd_run_solver
 
 
@@ -41,7 +41,7 @@ def solve(inp: str, extra: dict[str, Any] = NO_EXTRA) -> Iterable[tuple[int, int
             ymin, ymax = min(yvals), max(yvals)
             ps = {p.pos - Vec(xmin, ymin) for p in inp}
             # print("\n".join("".join("#" if (x,y) in ps else "." for x in range(xmax-xmin+1)) for y in range(ymax-ymin+1)))
-            yield 1, ocr10(ps)
+            yield 1, ocr(ps)
             yield 2, t
             return
 

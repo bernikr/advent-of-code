@@ -33,7 +33,7 @@ def solve2(inp):
 def solve(inp: str) -> Iterable[tuple[int, int | str]]:
     inp = [tuple(l.split(" ")) for l in inp.splitlines()]
     yield 1, solve1(inp)
-    yield 2, solve2(inp).replace("t1t2t3t4t5t6t7t8", "CRT")
+    yield 2, solve2(inp)
 
 
 if __name__ == "__main__":

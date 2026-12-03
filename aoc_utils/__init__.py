@@ -8,7 +8,7 @@ from collections.abc import Callable, Collection, Iterable
 from enum import Enum
 from functools import reduce
 from heapq import heappop, heappush
-from itertools import islice, product
+from itertools import islice, pairwise, product
 from math import sqrt
 from typing import Literal, Self
 
@@ -199,15 +199,17 @@ def nth[T](iterable: Iterable[T], n: int) -> T:
 
 # Adapted from https://www.reddit.com/r/adventofcode/comments/rf7onx/2021_day_13_solutions/hocy115/
 def ocr(m: set[tuple[int, int]]) -> str:
-    mx, my = max(x for x, y in m), max(y for x, y in m)
-    if my > 5:
-        msg = "Letters need to be 6 rows high"
-        raise ValueError(msg)
+    mx, my = map(max, zip(*m))
     s = ""
-    for i in range(0, mx + 1, 5):
-        v = int("".join("1" if (i + x, y) in m else "0" for y in range(6) for x in range(4)), 2)
+    splits = [-1] + [x for x in range(mx + 1) if x not in {p[0] for p in m}] + [mx + 1]
+    for a, b in pairwise(splits):
+        binary = "".join("1" if (x, y) in m else "0" for y in range(my + 1) for x in range(a + 1, b))
+        if not binary:
+            continue
+        v = int(binary, 2)
         try:
             s += {
+                # 6 high letters for most days
                 6922137: "A",
                 15329694: "B",
                 6916246: "C",
@@ -226,39 +228,7 @@ def ocr(m: set[tuple[int, int]]) -> str:
                 10066326: "U",
                 8933922: "Y",
                 15803535: "Z",
-                # Test pattern for 2019/08 example input
-                8388608: ".",
-                6291456: "⟋",  # ruff: ignore[ambiguous-unicode-character-string]
-                # Test pattern for 2021/13 example input
-                16287984: "□",
-                # Test pattern for 2022/10 example input
-                13565951: "t1",
-                9900172: "t2",
-                3395376: "t3",
-                6385903: "t4",
-                13111048: "t5",
-                10281201: "t6",
-                4079375: "t7",
-                6783088: "t8",
-            }[v]
-        except KeyError as e:
-            letter = "\n".join("".join("▓" if (i + x, y) in m else " " for x in range(4)) for y in range(6))
-            print(f"Unknown Letter with id {v}:\n\n{letter}")
-            raise KeyError from e
-    return s
-
-
-# 2018 10 uses 10-pixel high letters
-def ocr10(m: set[tuple[int, int]]) -> str:
-    mx, my = max(x for x, y in m), max(y for x, y in m)
-    if my > 9:
-        msg = "Letters need to be 10 rows high"
-        raise ValueError(msg)
-    s = ""
-    for i in range(0, mx + 1, 8):
-        v = int("".join("1" if (i + x, y) in m else "0" for y in range(10) for x in range(6)), 2)
-        try:
-            s += {
+                # 10 high letters for 2018/10
                 221386771471407201: "A",
                 1126328852231362686: "B",
                 549863600932653150: "C",
@@ -273,13 +243,19 @@ def ocr10(m: set[tuple[int, int]]) -> str:
                 603844239923161185: "X",
                 1135193120993052735: "Z",
                 # 8 high letters for 2018/10 example input
-                622213529806184448: "H",
-                873841299126681600: "I",
+                602972669489: "H",
+                15279255: "I",
+                # Test pattern for 2019/08 example input
+                1: ".",
+                3: "⟋",  # ruff: ignore[ambiguous-unicode-character-string]
+                # Test pattern for 2021/13 example input
+                33080895: "□",
+                # Test pattern for 2022/10 example input
+                1413477651822850302603906517149416362267066266746895180464729154962067424: "CRT",
             }[v]
         except KeyError as e:
-            letter = "\n".join("".join("▓" if (i + x, y) in m else " " for x in range(6)) for y in range(10))
-            print(f"Unknown Letter with id {v}:\n\n{letter}")
-            raise KeyError from e
+            letter = "\n".join("".join("▓" if (x, y) in m else " " for x in range(a + 1, b)) for y in range(my + 1))
+            print(f"Unknown Letter with id {v}:\n\n{letter}\n")
     return s
 
 
