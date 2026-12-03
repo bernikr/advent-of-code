@@ -1,8 +1,11 @@
 import random
 from collections.abc import Iterable
 from itertools import chain, combinations, product
+from typing import Any
 
 import networkx as nx
+
+from aocd_runner.helper import NO_EXTRA, aocd_run_solver
 
 INPUT_BIT_LENGTH = 45
 
@@ -48,15 +51,16 @@ def build_ripple_carry_adder(input_bit_length: int) -> "nx.DiGraph[str]":
     return nx.relabel_nodes(g, {f"c{input_bit_length - 1:02}": f"z{input_bit_length:02}"}, copy=False)
 
 
-def solve(inp: str) -> Iterable[tuple[int, int | str]]:
+def solve(inp: str, extra: dict[str, Any] = NO_EXTRA) -> Iterable[tuple[int, int | str]]:  # ruff: ignore[unused-function-argument]
     inputs, gates = inp.split("\n\n")
     inputs = {a[:3]: a[5] == "1" for a in inputs.splitlines()}
     gates = {a[-3:]: (a[4:-11], a[:3], a[-10:-7]) for a in gates.splitlines()}
     yield 1, sum(1 << int(a[1:]) for a in gates if a[0] == "z" and get_gate_value(a, inputs, gates))
 
     if len(inputs) // 2 != INPUT_BIT_LENGTH:
-        msg = f"Input does not use {INPUT_BIT_LENGTH}-bit inputs"
-        raise ValueError(msg)
+        print(f"Input length {len(inputs) // 2} not supported for part 2")
+        yield 2, "not supported" # TODO examples for part 2 stil failing
+        return
 
     swaps = set()
     candidates = set(gates)
@@ -113,10 +117,4 @@ def narrow_swap_candidates(gates: dict[str, tuple[str, str, str]], swap_candidat
 
 
 if __name__ == "__main__":
-    from aocd import AocdError, data, submit
-
-    try:
-        for part, solution in solve(data):
-            submit(solution, part=("a", "b")[part - 1])
-    except AocdError as e:
-        print(e)
+    aocd_run_solver(solve)

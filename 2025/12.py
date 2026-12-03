@@ -12,8 +12,8 @@ def solve(inp: str) -> Iterable[tuple[int, int | str]]:
     yield 1, sum(1 for x in inp if can_fit(x))
 
 
-# This only works for the simple case with enough space for every 3x3 block.
-# TODO at least also check lower bounds to error out on non-tivial cases
+# TODO This only works for the simple case with enough space for every 3x3 block.
+# at least also check lower bounds to error out on non-tivial cases
 def can_fit(inp: tuple[int, ...]) -> bool:
     x, y, *a = inp
     x //= 3

@@ -4,13 +4,14 @@ from collections.abc import Iterable
 from itertools import product
 
 from aoc_utils import create_map
+from aocd_runner.helper import aocd_run_solver
 
 
 def solve(inp: str) -> Iterable[tuple[int, int | str]]:
     mapp = create_map(inp)
     antennas = defaultdict(set)
     for p, c in mapp.items():
-        if c != ".":
+        if c.isalnum():
             antennas[c].add(p)
     antinodes1 = set()
     antinodes2 = set()
@@ -31,10 +32,4 @@ def solve(inp: str) -> Iterable[tuple[int, int | str]]:
 
 
 if __name__ == "__main__":
-    from aocd import AocdError, data, submit
-
-    try:
-        for part, solution in solve(data):
-            submit(solution, part=("a", "b")[part - 1])
-    except AocdError as e:
-        print(e)
+    aocd_run_solver(solve)

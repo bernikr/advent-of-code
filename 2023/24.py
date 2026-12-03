@@ -1,9 +1,12 @@
 import re
+from collections.abc import Iterable
 from itertools import combinations
+from typing import Any
 
 import sympy as sp
 
-from aoc_utils import Vec, Box
+from aoc_utils import Box, Vec
+from aocd_runner import NO_EXTRA, aocd_run_solver
 
 
 def intersect_paths(paths):
@@ -25,30 +28,28 @@ def intersect_paths(paths):
     return p1 + t1 * d1
 
 
-def solve(inp, part1):
-    stones = [(Vec(a, b, c), Vec(d, e, f)) for a, b, c, d, e, f in
-              (map(int, re.findall(r"-?\d+", l)) for l in inp.splitlines())]
-    if part1:
-        stones2d = [(Vec(a, b), Vec(c, d)) for (a, b, _), (c, d, _) in stones]
-        test_area = Box((200000000000000,) * 2, (400000000000000,) * 2)
-        return sum(p is not None and p in test_area for p in map(intersect_paths, combinations(stones2d, 2)))
-    else:
-        pos = sp.symarray("pos", 3)
-        dir = sp.symarray("dir", 3)
-        t = sp.symarray("t", 3)
-        equations = []
-        for i, (stone_pos, stone_dir) in enumerate(stones[:3]):
-            for d in range(3):
-                equations.append(sp.Eq(pos[d] + t[i] * dir[d], stone_pos[d] + t[i] * stone_dir[d]))
-        res = sp.solve(equations)
-        return sum(int(res[0][n]) for n in pos)
+def solve(inp: str, extra: dict[str, Any] = NO_EXTRA) -> Iterable[tuple[int, int | str]]:
+    stones = [
+        (Vec(a, b, c), Vec(d, e, f))
+        for a, b, c, d, e, f in (map(int, re.findall(r"-?\d+", l)) for l in inp.splitlines())
+    ]
+
+    stones2d = [(Vec(a, b), Vec(c, d)) for (a, b, _), (c, d, _) in stones]
+    test_area = Box(
+        (extra.get("test_area_min", 200000000000000),) * 2, (extra.get("test_area_max", 400000000000000),) * 2
+    )
+    yield 1, sum(p is not None and p in test_area for p in map(intersect_paths, combinations(stones2d, 2)))
+
+    pos = sp.symarray("pos", 3)
+    dir = sp.symarray("dir", 3)
+    t = sp.symarray("t", 3)
+    equations = []
+    for i, (stone_pos, stone_dir) in enumerate(stones[:3]):
+        for d in range(3):
+            equations.append(sp.Eq(pos[d] + t[i] * dir[d], stone_pos[d] + t[i] * stone_dir[d]))
+    res = sp.solve(equations)
+    yield 2, sum(int(res[0][n]) for n in pos)
 
 
-if __name__ == '__main__':
-    from aocd import data, submit, AocdError
-
-    try:
-        submit(solve(data, True), part="a")
-        submit(solve(data, False), part="b")
-    except AocdError as e:
-        print(e)
+if __name__ == "__main__":
+    aocd_run_solver(solve)
