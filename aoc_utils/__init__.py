@@ -253,7 +253,7 @@ def ocr(m: set[tuple[int, int]]) -> str:
                 # Test pattern for 2022/10 example input
                 1413477651822850302603906517149416362267066266746895180464729154962067424: "CRT",
             }[v]
-        except KeyError as e:
+        except KeyError:
             letter = "\n".join("".join("▓" if (x, y) in m else " " for x in range(a + 1, b)) for y in range(my + 1))
             print(f"Unknown Letter with id {v}:\n\n{letter}\n")
     return s
