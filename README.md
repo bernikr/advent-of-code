@@ -27,6 +27,8 @@ those days' results below were updated.
 
 A day counts as **solved** when both parts are accepted, or when the day is a one-part final day and part A is accepted.
 
+A year counts as **complete** only when every day is solved and no example fails. A fully solved year with at least one failing example is **nearly complete** instead.
+
 ## At a glance
 
 | Area | Count |
@@ -47,36 +49,36 @@ The 265 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 
 | Year | Day slots | Solved | Completion | Status | Open items |
 | --- | ---: | ---: | ---: | --- | --- |
-| 2015 | 25 | 25 | 100% | ✅ Complete | — |
-| 2016 | 25 | 25 | 100% | ✅ Complete | — |
-| 2017 | 25 | 25 | 100% | ✅ Complete | — |
-| 2018 | 25 | 20 | 80% | ❌ Incomplete | `19`, `21`, `22b`, `23b`, `24` |
-| 2019 | 25 | 24 | 96% | 🟡 Nearly complete | `22b` placeholder |
-| 2020 | 25 | 24 | 96% | 🟡 Nearly complete | `21b` flaky |
+| 2015 | 25 | 25 | 100% | 🟡 Nearly complete | `19` example |
+| 2016 | 25 | 25 | 100% | 🟡 Nearly complete | `09`, `13`, `20`, `22` examples |
+| 2017 | 25 | 25 | 100% | 🟡 Nearly complete | `16`, `18`, `20`, `21` examples |
+| 2018 | 25 | 20 | 80% | ❌ Incomplete | `19`, `21`, `22b`, `23b`, `24`; 8 example failures |
+| 2019 | 25 | 24 | 96% | 🟡 Nearly complete | `22b` placeholder; 5 example failures |
+| 2020 | 25 | 24 | 96% | 🟡 Nearly complete | `21b` flaky; 2 example failures |
 | 2021 | 25 | 21 | 84% | ❌ Incomplete | `22`, `23`, `24`, `25` |
-| 2022 | 25 | 25 | 100% | ✅ Complete | — |
-| 2023 | 25 | 25 | 100% | ✅ Complete | — |
-| 2024 | 25 | 25 | 100% | ✅ Complete | — |
-| 2025 | 12 | 12 | 100% | ✅ Complete | — |
+| 2022 | 25 | 25 | 100% | 🟡 Nearly complete | `22` example |
+| 2023 | 25 | 25 | 100% | 🟡 Nearly complete | `21` example |
+| 2024 | 25 | 25 | 100% | 🟡 Nearly complete | `24` example |
+| 2025 | 12 | 12 | 100% | 🟡 Nearly complete | `12` example |
 | 2026 | 3 | 3 | 100% of released | 🟢 In progress | Event ongoing |
 
 ### Complete years
 
-- **2015** — 25/25
-- **2016** — 25/25
-- **2017** — 25/25
-- **2022** — 25/25
-- **2023** — 25/25
-- **2024** — 25/25
-- **2025** — 12/12
-- **2026** — 3/3 released days solved; the event is still running
+- **2026** — 3/3 released days solved with no failing examples; the event is still running
 
 ### Years still open
 
-- **2018** — one timeout, two missing days, two unverified part B answers
-- **2019** — part B of day 22 is a placeholder
-- **2020** — part B of day 21 is non-deterministic
+- **2015** — day 19 has a failing example
+- **2016** — days 09, 13, 20, and 22 have failing examples
+- **2017** — days 16, 18, 20, and 21 have failing examples
+- **2018** — one timeout, two missing days, two unverified part B answers, and eight days with failing examples
+- **2019** — part B of day 22 is a placeholder and five days have failing examples
+- **2020** — part B of day 21 is non-deterministic and two days have failing examples
 - **2021** — one timeout and three missing days
+- **2022** — day 22 has a failing example
+- **2023** — day 21 has a failing example
+- **2024** — day 24 has a failing example
+- **2025** — day 12 has a failing example
 
 ## Missing implementations
 
