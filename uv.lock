@@ -40,11 +40,11 @@ wheels = [
 
 [[package]]
 name = "aocd-example-parser"
-version = "2026.12.3"
+version = "2026.12.4"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/ce/f9/957914c9b169ea08e62a959242a755550028446d64363514c3ecbff2a3e4/aocd_example_parser-2026.12.3.tar.gz", hash = "sha256:80a6a722f7a306f940f1f4f5f44ab4bb8b68f853e9a77bc0cff49432915de442", size = 15566, upload-time = "2026-12-03T06:01:19.216Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f4/40/24f56c97667e2db8e0a63e2e043a53aa73e4922594f29152536639bee7b6/aocd_example_parser-2026.12.4.tar.gz", hash = "sha256:5bf7d8ec4fb3d77085c8e0664735c30416885ec1dff5d3c05f02e35348cb7c3c", size = 15576, upload-time = "2026-12-04T19:58:41.663Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b9/44/c540a449a9124a8007f867fe4d9d2c06d729409c0d9d595d14c1dcfc03da/aocd_example_parser-2026.12.3-py3-none-any.whl", hash = "sha256:b8f7c927177e952188e7c0e7555cbc77dd85602fb0dfee83bbded6d8c5d5fd29", size = 13391, upload-time = "2026-12-03T06:01:18.171Z" },
+    { url = "https://files.pythonhosted.org/packages/01/46/696dc7dc88112bb845fecc3b6d009f46abf48c7a56b000cf787c868de040/aocd_example_parser-2026.12.4-py3-none-any.whl", hash = "sha256:9a6f0fa7cd224d4960d4fa97365e994fd1a06d91ac9d1c196bc1c29b9c52aca8", size = 13403, upload-time = "2026-12-04T19:58:40.716Z" },
 ]
 
 [[package]]
@@ -888,32 +888,32 @@ wheels = [
 
 [[package]]
 name = "types-networkx"
-version = "3.6.1.20261126"
+version = "3.6.1.20261204"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/b3/0a/ca44c8ec1d7be0563cad686ba758db9228aff6cf7ec9aaf6b53c9127e2d1/types_networkx-3.6.1.20261126.tar.gz", hash = "sha256:922d6673a50bba741cb484f727999b02450cbd97be5f11d38b518fd620a98bc7", size = 78042, upload-time = "2026-11-26T10:07:54.526Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/af/a0/1923e229591dfaa2ee486a30c19d27c82f5680ecc0539c1682838310c9f7/types_networkx-3.6.1.20261204.tar.gz", hash = "sha256:11080e935777a3f53501662eb77e98b4fd62f03cad5a582edd68d87cb0a074ea", size = 78066, upload-time = "2026-12-04T02:37:43.009Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7a/b8/587ea92250df5dfa1cd05f08b6f0943fd585c19ac60e498cc4b335031646/types_networkx-3.6.1.20261126-py3-none-any.whl", hash = "sha256:9ae31365169682bed2dd2c66debb15d94279c70fee030d773a15c94eb28ed165", size = 168155, upload-time = "2026-11-26T10:07:53.29Z" },
+    { url = "https://files.pythonhosted.org/packages/81/15/ec610095ee4d4ce82b293ee0a60691c5662c71b62e0a6f5851ef191b9a6e/types_networkx-3.6.1.20261204-py3-none-any.whl", hash = "sha256:1f6bced01e89b98be90a46d298949ff3e74d1d0363ced03ec2ddeab975cae516", size = 168166, upload-time = "2026-12-04T02:37:41.909Z" },
 ]
 
 [[package]]
 name = "types-shapely"
-version = "2.2.0.20261122"
+version = "2.2.0.20261204"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f4/5a/508ed77840d77e954b21cefbae28eea1cf14538b03bcb4ad4ae11ffb85b0/types_shapely-2.2.0.20261122.tar.gz", hash = "sha256:7a0a32e172fd4f403c09512e0659acdf4ee8b5484d9b83f55906e022e9a289ea", size = 28548, upload-time = "2026-11-22T09:00:24.328Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a6/71/32bd0c51704af79c76b012fd0d827ba8a01f7e35d7ad551bab717ea12714/types_shapely-2.2.0.20261204.tar.gz", hash = "sha256:9ec75472951c57f6d1abe1b98db642ec693b71829c911820c3fc8da84abc8ae2", size = 28616, upload-time = "2026-12-04T02:38:26.876Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fc/ca/4cff01adb3b1b204c396b5fd66c16f4ee2b9ca143015deaf17eb19faf42b/types_shapely-2.2.0.20261122-py3-none-any.whl", hash = "sha256:b6bbcd5556f5c3c171210891a9fa73f67f528c2a88f07bf49ecc17a1f3745094", size = 39444, upload-time = "2026-11-22T09:00:23.551Z" },
+    { url = "https://files.pythonhosted.org/packages/dc/3a/b04296452d18c43234420897d4fb7ed06b411a9802e2b47e3c7adaff84b9/types_shapely-2.2.0.20261204-py3-none-any.whl", hash = "sha256:05f098924ee83cbfd665fed3e79b81c8274afe80c63e6c9633d54ffa17cd7c2a", size = 39450, upload-time = "2026-12-04T02:38:26.078Z" },
 ]
 
 [[package]]
 name = "types-tqdm"
-version = "4.70.0.20261201"
+version = "4.70.0.20261204"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/2b/01/1b942d4f8e95c831ca1dea0e85399fa91724ba77a0466a860e6c061b65c4/types_tqdm-4.70.0.20261201.tar.gz", hash = "sha256:bba4b918f969aa67943876a9c9af9c0fb24c4b61ddf1da515f82d84bcdf6fe74", size = 19814, upload-time = "2026-12-01T18:12:28.008Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a4/4a/2fd88799155eddb2540353c7a33f681728dc509ef0a8b9d53330f97cda7a/types_tqdm-4.70.0.20261204.tar.gz", hash = "sha256:47a361193c5bfa04c1963e3432d3d0a61fe986f41945f79a509da0ce096b4b8e", size = 19836, upload-time = "2026-12-04T02:37:45.746Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e6/5e/c72c21a60a0fdbc8bdb1ef908d283b95bff3895878771140f57a6e5fe93a/types_tqdm-4.70.0.20261201-py3-none-any.whl", hash = "sha256:1dc7b174a6cf3ef672ce836c53adf5cf03e3de722c95ee7399d37f718ae9fe2f", size = 25504, upload-time = "2026-12-01T18:12:27.013Z" },
+    { url = "https://files.pythonhosted.org/packages/11/f4/83ff5da7d7cf32f98a0848d27b6c63dc85aa506106eabdb144cfcfe87419/types_tqdm-4.70.0.20261204-py3-none-any.whl", hash = "sha256:fff519ad3719e74259d63f41236b80505fa12c8dc28f2f0bcf70b5a30f55197e", size = 25503, upload-time = "2026-12-04T02:37:44.85Z" },
 ]
 
 [[package]]

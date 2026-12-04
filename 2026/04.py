@@ -23,8 +23,8 @@ def merge_pattern(a: str, b: str) -> str:
 
 
 def is_valid(code: str, pattern_len: int) -> bool:
-    pattern: str = "?" * pattern_len
-    for i in range(0, len(code), pattern_len):
+    pattern: str = code[:pattern_len]
+    for i in range(pattern_len, len(code), pattern_len):
         try:
             pattern = merge_pattern(pattern, code[i : i + pattern_len])
         except InvalidCode:

@@ -11,7 +11,7 @@ dependencies = [
     "sympy>=1.14.0",
     "numpy>=2.5.5",
     "scipy>=1.18.1",
-    "regex>=2026.11.30",
+    "regex>=2026.12.2",
     "advent-of-code-data>=2.2.1",
     "setuptools>=84.2.1",
     "portion>=2.6.3",
@@ -25,9 +25,9 @@ dependencies = [
 dev = [
     "mypy>=2.4.1",
     "ruff>=0.17.6",
-    "types-networkx>=3.6.1.20261126",
-    "types-shapely>=2.2.0.20261122",
-    "types-tqdm>=4.70.0.20261201",
+    "types-networkx>=3.6.1.20261204",
+    "types-shapely>=2.2.0.20261204",
+    "types-tqdm>=4.70.0.20261204",
 ]
 
 [build-system]
