@@ -163,7 +163,7 @@ requires-dist = [
     { name = "networkx", specifier = ">=3.7" },
     { name = "numpy", specifier = ">=2.5.5" },
     { name = "portion", specifier = ">=2.6.3" },
-    { name = "regex", specifier = ">=2026.11.30" },
+    { name = "regex", specifier = ">=2026.12.2" },
     { name = "scipy", specifier = ">=1.18.1" },
     { name = "setuptools", specifier = ">=84.2.1" },
     { name = "shapely", specifier = ">=2.2.0" },
@@ -175,9 +175,9 @@ requires-dist = [
 dev = [
     { name = "mypy", specifier = ">=2.4.1" },
     { name = "ruff", specifier = ">=0.17.6" },
-    { name = "types-networkx", specifier = ">=3.6.1.20261126" },
-    { name = "types-shapely", specifier = ">=2.2.0.20261122" },
-    { name = "types-tqdm", specifier = ">=4.70.0.20261201" },
+    { name = "types-networkx", specifier = ">=3.6.1.20261204" },
+    { name = "types-shapely", specifier = ">=2.2.0.20261204" },
+    { name = "types-tqdm", specifier = ">=4.70.0.20261204" },
 ]
 
 [[package]]

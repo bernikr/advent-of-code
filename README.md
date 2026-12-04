@@ -5,7 +5,7 @@ Status snapshot for this repository, based on:
 - `aoc -t 120` — full solver run with a 120 second timeout.
 - `aoc -e` — example run with a 60 second timeout per example.
 
-Snapshot date: 2026-12-03.
+Snapshot date: 2026-12-04.
 
 ## Benchmark environment
 
@@ -33,8 +33,8 @@ A year counts as **complete** only when every day is solved and no counted examp
 
 | Area | Count |
 | --- | ---: |
-| Day slots in scope | 265 |
-| Solved | 254 (95.8%) |
+| Day slots in scope | 266 |
+| Solved | 255 (95.9%) |
 | Open | 11 |
 | — Missing implementation | 5 |
 | — Timed out (≥ 120 s) | 2 |
@@ -44,7 +44,7 @@ A year counts as **complete** only when every day is solved and no counted examp
 | Implemented days with a failing example (counted) | 17 |
 | Examples blocked on missing parameters | 4 |
 
-The 265 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), and the 3 released days of 2026.
+The 266 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), and the 4 released days of 2026.
 
 ## Per-year status
 
@@ -61,13 +61,13 @@ The 265 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 | 2023 | 25 | 25 | 100% | 🟡 Nearly complete | `21` example |
 | 2024 | 25 | 25 | 100% | 🟡 Nearly complete | `24` example |
 | 2025 | 12 | 12 | 100% | 🟡 Nearly complete | `12` example |
-| 2026 | 3 | 3 | 100% of released | 🟢 In progress | Event ongoing |
+| 2026 | 4 | 4 | 100% of released | 🟢 In progress | Event ongoing |
 
 ### Complete years
 
 - **2016** — 25/25
 - **2017** — 25/25
-- **2026** — 3/3 released days solved with no failing examples; the event is still running
+- **2026** — 4/4 released days solved with no failing examples; the event is still running
 
 ### Years still open
 
