@@ -5,7 +5,7 @@ from aocd_runner import aocd_run_solver
 
 
 def solve(inp: str) -> Iterable[tuple[int, int | str]]:
-    inp = [
+    inp: list[tuple[int, ...]] = [
         tuple(map(int, re.match(r"(\d+)x(\d+): (\d+) (\d+) (\d+) (\d+) (\d+) (\d+)", l).groups()))  # type: ignore[union-attr]
         for l in inp.rsplit("\n\n", maxsplit=1)[-1].splitlines()
     ]

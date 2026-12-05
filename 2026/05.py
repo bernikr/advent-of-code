@@ -1,7 +1,7 @@
 import re
 from collections.abc import Iterable
 from itertools import count
-from typing import Any
+from typing import Any, reveal_type
 
 from aocd_runner import aocd_run_solver
 
@@ -24,7 +24,8 @@ def apply(act: tuple[Any, ...], val: int) -> int:
 
 
 def solve(inp: str) -> Iterable[tuple[int, int | str]]:
-    inp = [re.match(r"^\[(\d+)?([^\d]+)?(\d+)?\]$", l).groups() for l in inp.split(" ")]
+    inp: list[tuple[str | Any, ...]] = [re.match(r"^\[(\d+)?([^\d]+)?(\d+)?\]$", l).groups() for l in inp.split(" ")]  # ty: ignore[missing-union-attribute]
+    reveal_type(inp)
     states = front = {0}
     for i in count(1):
         front = {apply(action, x) for action in inp for x in front}

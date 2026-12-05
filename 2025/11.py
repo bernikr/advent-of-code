@@ -1,6 +1,6 @@
 import operator
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Hashable, Iterable
 from functools import reduce
 from itertools import pairwise
 
@@ -26,7 +26,7 @@ def solve(inp: str) -> Iterable[tuple[int, int | str]]:
         yield 2, reduce(operator.mul, (count_paths(g, a, b) for a, b in pairwise(order)), 1)
 
 
-def count_paths[T](g: "nx.DiGraph[T]", start: T, end: T) -> int:
+def count_paths[T: Hashable](g: "nx.DiGraph[T]", start: T, end: T) -> int:
     assert nx.is_directed_acyclic_graph(g), "graph is not acyclic"
     order = list(nx.topological_sort(g))
     order = order[order.index(start) : order.index(end)]
