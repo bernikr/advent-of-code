@@ -5,7 +5,7 @@ Status snapshot for this repository, based on:
 - `aoc -t 120` — full solver run with a 120 second timeout.
 - `aoc -e` — example run with a 60 second timeout per example.
 
-Snapshot date: 2026-12-04.
+Snapshot date: 2026-12-05.
 
 ## Benchmark environment
 
@@ -17,13 +17,14 @@ the reference for future timing comparisons:
 - OS: Debian 13, Linux 6.12.117
 - Python: 3.14.10
 
-The full run reported 980.31 s of summed solver time, including 241 s spent in
-the two runs that hit the 120 s timeout. The example run covered 599 variants
-across 247 days and reported 1539.81 s, including 18 runs that hit the 60 s
-timeout.
+The full run reported 980.31 s of summed solver time for 266 day slots,
+including 241 s spent in the two runs that hit the 120 s timeout. `2026/05` was
+added afterwards and solves in about 0.10 s. The example run covered 599
+variants across 247 days and reported 1539.81 s, including 18 runs that hit the
+60 s timeout; the single `2026/05` example also passes.
 
-Days whose solutions changed after the full run were rerun individually; only
-those days' results below were updated.
+Days whose solutions changed after the full run, and days released after it,
+were rerun individually; only those days' results below were updated.
 
 A day counts as **solved** when both parts are accepted, or when the day is a one-part final day and part A is accepted.
 
@@ -33,8 +34,8 @@ A year counts as **complete** only when every day is solved and no counted examp
 
 | Area | Count |
 | --- | ---: |
-| Day slots in scope | 266 |
-| Solved | 255 (95.9%) |
+| Day slots in scope | 267 |
+| Solved | 256 (95.9%) |
 | Open | 11 |
 | — Missing implementation | 5 |
 | — Timed out (≥ 120 s) | 2 |
@@ -44,7 +45,7 @@ A year counts as **complete** only when every day is solved and no counted examp
 | Implemented days with a failing example (counted) | 17 |
 | Examples blocked on missing parameters | 4 |
 
-The 266 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), and the 4 released days of 2026.
+The 267 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), and the 5 released days of 2026.
 
 ## Per-year status
 
@@ -61,13 +62,13 @@ The 266 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 | 2023 | 25 | 25 | 100% | 🟡 Nearly complete | `21` example |
 | 2024 | 25 | 25 | 100% | 🟡 Nearly complete | `24` example |
 | 2025 | 12 | 12 | 100% | 🟡 Nearly complete | `12` example |
-| 2026 | 4 | 4 | 100% of released | 🟢 In progress | Event ongoing |
+| 2026 | 5 | 5 | 100% of released | 🟢 In progress | Event ongoing |
 
 ### Complete years
 
 - **2016** — 25/25
 - **2017** — 25/25
-- **2026** — 4/4 released days solved with no failing examples; the event is still running
+- **2026** — 5/5 released days solved with no failing examples; the event is still running
 
 ### Years still open
 
