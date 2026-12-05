@@ -1,3 +1,4 @@
+from typing import Literal
 from collections.abc import Iterable
 
 from aocd_runner import aocd_run_solver
@@ -39,7 +40,7 @@ def cost(code: str) -> int:
     return len(code)
 
 
-def solve(inp: str) -> Iterable[tuple[int, int | str]]:
+def solve(inp: str) -> Iterable[tuple[Literal[1, 2], int]]:
     yield 1, sum(cost(c) for c in inp.splitlines())
     yield 2, cost(inp.replace("\n", ""))
 

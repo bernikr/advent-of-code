@@ -1,13 +1,13 @@
 import re
 from collections.abc import Iterable
 from itertools import count
-from typing import Any, reveal_type
+from typing import Any, Literal
 
 from aocd_runner import aocd_run_solver
 
 
-def apply(act: tuple[Any, ...], val: int) -> int:
-    match act:
+def press(button: tuple[Any, ...], val: int) -> int:
+    match button:
         case (x, None, None):
             return val * 10 + int(x)
         case (None, "*", x):
@@ -20,15 +20,20 @@ def apply(act: tuple[Any, ...], val: int) -> int:
             return int(format(val, "o"))
         case (None, "bksp", None):
             return val // 10
-    raise NotImplementedError(act)
+    raise NotImplementedError(button)
 
 
-def solve(inp: str) -> Iterable[tuple[int, int | str]]:
-    inp: list[tuple[str | Any, ...]] = [re.match(r"^\[(\d+)?([^\d]+)?(\d+)?\]$", l).groups() for l in inp.split(" ")]  # ty: ignore[missing-union-attribute]
-    reveal_type(inp)
+def solve(inp: str) -> Iterable[tuple[Literal[1, 2], int]]:
+    buttons = [
+        re.match(
+            r"^\[(\d+)?([^\d]+)?(\d+)?\]$",
+            l,
+        ).groups()  # ty: ignore[missing-union-attribute]
+        for l in inp.split(" ")
+    ]
     states = front = {0}
     for i in count(1):
-        front = {apply(action, x) for action in inp for x in front}
+        front = {press(button, x) for button in buttons for x in front}
         front = {x for x in front if x <= 9999 and x not in states}
         states |= front
         if i == 3:

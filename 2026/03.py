@@ -1,21 +1,22 @@
 from collections.abc import Iterable
 from itertools import combinations, permutations
+from typing import Literal
 
 from aoc_utils import create_map
 from aocd_runner import aocd_run_solver
 
 
-def solve(inp: str) -> Iterable[tuple[int, int | str]]:
-    mapp = {v for v, c in create_map(inp).items() if c == "#"}
+def solve(inp: str) -> Iterable[tuple[Literal[1, 2], int]]:
+    trees = {v for v, c in create_map(inp).items() if c == "#"}
     count = 0
-    for x in {p[0] for p in mapp}:
-        for (_, a), (_, b) in combinations(sorted(p for p in mapp if p[0] == x), 2):
-            if (x + b - a, a) in mapp and (x + b - a, b) in mapp:
+    for x in {p[0] for p in trees}:
+        for (_, a), (_, b) in combinations(sorted(p for p in trees if p[0] == x), 2):
+            if (x + b - a, a) in trees and (x + b - a, b) in trees:
                 count += 1
     yield 1, count
     count = 0
-    for a, b in permutations(mapp, 2):
-        if (a + (b - a).turn_left()) in mapp and (b + (b - a).turn_left()) in mapp:
+    for a, b in permutations(trees, 2):
+        if (a + (b - a).turn_left()) in trees and (b + (b - a).turn_left()) in trees:
             count += 1
     yield 2, count // 4
 
