@@ -1,9 +1,11 @@
-from collections.abc import Iterable
 from itertools import combinations, permutations
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 
 from aoc_utils import create_map
 from aocd_runner import aocd_run_solver
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
 
 
 def solve(inp: str) -> Iterable[tuple[Literal[1, 2], int]]:

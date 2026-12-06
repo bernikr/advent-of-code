@@ -1,11 +1,13 @@
 import heapq
 from collections import Counter
-from collections.abc import Iterable
 from functools import reduce
 from operator import itemgetter, mul
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 
 from aocd_runner import aocd_run_solver
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
 
 
 def solve(inp: str) -> Iterable[tuple[Literal[1, 2], int]]:

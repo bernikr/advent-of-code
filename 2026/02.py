@@ -1,8 +1,10 @@
-from collections.abc import Iterable
 from itertools import chain, pairwise, starmap
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 
 from aocd_runner import aocd_run_solver
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
 
 
 def pair_distance(a: str, b: str) -> int:

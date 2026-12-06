@@ -1,13 +1,15 @@
 import re
-from collections.abc import Iterable
 from math import sqrt
-from typing import Any, Literal
+from typing import TYPE_CHECKING, Any, Literal
 
 import networkx as nx
 import numpy as np
 
 from aoc_utils import Vec
 from aocd_runner import NO_EXTRA, aocd_run_solver
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
 
 
 def solve(inp: str, extra: dict[str, Any] = NO_EXTRA) -> Iterable[tuple[Literal[1, 2], int | str]]:

@@ -1,9 +1,11 @@
 import re
-from collections.abc import Iterable
 from itertools import count
-from typing import Any, Literal
+from typing import TYPE_CHECKING, Any, Literal
 
 from aocd_runner import aocd_run_solver
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
 
 
 def press(button: tuple[Any, ...], val: int) -> int:

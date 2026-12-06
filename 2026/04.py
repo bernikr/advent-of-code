@@ -1,7 +1,9 @@
-from collections.abc import Iterable
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 
 from aocd_runner import aocd_run_solver
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable
 
 
 class InvalidCode(BaseException):
@@ -20,7 +22,7 @@ def merge_letter(a: str, b: str) -> str:
 
 
 def merge_pattern(a: str, b: str) -> str:
-    return "".join(map(merge_letter, a, b))
+    return "".join(map(merge_letter, a, b, strict=False))
 
 
 def is_valid(code: str, pattern_len: int) -> bool:
