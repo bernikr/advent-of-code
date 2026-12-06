@@ -34,8 +34,6 @@ def solve(inp: str, extra: dict[str, Any] = NO_EXTRA) -> Iterable[tuple[Literal[
 
     yield 1, next(v for v in g if grid[v] == Vec(size // 2, size // 2))
 
-    params = {"x1": 47, "y1": 30, "x2": 29, "y2": 59, "x3": 56, "y3": 35, "pk": 2026}
-    params.update(extra)
     transform = np.linalg.solve(
         np.array(
             [
@@ -46,13 +44,13 @@ def solve(inp: str, extra: dict[str, Any] = NO_EXTRA) -> Iterable[tuple[Literal[
         ),
         np.array(
             [
-                [params["x1"], params["y1"], 1],
-                [params["x2"], params["y2"], 1],
-                [params["x3"], params["y3"], 1],
+                [extra.get("x1", 47), extra.get("y1", 30), 1],
+                [extra.get("x2", 29), extra.get("y2", 59), 1],
+                [extra.get("x3", 56), extra.get("y3", 35), 1],
             ],
         ),
     )
-    res = np.matmul(np.array([*grid[params["pk"]], 1]), transform)
+    res = np.matmul(np.array([*grid[extra.get("pk", 2026)], 1]), transform)
     yield 2, f"{int(res[0])},{int(res[1])}"
 
 
