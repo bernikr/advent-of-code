@@ -1,10 +1,13 @@
 import operator
 import re
-from collections.abc import Iterable, Iterator
 from functools import reduce
-from typing import Any
+from math import sqrt
+from typing import TYPE_CHECKING
 
-from aocd_runner import NO_EXTRA, aocd_run_solver
+from aocd_runner import aocd_run_solver
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable, Iterator
 
 
 def rotate_once(data: list[str]) -> list[str]:
@@ -30,7 +33,7 @@ class Tile:
         return f"<Tile: {self.id}>"
 
     @staticmethod
-    def parse_input(s: str) -> "Tile":
+    def parse_input(s: str) -> Tile:
         s: list[str] = s.splitlines()
         idd = int(re.findall(r"\d+", s[0])[0])
         data = s[1:]
@@ -74,8 +77,9 @@ def part1(a: list[Tile]) -> int:
     )
 
 
-def part2(a: list[Tile], grid_size: int) -> int:  # ruff: ignore[complex-structure]
+def part2(a: list[Tile]) -> int:  # ruff: ignore[complex-structure]
     tiles = {t.id: t for t in a}
+    grid_size = int(sqrt(len(tiles)))
 
     # Create the grid with the ids
     neighbors = {
@@ -152,12 +156,10 @@ def part2(a: list[Tile], grid_size: int) -> int:  # ruff: ignore[complex-structu
     return sum(r.count("#") for r in picture) - sea_monsters * sum(r.count("#") for r in sea_monster)
 
 
-def solve(inp: str, extra: dict[str, Any] = NO_EXTRA) -> Iterable[tuple[int, int | str]]:
-    grid_size = extra.get("grid_size", 12)
-
+def solve(inp: str) -> Iterable[tuple[int, int | str]]:
     inp: list[Tile] = [Tile.parse_input(s) for s in inp.split("\n\n")]
     yield 1, part1(inp)
-    yield 2, part2(inp, grid_size)
+    yield 2, part2(inp)
 
 
 if __name__ == "__main__":
