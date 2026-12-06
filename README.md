@@ -5,7 +5,12 @@ Status snapshot for this repository, based on:
 - `aoc -t 120` — full solver run with a 120 second timeout.
 - `aoc -e` — example run with a 60 second timeout per example.
 
-Snapshot date: 2026-12-05.
+Run `uv sync` before both commands so the environment matches `uv.lock`. The
+example results depend on the installed example parser: with the stale
+`aocd-example-parser` 2026.12.4, the `2026/06` example failed spuriously; with
+`2026.12.6` from the lockfile it passes.
+
+Snapshot date: 2026-12-06.
 
 ## Benchmark environment
 
@@ -17,16 +22,16 @@ the reference for future timing comparisons:
 - OS: Debian 13, Linux 6.12.117
 - Python: 3.14.10
 
-The full run reported 980.31 s of summed solver time for 266 day slots,
-including 241 s spent in the two runs that hit the 120 s timeout. `2026/05` was
-added afterwards and solves in about 0.10 s. The example run covered 599
-variants across 247 days and reported 1539.81 s, including 18 runs that hit the
-60 s timeout; the single `2026/05` example also passes.
+The full run reported 954.81 s of summed solver time for 268 day slots,
+including 241 s spent in the two runs that hit the 120 s timeout. `2020/15` was
+OOM-killed in that run because the guest had little free memory at the time;
+rerunning it once memory was freed solves in 23.25 s, which brings the corrected
+total to 963.10 s. The example run covered 602 variants across 250 days and
+reported 982.33 s, including 9 runs that hit the 60 s timeout.
 
-Days whose solutions changed after the full run, and days released after it,
-were rerun individually; only those days' results below were updated.
+`2020/15` is the only day that was rerun outside the full run.
 
-A day counts as **solved** when both parts are accepted, or when the day is a one-part final day and part A is accepted.
+A day counts as **solved** when both parts are accepted and the solution is deterministic, or when the day is a one-part final day and part A is accepted.
 
 A year counts as **complete** only when every day is solved and no counted example fails. Examples blocked only on missing metadata are tracked separately under [Example parameter TODOs](#example-parameter-todos). A fully solved year with at least one counted failing example is **nearly complete** instead.
 
@@ -34,8 +39,8 @@ A year counts as **complete** only when every day is solved and no counted examp
 
 | Area | Count |
 | --- | ---: |
-| Day slots in scope | 267 |
-| Solved | 256 (95.9%) |
+| Day slots in scope | 268 |
+| Solved | 257 (95.9%) |
 | Open | 11 |
 | — Missing implementation | 5 |
 | — Timed out (≥ 120 s) | 2 |
@@ -45,7 +50,7 @@ A year counts as **complete** only when every day is solved and no counted examp
 | Implemented days with a failing example (counted) | 17 |
 | Examples blocked on missing parameters | 4 |
 
-The 267 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), and the 5 released days of 2026.
+The 268 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), and the 6 released days of 2026.
 
 ## Per-year status
 
@@ -62,13 +67,13 @@ The 267 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 | 2023 | 25 | 25 | 100% | 🟡 Nearly complete | `21` example |
 | 2024 | 25 | 25 | 100% | 🟡 Nearly complete | `24` example |
 | 2025 | 12 | 12 | 100% | 🟡 Nearly complete | `12` example |
-| 2026 | 5 | 5 | 100% of released | 🟢 In progress | Event ongoing |
+| 2026 | 6 | 6 | 100% of released | 🟢 In progress | Event ongoing |
 
 ### Complete years
 
 - **2016** — 25/25
 - **2017** — 25/25
-- **2026** — 5/5 released days solved with no failing examples; the event is still running
+- **2026** — 6/6 released days solved with no failing examples; the event is still running
 
 ### Years still open
 
@@ -100,67 +105,69 @@ The 267 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 | [2018/22](2018/22.py) | Mode Maze | b | ❔ Unknown | Part A passes; part B returns `None`, so the answer is unverified |
 | [2018/23](2018/23.py) | Experimental Emergency Teleportation | b | ❔ Unknown | Part A passes; part B returns `None`, so the answer is unverified |
 | [2019/22](2019/22.py) | Slam Shuffle | b | 🚧 Placeholder | Part A passes; part B prints a “Wolfram Alpha this” equation instead of an answer |
-| [2020/21](2020/21.py) | Allergen Assessment | b | 🎲 Flaky | Part A passes; part B returned `None` in this run. The source has a TODO saying it is non-deterministic |
+| [2020/21](2020/21.py) | Allergen Assessment | b | 🎲 Flaky | Part B passed in this run but failed 7 of 15 isolated runs with `KeyError`; the source has a TODO saying it is non-deterministic |
 | [2021/22](2021/22.py) | Reactor Reboot | both | ⏱️ Timeout | No result within 120 s; examples pass |
 
 ## Optimization backlog
 
-Times come from the last full run on the benchmark machine above; days changed since then were rerun individually. A day at 120 s or more did not finish before the runner timeout, so its real runtime is unknown. Roughly 0.10 s is process startup overhead, so these times should be compared relatively.
+Times come from the last full run on the benchmark machine above; `2020/15` was rerun individually after its OOM kill. A day at 120 s or more did not finish before the runner timeout, so its real runtime is unknown. Roughly 0.10 s is process startup overhead, so these times should be compared relatively.
 
 ### Critical: did not finish
 
 | Day | Title | Reported |
 | --- | --- | ---: |
 | [2018/19](2018/19.py) | Go With The Flow | 120.57 s |
-| [2021/22](2021/22.py) | Reactor Reboot | 120.52 s |
+| [2021/22](2021/22.py) | Reactor Reboot | 120.53 s |
 
 ### Heavy: 30–120 s
 
 | Day | Title | Time |
 | --- | --- | ---: |
-| [2023/23](2023/23.py) | A Long Walk | 112.41 s |
-| [2019/20](2019/20.py) | Donut Maze | 41.88 s |
-| [2024/24](2024/24.py) | Crossed Wires | 34.26 s |
+| [2023/23](2023/23.py) | A Long Walk | 106.90 s |
+| [2019/20](2019/20.py) | Donut Maze | 39.88 s |
+| [2024/24](2024/24.py) | Crossed Wires | 31.86 s |
 
-`2023/23` finishes only 7.6 s before the 120 s timeout.
+`2023/23` finishes 13.1 s before the 120 s timeout.
 
 ### Moderate: 10–30 s
 
 | Day | Title | Time |
 | --- | --- | ---: |
-| [2022/16](2022/16.py) | Proboscidea Volcanium | 28.80 s |
 | [2018/15](2018/15.py) | Beverage Bandits | 28.15 s |
-| [2022/18](2022/18.py) | Boiling Boulders | 24.04 s |
-| [2020/15](2020/15.py) | Rambunctious Recitation | 23.45 s |
-| [2022/15](2022/15.py) | Beacon Exclusion Zone | 23.05 s |
-| [2016/05](2016/05.py) | How About a Nice Game of Chess? | 22.69 s |
-| [2017/15](2017/15.py) | Dueling Generators | 21.94 s |
-| [2024/14](2024/14.py) | Restroom Redoubt | 20.64 s |
-| [2024/06](2024/06.py) | Guard Gallivant | 20.14 s |
-| [2016/14](2016/14.py) | One-Time Pad | 18.14 s |
+| [2020/15](2020/15.py) | Rambunctious Recitation | 23.25 s |
+| [2022/18](2022/18.py) | Boiling Boulders | 22.96 s |
+| [2016/05](2016/05.py) | How About a Nice Game of Chess? | 22.65 s |
+| [2022/15](2022/15.py) | Beacon Exclusion Zone | 22.04 s |
+| [2017/15](2017/15.py) | Dueling Generators | 21.54 s |
+| [2022/16](2022/16.py) | Proboscidea Volcanium | 20.55 s |
+| [2024/14](2024/14.py) | Restroom Redoubt | 20.24 s |
+| [2024/06](2024/06.py) | Guard Gallivant | 19.43 s |
+| [2016/14](2016/14.py) | One-Time Pad | 17.93 s |
 | [2018/05](2018/05.py) | Alchemical Reduction | 17.73 s |
-| [2018/18](2018/18.py) | Settlers of The North Pole | 12.93 s |
-| [2017/22](2017/22.py) | Sporifica Virus | 12.52 s |
-| [2018/14](2018/14.py) | Chocolate Charts | 12.03 s |
-| [2020/23](2020/23.py) | Crab Cups | 11.33 s |
-| [2016/11](2016/11.py) | Radioisotope Thermoelectric Generators | 11.32 s |
-| [2016/12](2016/12.py) | Leonardo's Monorail | 10.82 s |
-| [2022/23](2022/23.py) | Unstable Diffusion | 10.82 s |
+| [2024/20](2024/20.py) | Race Condition | 15.63 s |
+| [2018/18](2018/18.py) | Settlers of The North Pole | 12.62 s |
+| [2017/22](2017/22.py) | Sporifica Virus | 12.32 s |
+| [2018/14](2018/14.py) | Chocolate Charts | 11.52 s |
+| [2016/11](2016/11.py) | Radioisotope Thermoelectric Generators | 11.12 s |
+| [2016/12](2016/12.py) | Leonardo's Monorail | 11.12 s |
+| [2020/23](2020/23.py) | Crab Cups | 11.12 s |
+| [2022/23](2022/23.py) | Unstable Diffusion | 10.72 s |
 
 ### Borderline: 5–10 s
 
 These are not yet a problem, but they are close enough to the 10 s line to watch:
 
-`2021/20` 9.32 s, `2016/18` 8.92 s, `2021/18` 8.82 s, `2015/20` 8.42 s, `2022/24` 7.72 s, `2015/22` 7.31 s, `2024/07` 6.71 s, `2017/17` 6.31 s, `2024/20` 6.11 s, `2018/09` 5.21 s.
+`2015/20` 9.42 s, `2016/18` 8.92 s, `2021/20` 8.82 s, `2021/18` 8.72 s, `2022/24` 8.42 s, `2015/22` 7.21 s, `2024/07` 6.31 s, `2017/17` 6.11 s, `2018/09` 5.21 s, `2018/06` 5.11 s.
 
 Several examples are also slow, so fixing these helps both runs. The seven
-`2020/15` examples take about 22 s each, while `2017/15` takes 22.7 s and
-`2016/14` takes 20.4 s. `2018/14` example 6 finishes just under the limit at
-57.6 s.
+`2020/15` examples take about 24 s each, while `2017/15` takes 21.9 s and
+`2016/14` takes 20.1 s. `2018/14` example 6 finishes just under the limit at
+56.1 s. `2016/13` example 1 instead times out at 60 s, because the fallback goal
+is never reached without the missing example parameters.
 
 ## Example compatibility
 
-`aoc -e` ran 20 days with at least one failing example variant. Three of those are simply the missing modules (`2018/24`, `2021/23`, `2021/25`), leaving **17 implemented days with example failures**. Four more only need missing example parameters (listed under [Example parameter TODOs](#example-parameter-todos)) and are counted as done here.
+`aoc -e` ran 24 days with at least one failing example variant. Three of those are simply the missing modules (`2018/24`, `2021/23`, `2021/25`), leaving **17 implemented days with example failures**. Four more only need missing example parameters (listed under [Example parameter TODOs](#example-parameter-todos)) and are counted as done here.
 
 This section only covers implemented days.
 
