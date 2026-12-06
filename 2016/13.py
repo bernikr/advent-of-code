@@ -14,11 +14,10 @@ def is_wall(c: Vec, fav: int) -> bool:
     return sum(int(i) for i in format(x * x + 3 * x + 2 * x * y + y + y * y + fav, "b")) % 2 != 0
 
 
-# TODO: example is missing extra parameter
 def solve(inp: str, extra: dict[str, Any] = NO_EXTRA) -> Iterable[tuple[int, int | str]]:
-    goal = Vec(extra.get("goal_x", 31), extra.get("goal_y", 39))
+    goal = Vec(extra.get("x", 31), extra.get("y", 39))
     done = [False, False]
-    inp = int(inp)
+    inp: int = int(inp)
     boundary = {Vec(1, 1)}
     visited = boundary.copy()
     for i in count(1):

@@ -1,17 +1,17 @@
 import operator
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Iterator
 from functools import reduce
 from typing import Any
 
 from aocd_runner import NO_EXTRA, aocd_run_solver
 
 
-def rotate_once(data):
+def rotate_once(data: list[str]) -> list[str]:
     return ["".join(r) for r in zip(*data[::-1])]
 
 
-def rotate(data, rotation):
+def rotate(data: list[str], rotation: int) -> list[str]:
     if rotation >= 4:
         data = [r[::-1] for r in data]
         rotation -= 4
@@ -22,21 +22,21 @@ def rotate(data, rotation):
 
 
 class Tile:
-    def __init__(self, id, data):
-        self.id = id
+    def __init__(self, idd: int, data: list[str]) -> None:
+        self.id = idd
         self.data = data
 
-    def __repr__(self):
-        return "<Tile: {}>".format(self.id)
+    def __repr__(self) -> str:
+        return f"<Tile: {self.id}>"
 
     @staticmethod
-    def parse_input(s):
-        s = s.splitlines()
-        id = int(re.findall(r"\d+", s[0])[0])
+    def parse_input(s: str) -> "Tile":
+        s: list[str] = s.splitlines()
+        idd = int(re.findall(r"\d+", s[0])[0])
         data = s[1:]
-        return Tile(id, data)
+        return Tile(idd, data)
 
-    def get_edges(self):
+    def get_edges(self) -> Iterator[str]:
         yield self.data[0]
         yield self.data[-1]
         yield "".join(r[0] for r in self.data)
@@ -46,23 +46,24 @@ class Tile:
         yield "".join(r[0] for r in self.data)[::-1]
         yield "".join(r[-1] for r in self.data)[::-1]
 
-    def get_data(self, rotation):
+    def get_data(self, rotation: int) -> list[str]:
         data = self.data.copy()
         return rotate(data, rotation)
 
-    def get_edge(self, rotation, edge):
+    def get_edge(self, rotation: int, edge: str) -> str:
         data = self.get_data(rotation)
         if edge == "t":
             return data[0]
-        elif edge == "b":
+        if edge == "b":
             return data[-1]
-        elif edge == "l":
+        if edge == "l":
             return "".join(r[0] for r in data)
-        elif edge == "r":
+        if edge == "r":
             return "".join(r[-1] for r in data)
+        raise NotImplementedError
 
 
-def part1(a):
+def part1(a: list[Tile]) -> int:
     return reduce(
         operator.mul,
         (
@@ -73,7 +74,7 @@ def part1(a):
     )
 
 
-def part2(a, grid_size):
+def part2(a: list[Tile], grid_size: int) -> int:  # ruff: ignore[complex-structure]
     tiles = {t.id: t for t in a}
 
     # Create the grid with the ids
@@ -89,17 +90,17 @@ def part2(a, grid_size):
     neighbors[grid[0][1]].remove(grid[0][0])
     # first row
     for i in range(2, grid_size):
-        grid[0][i] = next(n for n in neighbors[grid[0][i - 1]] if len(neighbors[n]) <= 3)
-        neighbors[grid[0][i - 1]].remove(grid[0][i])
-        neighbors[grid[0][i]].remove(grid[0][i - 1])
+        grid[0][i] = next(n for n in neighbors[grid[0][i - 1]] if len(neighbors[n]) <= 3)  # ty: ignore[invalid-argument-type]
+        neighbors[grid[0][i - 1]].remove(grid[0][i])  # ty: ignore[invalid-argument-type]
+        neighbors[grid[0][i]].remove(grid[0][i - 1])  # ty: ignore[invalid-argument-type]
     # rest of the grid
     for r in range(1, grid_size):
         for c in range(grid_size):
-            grid[r][c] = neighbors[grid[r - 1][c]].pop()
-            neighbors[grid[r][c]].remove(grid[r - 1][c])
+            grid[r][c] = neighbors[grid[r - 1][c]].pop()  # ty: ignore[invalid-argument-type]
+            neighbors[grid[r][c]].remove(grid[r - 1][c])  # ty: ignore[invalid-argument-type]
             if c != 0:
-                neighbors[grid[r][c - 1]].remove(grid[r][c])
-                neighbors[grid[r][c]].remove(grid[r][c - 1])
+                neighbors[grid[r][c - 1]].remove(grid[r][c])  # ty: ignore[invalid-argument-type]
+                neighbors[grid[r][c]].remove(grid[r][c - 1])  # ty: ignore[invalid-argument-type]
 
     # Rotate and flip the tiles
     # first corner
@@ -108,15 +109,15 @@ def part2(a, grid_size):
             r
             for r in range(8)
             if tiles[grid[0][0]].get_edge(r, "r") in tiles[grid[0][1]].get_edges()
-            and tiles[grid[0][0]].get_edge(r, "b") in tiles[grid[1][0]].get_edges()
-        )
+            and tiles[grid[0][0]].get_edge(r, "b") in tiles[grid[1][0]].get_edges()  # ty: ignore[invalid-argument-type]
+        ),
     }
     # first row
     for i in range(1, grid_size):
         rotations[grid[0][i]] = next(
             r
             for r in range(8)
-            if tiles[grid[0][i]].get_edge(r, "l") == tiles[grid[0][i - 1]].get_edge(rotations[grid[0][i - 1]], "r")
+            if tiles[grid[0][i]].get_edge(r, "l") == tiles[grid[0][i - 1]].get_edge(rotations[grid[0][i - 1]], "r")  # ty: ignore[invalid-argument-type]
         )
     # rest of the grid
     for x in range(1, grid_size):
@@ -124,10 +125,10 @@ def part2(a, grid_size):
             rotations[grid[x][y]] = next(
                 r
                 for r in range(8)
-                if tiles[grid[x][y]].get_edge(r, "t") == tiles[grid[x - 1][y]].get_edge(rotations[grid[x - 1][y]], "b")
+                if tiles[grid[x][y]].get_edge(r, "t") == tiles[grid[x - 1][y]].get_edge(rotations[grid[x - 1][y]], "b")  # ty: ignore[invalid-argument-type]
             )
     # assemble picture
-    tile_data = [[tiles[t].get_data(rotations[t]) for t in row] for row in grid]
+    tile_data = [[tiles[t].get_data(rotations[t]) for t in row] for row in grid]  # ty: ignore[invalid-argument-type]
     picture = [
         "".join(tile_data[row // 8][column // 8][row % 8 + 1][column % 8 + 1] for column in range(grid_size * 8))
         for row in range(grid_size * 8)
@@ -135,7 +136,7 @@ def part2(a, grid_size):
     # count sea monsters
     sea_monster = ["                  # ", "#    ##    ##    ###", " #  #  #  #  #  #   "]
 
-    def count_sea_monsters(picture):
+    def count_sea_monsters(picture: list[str]) -> int:
         count = 0
         for r in range(len(picture) - len(sea_monster) + 1):
             for c in range(len(picture[0]) - len(sea_monster[0]) + 1):
@@ -150,14 +151,14 @@ def part2(a, grid_size):
     sea_monsters = max(count_sea_monsters(rotate(picture, r)) for r in range(8))
     return sum(r.count("#") for r in picture) - sea_monsters * sum(r.count("#") for r in sea_monster)
 
-# TODO example is missing the extra parameter for the grid size
+
 def solve(inp: str, extra: dict[str, Any] = NO_EXTRA) -> Iterable[tuple[int, int | str]]:
     grid_size = extra.get("grid_size", 12)
 
-    inp = [Tile.parse_input(s) for s in inp.split("\n\n")]
+    inp: list[Tile] = [Tile.parse_input(s) for s in inp.split("\n\n")]
     yield 1, part1(inp)
     yield 2, part2(inp, grid_size)
 
 
 if __name__ == "__main__":
-    aocd_run_solver(solve, skip_examples=True)
+    aocd_run_solver(solve)
