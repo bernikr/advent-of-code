@@ -3,15 +3,15 @@ name = "bernikr-advent-of-code"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = "==3.14.*"
 dependencies = [
-    "bernikr-advent-of-code>=0.1.0",
+    "bernikr-advent-of-code",
     "frozendict>=2.5.1",
     "tqdm>=4.70.1",
     "sympy>=1.14.0",
     "numpy>=2.5.5",
     "scipy>=1.18.1",
-    "regex>=2026.12.2",
+    "regex>=2026.12.6",
     "advent-of-code-data>=2.2.1",
     "setuptools>=84.2.1",
     "portion>=2.6.3",
