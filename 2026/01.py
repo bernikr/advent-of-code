@@ -9,8 +9,7 @@ from aocd_runner import aocd_run_solver
 
 
 def solve(inp: str) -> Iterable[tuple[Literal[1, 2], int]]:
-    inp: list[int] = list(map(int, inp.splitlines()))
-    c = Counter(inp)
+    c = Counter(map(int, inp.splitlines()))
     yield 1, reduce(mul, map(itemgetter(0), c.most_common(3)))
     yield 2, reduce(mul, map(itemgetter(0), heapq.nsmallest(3, c.items(), key=itemgetter(1))))
 

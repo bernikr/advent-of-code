@@ -1,5 +1,5 @@
-from typing import Literal
 from collections.abc import Iterable
+from typing import Literal
 
 from aocd_runner import aocd_run_solver
 

@@ -11,9 +11,8 @@ from aocd_runner import NO_EXTRA, aocd_run_solver
 
 
 def solve(inp: str, extra: dict[str, Any] = NO_EXTRA) -> Iterable[tuple[Literal[1, 2], int | str]]:
-    inp: list[tuple[int, ...]] = [tuple(map(int, re.findall(r"\d+", l))) for l in inp.splitlines()]
     g: nx.Graph[int] = nx.Graph()
-    for a, *b in inp:
+    for a, *b in (map(int, re.findall(r"\d+", l)) for l in inp.splitlines()):
         g.add_edges_from((a, c) for c in b)
 
     size = sqrt(len(g))
