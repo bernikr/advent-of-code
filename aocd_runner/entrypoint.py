@@ -6,7 +6,10 @@ import json
 import multiprocessing
 import os
 import sys
-from collections.abc import Generator
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from collections.abc import Generator
 
 # Python 3.14 defaults to the forkserver start method on Linux. aocd's runner passes
 # per-example extras through os.environ, but a forkserver keeps the environment from
@@ -46,7 +49,7 @@ def solve(year: int, day: int, data: str) -> tuple[str | int | None, str | int |
                 b = mod.solve(data, False)  # ruff: ignore[boolean-positional-value-in-call]
             except:  # ruff: ignore[bare-except]
                 b = None
-            return a, b
+            return a, b  # ty: ignore[unsound-return]
         if (
             len(inspect.signature(mod.solve).parameters) == 2
             and inspect.signature(mod.solve).parameters.get("extra") is not None
@@ -60,7 +63,7 @@ def solve(year: int, day: int, data: str) -> tuple[str | int | None, str | int |
                         break
             except:  # ruff: ignore[bare-except, try-except-pass]
                 pass
-            return tuple(sol)  # type: ignore[return-value]
+            return tuple(sol)  # ty: ignore[invalid-explicit-return]
         if len(inspect.signature(mod.solve).parameters) == 1:
             sol = [None, None]
             try:
@@ -70,6 +73,6 @@ def solve(year: int, day: int, data: str) -> tuple[str | int | None, str | int |
                         break
             except:  # ruff: ignore[bare-except, try-except-pass]
                 pass
-            return tuple(sol)  # type: ignore[return-value]
+            return tuple(sol)  # ty: ignore[invalid-explicit-return]
 
     raise NotImplementedError

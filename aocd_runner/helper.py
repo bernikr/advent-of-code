@@ -1,11 +1,13 @@
 from collections.abc import Callable, Iterable
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from aocd import AocdError, submit
-from aocd.models import Puzzle
 from frozendict import frozendict
 
-NO_EXTRA: dict[str, Any] = frozendict()  # type: ignore[assignment]
+if TYPE_CHECKING:
+    from aocd.models import Puzzle
+
+NO_EXTRA: dict[str, Any] = frozendict()  # ty: ignore[invalid-assignment]
 
 type SolveFunc = (
     Callable[[str], Iterable[tuple[int, str | int]]] | Callable[[str, dict[str, Any]], Iterable[tuple[int, str | int]]]
@@ -25,7 +27,7 @@ def aocd_run_solver(
         run_examples(solve, puzzle, only_example=only_example)
     if not only_example:
         try:
-            for part, solution in solve(puzzle.input_data):  # type: ignore[call-arg]
+            for part, solution in solve(puzzle.input_data):  # ty: ignore[missing-argument]
                 submit(solution, part=("a", "b")[part - 1], day=puzzle.day, year=puzzle.year)
         except AocdError as e:
             print(e)
@@ -42,7 +44,7 @@ def run_examples(
             continue
         if example.extra is not None:
             print(f"Example {i} has extra parameters: {example.extra}")
-        solver = solve(example.input_data) if example.extra is None else solve(example.input_data, example.extra)  # type: ignore[call-arg]
+        solver = solve(example.input_data) if example.extra is None else solve(example.input_data, example.extra)  # ty: ignore[missing-argument, too-many-positional-arguments]
         for part, solution in solver:
             if example.answers[part - 1] is None:
                 continue
