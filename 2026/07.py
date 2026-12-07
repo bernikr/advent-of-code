@@ -25,13 +25,22 @@ def solve(inp: str) -> Iterable[tuple[Literal[1, 2], int | str]]:  # ruff: ignor
         match r:
             case (a, x, y, None, None, None):
                 a_x, a_y = symbols(f"{a}_x {a}_y")
-                eqs += [a_x - int(x), a_y - int(y)]
+                eqs += [
+                    a_x - int(x),
+                    a_y - int(y),
+                ]
             case (a, x, y, b, None, None):
                 a_x, a_y, b_x, b_y = symbols(f"{a}_x {a}_y {b}_x {b}_y")
-                eqs += [b_x + int(x) - a_x, b_y + int(y) - a_y]
+                eqs += [
+                    b_x + int(x) - a_x,
+                    b_y + int(y) - a_y,
+                ]
             case (a, None, None, None, b, c):
                 a_x, a_y, b_x, b_y, c_x, c_y = symbols(f"{a}_x {a}_y {b}_x {b}_y {c}_x {c}_y")
-                eqs += [b_x + c_x - 2 * a_x, b_y + c_y - 2 * a_y]
+                eqs += [
+                    b_x + c_x - 2 * a_x,
+                    b_y + c_y - 2 * a_y,
+                ]
             case _:
                 raise NotImplementedError
 
