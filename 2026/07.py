@@ -1,46 +1,46 @@
 import re
-from functools import cache
 from typing import TYPE_CHECKING, Literal
 
-from frozendict import frozendict
+from sympy import linsolve, symbols
 
-from aoc_utils import Vec
 from aocd_runner import aocd_run_solver
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
 
 
-@cache
-def get_pos(p: str, inst: frozendict[str, tuple[str | None]]) -> Vec:
-    match inst[p]:
-        case (x, y, None, None, None):
-            return Vec(int(x), int(y))
-        case (x, y, p2, None, None):
-            return Vec(int(x), int(y)) + get_pos(p2, inst)
-        case (None, None, None, p1, p2):
-            return (get_pos(p1, inst) + get_pos(p2, inst)) / 2  # ty: ignore[invalid-explicit-return]
-    raise NotImplementedError
+def solve(inp: str) -> Iterable[tuple[Literal[1, 2], int | str]]:  # ruff: ignore[too-many-locals]
+    rules: list[tuple[str | None]] = [
+        tuple(
+            re.match(
+                r"^([A-Z]+) is (?:(?:at )?\+?(\-?\d+),\+?(\-?\d+)(?: from ([A-Z]+))?|between ([A-Z]+) and ([A-Z]+))$",
+                l,
+            ).groups(),  # ty: ignore[missing-union-attribute]
+        )
+        for l in inp.splitlines()
+    ]  # ty: ignore[invalid-assignment]
 
+    eqs = []
+    for r in rules:
+        match r:
+            case (a, x, y, None, None, None):
+                a_x, a_y = symbols(f"{a}_x {a}_y")
+                eqs += [a_x - int(x), a_y - int(y)]
+            case (a, x, y, b, None, None):
+                a_x, a_y, b_x, b_y = symbols(f"{a}_x {a}_y {b}_x {b}_y")
+                eqs += [b_x + int(x) - a_x, b_y + int(y) - a_y]
+            case (a, None, None, None, b, c):
+                a_x, a_y, b_x, b_y, c_x, c_y = symbols(f"{a}_x {a}_y {b}_x {b}_y {c}_x {c}_y")
+                eqs += [b_x + c_x - 2 * a_x, b_y + c_y - 2 * a_y]
+            case _:
+                raise NotImplementedError
 
-def solve(inp: str) -> Iterable[tuple[Literal[1, 2], int | str]]:
-    instructions: frozendict[str, tuple[str | None]] = frozendict(
-        {
-            a: tuple(b)
-            for a, *b in (
-                re.match(
-                    r"^([A-Z]+) is (?:(?:at )?\+?(\-?\d+),\+?(\-?\d+)(?: from ([A-Z]+))?|between ([A-Z]+) and ([A-Z]+))$",  # ruff: ignore[line-too-long]
-                    l,
-                ).groups()  # ty: ignore[missing-union-attribute]
-                for l in inp.splitlines()
-            )
-        },
-    )  # ty: ignore[invalid-assignment]
-    res = get_pos("SHOVEL", instructions)
-    yield 1, f"{res[0]},{res[1]}"
-    if "X" in instructions:
-        res = get_pos("X", instructions)
-        yield 2, f"{res[0]},{res[1]}"
+    syms = list(set().union(*(e.free_symbols for e in eqs)))
+    sol_tuple = next(iter(linsolve(eqs, syms)))
+    sol = dict(zip((s.name for s in syms), sol_tuple))
+    yield 1, f"{sol['SHOVEL_x']},{sol['SHOVEL_y']}"
+    if "X_x" in sol:
+        yield 2, f"{sol['X_x']},{sol['X_y']}"
 
 
 if __name__ == "__main__":
