@@ -10,7 +10,7 @@ import sys
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from collections.abc import Generator
+    from collections.abc import Callable, Generator
 
 # Python 3.14 defaults to the forkserver start method on Linux. aocd's runner passes
 # per-example extras through os.environ, but a forkserver keeps the environment from
@@ -33,10 +33,10 @@ def no_output() -> Generator[None]:
         sys.stderr = save_stderr
 
 
-def signature_parameters(func: object) -> tuple[inspect.Parameter, ...]:
+def signature_parameters(func: Callable[..., object]) -> tuple[inspect.Parameter, ...]:
     # Type-only imports are not available at runtime, so avoid evaluating annotations.
     return tuple(
-        inspect.signature(func, annotation_format=annotationlib.Format.FORWARDREF).parameters.values(),  # ty: ignore[invalid-argument-type]
+        inspect.signature(func, annotation_format=annotationlib.Format.FORWARDREF).parameters.values(),
     )
 
 
