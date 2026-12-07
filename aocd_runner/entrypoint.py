@@ -1,3 +1,4 @@
+import annotationlib
 import contextlib
 import importlib
 import inspect
@@ -32,15 +33,20 @@ def no_output() -> Generator[None]:
         sys.stderr = save_stderr
 
 
+def signature_parameters(func: object) -> tuple[inspect.Parameter, ...]:
+    # Type-only imports are not available at runtime, so avoid evaluating annotations.
+    return tuple(
+        inspect.signature(func, annotation_format=annotationlib.Format.FORWARDREF).parameters.values(),  # ty: ignore[invalid-argument-type]
+    )
+
+
 def solve(year: int, day: int, data: str) -> tuple[str | int | None, str | int | None]:  # ruff: ignore[complex-structure]
     with no_output():
         mod_name = f"{year}.{day:02}"
         mod = importlib.import_module(mod_name)
+        params = signature_parameters(mod.solve)
 
-        if (
-            len(inspect.signature(mod.solve).parameters) == 2
-            and inspect.signature(mod.solve).parameters.get("extra") is None
-        ):
+        if len(params) == 2 and params[1].name != "extra":
             try:
                 a = mod.solve(data, True)  # ruff: ignore[boolean-positional-value-in-call]
             except:  # ruff: ignore[bare-except]
@@ -50,10 +56,7 @@ def solve(year: int, day: int, data: str) -> tuple[str | int | None, str | int |
             except:  # ruff: ignore[bare-except]
                 b = None
             return a, b  # ty: ignore[unsound-return]
-        if (
-            len(inspect.signature(mod.solve).parameters) == 2
-            and inspect.signature(mod.solve).parameters.get("extra") is not None
-        ):
+        if len(params) == 2:
             sol = [None, None]
             try:
                 extra = dict(json.loads(os.environ.get("AOCD_EXTRA", "{}")).items())
@@ -64,7 +67,7 @@ def solve(year: int, day: int, data: str) -> tuple[str | int | None, str | int |
             except:  # ruff: ignore[bare-except, try-except-pass]
                 pass
             return tuple(sol)  # ty: ignore[invalid-explicit-return]
-        if len(inspect.signature(mod.solve).parameters) == 1:
+        if len(params) == 1:
             sol = [None, None]
             try:
                 for part, solution in mod.solve(data):
