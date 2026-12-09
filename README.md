@@ -36,12 +36,11 @@ A year counts as **complete** only when every day is solved and no counted examp
 | Area | Count |
 | --- | ---: |
 | Day slots in scope | 271 |
-| Solved | 259 (95.6%) |
-| Open | 12 |
+| Solved | 260 (95.9%) |
+| Open | 11 |
 | — Missing implementation | 5 |
 | — Timed out (≥ 120 s) | 3 |
 | — Part B unknown / unimplemented | 2 |
-| — Part B placeholder | 1 |
 | — Part B flaky | 1 |
 | Implemented days with a failing example (counted) | 17 |
 
@@ -55,7 +54,7 @@ The 271 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 | 2016 | 25 | 25 | 100% | ✅ Complete | — |
 | 2017 | 25 | 25 | 100% | ✅ Complete | — |
 | 2018 | 25 | 20 | 80% | ❌ Incomplete | `19`, `21`, `22b`, `23b`, `24`; 7 example failures |
-| 2019 | 25 | 24 | 96% | 🟡 Nearly complete | `22b` placeholder; 5 example failures |
+| 2019 | 25 | 25 | 100% | 🟡 Nearly complete | 5 example failures |
 | 2020 | 25 | 24 | 96% | 🟡 Nearly complete | `21b` flaky |
 | 2021 | 25 | 21 | 84% | ❌ Incomplete | `22`, `23`, `24`, `25` |
 | 2022 | 25 | 25 | 100% | 🟡 Nearly complete | `22` example |
@@ -73,7 +72,7 @@ The 271 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 
 - **2015** — day 19 has a failing example
 - **2018** — one timeout, two missing days, two unverified part B answers, and seven days with failing examples
-- **2019** — part B of day 22 is a placeholder and five days have failing examples
+- **2019** — five days have failing examples
 - **2020** — part B of day 21 is non-deterministic
 - **2021** — one timeout and three missing days
 - **2022** — day 22 has a failing example
@@ -99,7 +98,6 @@ The 271 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 | [2018/19](2018/19.py) | Go With The Flow | both | ⏱️ Timeout | No result within 120 s; the example also times out |
 | [2018/22](2018/22.py) | Mode Maze | b | ❔ Unknown | Part A passes; part B returns `None`, so the answer is unverified |
 | [2018/23](2018/23.py) | Experimental Emergency Teleportation | b | ❔ Unknown | Part A passes; part B returns `None`, so the answer is unverified |
-| [2019/22](2019/22.py) | Slam Shuffle | b | 🚧 Placeholder | Part A passes; part B prints a “Wolfram Alpha this” equation instead of an answer |
 | [2020/21](2020/21.py) | Allergen Assessment | b | 🎲 Flaky | Part B passed in this run but failed 4 of 12 isolated runs with `KeyError`; the source has a TODO saying it is non-deterministic |
 | [2021/22](2021/22.py) | Reactor Reboot | both | ⏱️ Timeout | No result within 120 s; examples pass |
 | [2026/09](2026/09.py) | Peaceful Parlor | both | ⏱️ Timeout | No result within 120 s; completes in 166.0 s with both parts accepted; examples pass |
