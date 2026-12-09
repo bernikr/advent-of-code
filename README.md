@@ -5,10 +5,6 @@ Status snapshot for this repository, based on:
 - `aoc -t 120` — full solver run with a 120 second timeout.
 - `aoc -e` — example run with a 60 second timeout per example.
 
-Run `uv sync` before both commands so the environment matches `uv.lock`. The
-example results depend on the installed example parser; this snapshot uses
-`aocd-example-parser` 2026.12.9.
-
 Snapshot date: 2026-12-09.
 
 ## Benchmark environment
@@ -105,12 +101,10 @@ The 271 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 
 Times come from the last full run on the benchmark machine above. The 120 s timeout only bounds the batch run; days that hit it were rerun individually, so `2026/09` has a real time while `2018/19` and `2021/22` did not finish within a 2 h guard. Roughly 0.10 s is process startup overhead, so these times should be compared relatively.
 
-### Critical: no result
+### Critical: >120 s
 
 | Day | Title | Time |
 | --- | --- | ---: |
-| [2018/19](2018/19.py) | Go With The Flow | > 2 h (no result) |
-| [2021/22](2021/22.py) | Reactor Reboot | > 2 h (no result) |
 | [2026/09](2026/09.py) | Peaceful Parlor | 166.01 s |
 
 `2026/09` finishes in 166.0 s. `2018/19` and `2021/22` did not finish within a 2 h guard and need algorithmic work, not just a longer timeout.
