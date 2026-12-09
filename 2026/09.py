@@ -31,11 +31,46 @@ def node_cost(g: nx.Graph[Vec[int]], n: Vec[int]) -> int:
 
 
 def hamilton_cycle[T: Hashable](g: nx.Graph[T]) -> list[T] | None:
-    # TODO: this is too slow for the real part2, works on examples
     n = len(g)
-    for cycle in nx.simple_cycles(g):
-        if len(cycle) == n:
-            return cycle
+    if n < 3:
+        return None
+    if any(d < 2 for _, d in g.degree()) or not nx.is_biconnected(g):
+        return None
+
+    stack = [[next(iter(g))]]
+    seen = set()
+    adj = {v: set(g[v]) for v in g}
+    while stack:
+        path = stack.pop()
+        path_set = frozenset(path)
+        last = path[-1]
+
+        if (path_set, last) in seen:
+            continue
+        seen.add((path_set, last))
+
+        if len(path) == n:
+            if path[0] in g.neighbors(path[-1]):
+                return path
+            continue
+
+        remaining_graph = set(g) - set(path)
+        pool = remaining_graph | {path[0], last}
+        pruned_neighbors = {k: {v for v in adj[k] if v in pool} for k in remaining_graph | {last}}
+
+        if not pruned_neighbors[last]:
+            continue
+
+        if any(len(pruned_neighbors[x]) < 2 for x in remaining_graph):
+            continue
+
+        stack.extend(
+            sorted(
+                ([*path, n] for n in pruned_neighbors[last] if n not in path_set),
+                key=lambda x: -len(pruned_neighbors[x[-1]]),
+            ),
+        )
+
     return None
 
 
