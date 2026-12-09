@@ -92,6 +92,26 @@ done
 skips answers it already knows were accepted, so only genuinely new answers are
 posted.
 
+## Slow days and timeouts
+
+The `-t` timeout only bounds a run; it is not a completion criterion. A day that
+finishes is complete, however long it takes. When a day hits the batch timeout,
+rerun it individually with no solver timeout, under an external wall-clock guard
+so an accidental infinite loop cannot run forever:
+
+```sh
+timeout 3600 uv run aoc -y 2021 -d 22 -t 0
+```
+
+If that run finishes, record its real runtime and count the day as complete. If
+it still does not finish under a generous guard, stop and record it as **does
+not finish**; do not keep raising the guard. While a slow day runs, watch memory
+and progress, and kill it if it grows without bound.
+
+Examples are different: they always run with the 60 s example timeout
+(`uv run aoc -e`). Examples should never take that long, so an example timeout
+is a real failure to fix, not something to rerun without a limit.
+
 ## Only a full update runs every day
 
 A normal update must never rerun all days. Run the whole suite only when the
@@ -103,6 +123,9 @@ uv run aoc -t 120
 uv run aoc -e
 ```
 
-Then regenerate the whole README snapshot, including all per-year, timing, and
-example tables. The reference benchmark machine is described in `README.md`; if
-you are not running on that machine, do not overwrite its timing figures.
+Then run each day that hit the 120 s batch timeout individually as described
+above, and regenerate the whole README snapshot, including all per-year, timing,
+and example tables. Record real runtimes for days that finish; keep days that do
+not finish in the open list. The reference benchmark machine is described in
+`README.md`; if you are not running on that machine, do not overwrite its timing
+figures.

@@ -21,13 +21,13 @@ the reference for future timing comparisons:
 - OS: Debian 13, Linux 6.12.117
 - Python: 3.14.10
 
-The full run reported 1124.81 s of summed solver time for 271 day slots,
-including 362.58 s spent in the three runs that hit the 120 s timeout. Only
-`2026/09` was additionally measured outside the full run; it completes in
-166.0 s when allowed past the limit. The example run covered 608 variants across
+The full run reported 1124.81 s of summed batch time for 271 day slots, including
+362.58 s spent in the three runs that hit the 120 s timeout. Rerunning those
+individually: `2026/09` finishes in 166.0 s, while `2018/19` and `2021/22` do not
+finish within a 2 hour guard. The example run covered 608 variants across
 253 days and reported 925.63 s, including 8 runs that hit the 60 s timeout.
 
-A day counts as **solved** when both parts are accepted and the solution is deterministic, or when the day is a one-part final day and part A is accepted.
+A day counts as **solved** when it finishes and both parts are accepted and the solution is deterministic, or when the day is a one-part final day and part A is accepted. Runtime does not affect this: the 120 s timeout only bounds the batch run, and days that hit it are rerun individually. A day that does not finish stays open.
 
 A year counts as **complete** only when every day is solved and no counted example fails. A fully solved year with at least one counted failing example is **nearly complete** instead.
 
@@ -36,10 +36,10 @@ A year counts as **complete** only when every day is solved and no counted examp
 | Area | Count |
 | --- | ---: |
 | Day slots in scope | 271 |
-| Solved | 260 (95.9%) |
-| Open | 11 |
+| Solved | 261 (96.3%) |
+| Open | 10 |
 | — Missing implementation | 5 |
-| — Timed out (≥ 120 s) | 3 |
+| — Does not finish | 2 |
 | — Part B unknown / unimplemented | 2 |
 | — Part B flaky | 1 |
 | Implemented days with a failing example (counted) | 17 |
@@ -53,33 +53,33 @@ The 271 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 | 2015 | 25 | 25 | 100% | 🟡 Nearly complete | `19` example |
 | 2016 | 25 | 25 | 100% | ✅ Complete | — |
 | 2017 | 25 | 25 | 100% | ✅ Complete | — |
-| 2018 | 25 | 20 | 80% | ❌ Incomplete | `19`, `21`, `22b`, `23b`, `24`; 7 example failures |
+| 2018 | 25 | 20 | 80% | ❌ Incomplete | `19` (does not finish), `21`, `22b`, `23b`, `24`; 7 example failures |
 | 2019 | 25 | 25 | 100% | 🟡 Nearly complete | 5 example failures |
 | 2020 | 25 | 24 | 96% | 🟡 Nearly complete | `21b` flaky |
-| 2021 | 25 | 21 | 84% | ❌ Incomplete | `22`, `23`, `24`, `25` |
+| 2021 | 25 | 21 | 84% | ❌ Incomplete | `22` (does not finish), `23`, `24`, `25` |
 | 2022 | 25 | 25 | 100% | 🟡 Nearly complete | `22` example |
 | 2023 | 25 | 25 | 100% | 🟡 Nearly complete | `21` example |
 | 2024 | 25 | 25 | 100% | 🟡 Nearly complete | `24` example |
 | 2025 | 12 | 12 | 100% | 🟡 Nearly complete | `12` example |
-| 2026 | 9 | 8 | 89% of released | 🟢 In progress | `9` timeout; event ongoing |
+| 2026 | 9 | 9 | 100% of released | 🟢 In progress | Event ongoing |
 
 ### Complete years
 
 - **2016** — 25/25
 - **2017** — 25/25
+- **2026** — 9/9 released days solved with no failing examples; the event is still running
 
 ### Years still open
 
 - **2015** — day 19 has a failing example
-- **2018** — one timeout, two missing days, two unverified part B answers, and seven days with failing examples
+- **2018** — day 19 does not finish, two days are missing, two part B answers are unverified, and seven days have failing examples
 - **2019** — five days have failing examples
 - **2020** — part B of day 21 is non-deterministic
-- **2021** — one timeout and three missing days
+- **2021** — day 22 does not finish and three days are missing
 - **2022** — day 22 has a failing example
 - **2023** — day 21 has a failing example
 - **2024** — day 24 has a failing example
 - **2025** — day 12 has a failing example
-- **2026** — day 9 times out at 120 s (166.0 s without the limit); the event is still running
 
 ## Missing implementations
 
@@ -95,26 +95,25 @@ The 271 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 
 | Day | Title | Part | State | Notes |
 | --- | --- | --- | --- | --- |
-| [2018/19](2018/19.py) | Go With The Flow | both | ⏱️ Timeout | No result within 120 s; the example also times out |
+| [2018/19](2018/19.py) | Go With The Flow | both | ⏳ Does not finish | Part A finishes in 1.8 s; part B evaluates ~10,551,292² ≈ 1.1 × 10¹⁴ loop iterations, so it did not finish in 2 h; the example also times out |
 | [2018/22](2018/22.py) | Mode Maze | b | ❔ Unknown | Part A passes; part B returns `None`, so the answer is unverified |
 | [2018/23](2018/23.py) | Experimental Emergency Teleportation | b | ❔ Unknown | Part A passes; part B returns `None`, so the answer is unverified |
 | [2020/21](2020/21.py) | Allergen Assessment | b | 🎲 Flaky | Part B passed in this run but failed 4 of 12 isolated runs with `KeyError`; the source has a TODO saying it is non-deterministic |
-| [2021/22](2021/22.py) | Reactor Reboot | both | ⏱️ Timeout | No result within 120 s; examples pass |
-| [2026/09](2026/09.py) | Peaceful Parlor | both | ⏱️ Timeout | No result within 120 s; completes in 166.0 s with both parts accepted; examples pass |
+| [2021/22](2021/22.py) | Reactor Reboot | both | ⏳ Does not finish | Did not finish in 2 h without a timeout; examples pass |
 
 ## Optimization backlog
 
-Times come from the last full run on the benchmark machine above. A day at 120 s or more did not finish before the runner timeout, so its real runtime is unknown, except for `2026/09` at 166.0 s. Roughly 0.10 s is process startup overhead, so these times should be compared relatively.
+Times come from the last full run on the benchmark machine above. The 120 s timeout only bounds the batch run; days that hit it were rerun individually, so `2026/09` has a real time while `2018/19` and `2021/22` did not finish within a 2 h guard. Roughly 0.10 s is process startup overhead, so these times should be compared relatively.
 
-### Critical: did not finish
+### Critical: no result
 
-| Day | Title | Reported |
+| Day | Title | Time |
 | --- | --- | ---: |
-| [2018/19](2018/19.py) | Go With The Flow | 120.52 s |
-| [2021/22](2021/22.py) | Reactor Reboot | 120.53 s |
-| [2026/09](2026/09.py) | Peaceful Parlor | 121.53 s |
+| [2018/19](2018/19.py) | Go With The Flow | > 2 h (no result) |
+| [2021/22](2021/22.py) | Reactor Reboot | > 2 h (no result) |
+| [2026/09](2026/09.py) | Peaceful Parlor | 166.01 s |
 
-`2026/09` finishes in 166.0 s with the timeout disabled; the other two were not measured.
+`2026/09` finishes in 166.0 s. `2018/19` and `2021/22` did not finish within a 2 h guard and need algorithmic work, not just a longer timeout.
 
 ### Heavy: 30–120 s
 
@@ -164,7 +163,7 @@ example 6 finishes just under the limit at 57.9 s.
 
 ## Example compatibility
 
-`aoc -e` ran 20 days with at least one failing example variant. Three of those are simply the missing modules (`2018/24`, `2021/23`, `2021/25`), leaving **17 implemented days with example failures**. All example parameters are now supplied by the parser. `2020/21` is separately flaky: it passed in this run but failed 4 of 12 isolated reruns.
+`aoc -e` ran 20 days with at least one failing example variant. Three of those are simply the missing modules (`2018/24`, `2021/23`, `2021/25`), leaving **17 implemented days with example failures**. All example parameters are now supplied by the parser. `2020/21` is separately flaky: it passed in this run but failed 4 of 12 isolated reruns. Examples keep a hard 60 s per-variant timeout; they should never need it, so an example timeout is a failure to fix.
 
 This section only covers implemented days.
 
