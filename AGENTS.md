@@ -88,9 +88,9 @@ for slot in 2025/12 2026/08; do
 done
 ```
 
-`aoc` submits answers to adventofcode.com by default. Use `--no-submit` unless
-the user asked you to submit. If you run with `--no-submit`, do not report newly
-produced answers as verified or accepted.
+`aoc` submits answers to adventofcode.com by default. Let it submit: `aocd`
+skips answers it already knows were accepted, so only genuinely new answers are
+posted.
 
 ## Only a full update runs every day
 
