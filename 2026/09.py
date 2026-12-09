@@ -1,9 +1,11 @@
-from typing import TYPE_CHECKING, Any, Literal
+from collections.abc import Hashable
+from itertools import chain, pairwise
+from typing import TYPE_CHECKING, Literal
 
 import networkx as nx
 
 from aoc_utils import DOWN, LEFT, RIGHT, UP, Vec, create_map, dirs4
-from aocd_runner import NO_EXTRA, aocd_run_solver
+from aocd_runner import aocd_run_solver
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -26,6 +28,15 @@ def node_cost(g: nx.Graph[Vec[int]], n: Vec[int]) -> int:
     else:
         base_cost = 0
     return base_cost * (1 + n[1] + 1000 * n[0])
+
+
+def hamilton_cycle[T: Hashable](g: nx.Graph[T]) -> list[T] | None:
+    # TODO: this is too slow for the real part2, works on examples
+    n = len(g)
+    for cycle in nx.simple_cycles(g):
+        if len(cycle) == n:
+            return cycle
+    return None
 
 
 def solve(inp: str) -> Iterable[tuple[Literal[1, 2], int | str]]:  # ruff: ignore[complex-structure, too-many-branches]
@@ -60,9 +71,12 @@ def solve(inp: str) -> Iterable[tuple[Literal[1, 2], int | str]]:  # ruff: ignor
                 g.remove_edges_from([(n, nn) for nn in g.neighbors(n) if g.degree(nn) != 2])
     yield 1, sum(node_cost(g, n) for n in g)
 
-    # TODO part 2: complete loop
+    cycle = hamilton_cycle(g)
+    if cycle:
+        g = nx.Graph()
+        g.add_edges_from(pairwise(chain(cycle, [cycle[0]])))
 
-    yield 2, sum(node_cost(g, n) for n in g)
+        yield 2, sum(node_cost(g, n) for n in g)
 
 
 if __name__ == "__main__":
