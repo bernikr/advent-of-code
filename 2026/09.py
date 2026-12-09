@@ -29,37 +29,55 @@ def node_cost(g: nx.Graph[Vec[int]], n: Vec[int]) -> int:
     return base_cost * (1 + n[1] + 1000 * n[0])
 
 
-def propagate[T: Hashable](g: nx.Graph[T]) -> None:
+def propagate[T: Hashable](g: nx.Graph[T]) -> set[tuple[T, T]]:
+    undo = set()
     n_e = -1
     while n_e != len(g.edges):
         n_e = len(g.edges)
         for n in g:
             if g.degree(n) > 2 and sum(g.degree(nn) == 2 for nn in g.neighbors(n)) == 2:
-                g.remove_edges_from([(n, nn) for nn in g.neighbors(n) if g.degree(nn) != 2])
+                edges = {(n, nn) for nn in g.neighbors(n) if g.degree(nn) != 2}
+                g.remove_edges_from(edges)
+                undo |= edges
+    return undo
 
 
-def find_cycle[T: Hashable](g: nx.Graph[T]) -> nx.Graph[T] | None:
-    if any(g.degree(n) < 2 for n in g):
+def find_cycle[T: Hashable](
+    g: nx.Graph[T],
+    failed: set[frozenset[frozenset[T]]] | None = None,
+) -> nx.Graph[T] | None:
+    if failed is None:
+        failed = set()
+    try:
+        undo = propagate(g)
+
+        state = frozenset(frozenset(e) for e in g.edges)
+        if state in failed:
+            return None
+
+        if any(g.degree(n) < 2 for n in g):
+            failed.add(state)
+            return None
+
+        if not nx.is_biconnected(g):
+            failed.add(state)
+            return None
+
+        if all(g.degree(n) == 2 for n in g):
+            return g.copy()
+
+        n = min((n for n in g if g.degree(n) > 2), key=g.degree)
+        for nn in list(g.neighbors(n)):
+            if g.degree(nn) > 2:
+                g.remove_edge(n, nn)
+                res = find_cycle(g, failed)
+                if res:
+                    return res
+                g.add_edge(n, nn)
+        failed.add(state)
         return None
-    if not nx.is_biconnected(g):
-        return None
-    if all(g.degree(n) == 2 for n in g):
-        return g
-    n = min(
-        (n for n in g if g.degree(n) > 2),
-        key=lambda x: (g.degree(x), -sum(g.degree(nn) == 2 for nn in g.neighbors(x))),
-    )
-    for nn in list(g.neighbors(n)):
-        if g.degree(nn) > 2:
-            edges = list(g.edges)
-            g.remove_edge(n, nn)
-            propagate(g)
-            res = find_cycle(g)
-            if res:
-                return res
-            # restore edges if unsuscessfull (saves copying graph)
-            g.add_edges_from(edges)
-    return None
+    finally:
+        g.add_edges_from(undo)
 
 
 def solve(inp: str) -> Iterable[tuple[Literal[1, 2], int | str]]:  # ruff: ignore[complex-structure]
