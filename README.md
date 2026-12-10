@@ -35,7 +35,7 @@ A year counts as **complete** only when every day is solved and no counted examp
 | — Does not finish | 2 |
 | — Part B unknown / unimplemented | 2 |
 | — Part B flaky | 1 |
-| Implemented days with a failing example (counted) | 8 |
+| Implemented days with a failing example (counted) | 7 |
 
 The 272 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), and the 10 released days of 2026.
 
@@ -47,7 +47,7 @@ The 272 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 | 2016 | 25 | 25 | 100% | ✅ Complete | — |
 | 2017 | 25 | 25 | 100% | ✅ Complete | — |
 | 2018 | 25 | 20 | 80% | ❌ Incomplete | `19` (does not finish), `21`, `22b`, `23b`, `24`; 3 example failures |
-| 2019 | 25 | 25 | 100% | 🟡 Nearly complete | `20` example |
+| 2019 | 25 | 25 | 100% | ✅ Complete | — |
 | 2020 | 25 | 24 | 96% | 🟡 Nearly complete | `21b` flaky |
 | 2021 | 25 | 21 | 84% | ❌ Incomplete | `22` (does not finish), `23`, `24`, `25` |
 | 2022 | 25 | 25 | 100% | 🟡 Nearly complete | `22` example |
@@ -61,12 +61,12 @@ The 272 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 - **2015** — 25/25
 - **2016** — 25/25
 - **2017** — 25/25
+- **2019** — 25/25
 - **2026** — 10/10 released days solved with no failing examples; the event is still running
 
 ### Years still open
 
 - **2018** — day 19 does not finish, two days are missing, two part B answers are unverified, and three days have failing examples
-- **2019** — day 20 has a failing example
 - **2020** — part B of day 21 is non-deterministic
 - **2021** — day 22 does not finish and three days are missing
 - **2022** — day 22 has a failing example
@@ -108,7 +108,6 @@ The 272 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 | Day | Title | Time |
 | --- | --- | ---: |
 | [2024/24](2024/24.py) | Crossed Wires | 66.72 s |
-| [2019/20](2019/20.py) | Donut Maze | 42.01 s |
 | [2024/14](2024/14.py) | Restroom Redoubt | 33.36 s |
 | [2018/15](2018/15.py) | Beverage Bandits | 32.68 s |
 | [2017/15](2017/15.py) | Dueling Generators | 31.96 s |
@@ -142,7 +141,7 @@ The 272 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 
 These are not yet a problem, but they are close enough to the 10 s line to watch:
 
-`2015/22` 9.92 s, `2015/20` 9.62 s, `2024/07` 9.62 s, `2017/17` 9.12 s, `2022/24` 9.02 s, `2018/06` 7.31 s, `2017/14` 6.31 s, `2018/09` 5.91 s, `2021/19` 5.81 s, `2017/25` 5.41 s, `2019/16` 5.31 s, `2022/20` 5.11 s, `2026/03` 5.01 s.
+`2015/22` 9.92 s, `2015/20` 9.62 s, `2024/07` 9.62 s, `2017/17` 9.12 s, `2022/24` 9.02 s, `2019/20` 7.82 s, `2018/06` 7.31 s, `2017/14` 6.31 s, `2018/09` 5.91 s, `2021/19` 5.81 s, `2017/25` 5.41 s, `2019/16` 5.31 s, `2022/20` 5.11 s, `2026/03` 5.01 s.
 
 Several examples are also slow, so fixing these helps both runs. The seven
 `2020/15` examples take about 25.7–27.1 s each, while `2017/15` example 1 takes
@@ -150,7 +149,7 @@ Several examples are also slow, so fixing these helps both runs. The seven
 
 ## Example compatibility
 
-`aoc -e` ran 11 days with at least one failing example variant. Three of those are simply the missing modules (`2018/24`, `2021/23`, `2021/25`), leaving **8 implemented days with example failures**. All example parameters are now supplied by the parser. `2020/21` is separately flaky: it passed in this run but failed 4 of 12 isolated reruns. Examples keep a hard 60 s per-variant timeout; they should never need it, so an example timeout is a failure to fix.
+`aoc -e` ran 10 days with at least one failing example variant. Three of those are simply the missing modules (`2018/24`, `2021/23`, `2021/25`), leaving **7 implemented days with example failures**. All example parameters are now supplied by the parser. `2020/21` is separately flaky: it passed in this run but failed 4 of 12 isolated reruns. Examples keep a hard 60 s per-variant timeout; they should never need it, so an example timeout is a failure to fix.
 
 This section only covers implemented days.
 
@@ -161,12 +160,6 @@ This section only covers implemented days.
 | [2018/19](2018/19.py) | 1 | Solver returns no answers: the example program does not terminate, so it is short-circuited (`Skipping 2018/19 (entry-point returned non-answers)`) | Part B needs a closed-form reduction instead of the register loop |
 | [2018/22](2018/22.py) | 1 | Part B `None` instead of `45` | Part B is not implemented |
 | [2018/23](2018/23.py) | 2 | Part B `None` instead of `36` | Part B is not implemented |
-
-### 2019
-
-| Day | Failing examples | Observed | Likely adaptation |
-| --- | --- | --- | --- |
-| [2019/20](2019/20.py) | 2 | Timeout (60 s); examples 1 and 3 pass | Optimize the recursive maze search |
 
 ### 2020
 
