@@ -3,16 +3,16 @@ from heapq import heappop, heappush
 from typing import assert_never
 
 
-class PriorityQueue[T]:
+class PriorityQueue[T, P]:
     def __init__(self) -> None:
         self.items: dict[int, T] = {}
         self.index: int = 0
-        self.queue: list[tuple[float, int]] = []
+        self.queue: list[tuple[P, int]] = []
 
     def __len__(self) -> int:
         return len(self.queue)
 
-    def put(self, item: T, priority: float) -> None:
+    def put(self, item: T, priority: P) -> None:
         self.items[self.index] = item
         heappush(self.queue, (priority, self.index))
         self.index += 1

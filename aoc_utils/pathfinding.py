@@ -29,6 +29,8 @@ def a_star[T: Hashable](  # ruff: ignore[complex-structure, too-many-branches]
     get_neighbors: Callable[[T], Iterable[T | tuple[T, float]]],
     h: Callable[[T], float] = lambda _: 0,  # h is 0 by default to use Dijkstra if no h is supplied
     d: Callable[[T, T], float] | None = None,
+    *,
+    depth_first_tie_break: bool = False,
 ) -> tuple[dict[T, set[T]], float]:
     if not callable(is_goal):  # if goal is not a lambda, create a simple equals lambda
         goal = is_goal
@@ -38,7 +40,7 @@ def a_star[T: Hashable](  # ruff: ignore[complex-structure, too-many-branches]
         get_neighbors_without_distance = get_neighbors
         get_neighbors = lambda x: ((n, d(x, n)) for n in get_neighbors_without_distance(x))  # ty: ignore[invalid-assignment, not-callable, invalid-argument-type]
 
-    open_set = PriorityQueue[T]()
+    open_set = PriorityQueue[T, tuple[float, float]]()
     g_score = defaultdict[T, float](lambda: math.inf)
     predecessors = defaultdict[T, set[T]](set)
     seen = set()
@@ -53,7 +55,7 @@ def a_star[T: Hashable](  # ruff: ignore[complex-structure, too-many-branches]
         g_score[start] = 0
 
     for s, g in g_score.items():
-        open_set.put(s, g + h(s))
+        open_set.put(s, (g + h(s), -g if depth_first_tie_break else 0))
 
     while open_set:
         current = open_set.get()
@@ -71,6 +73,12 @@ def a_star[T: Hashable](  # ruff: ignore[complex-structure, too-many-branches]
                 predecessors[neighbor].add(current)
             if tentative_g_score < g_score[neighbor]:
                 g_score[neighbor] = tentative_g_score
-                open_set.put(neighbor, tentative_g_score + h(neighbor))
+                open_set.put(
+                    neighbor,
+                    (
+                        tentative_g_score + h(neighbor),
+                        -tentative_g_score if depth_first_tie_break else 0,
+                    ),
+                )
     msg = "No path found"
     raise ValueError(msg)
