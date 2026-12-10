@@ -23,6 +23,10 @@ def get_label_for(mapp: dict[Vec[int], str], c: Vec[int]) -> str | None:
     return first + second
 
 
+def is_outer_label(mapp: dict[Vec[int], str], c: Vec[int]) -> bool:
+    return min(c) == 2 or c[0] == max(p[0] for p in mapp) - 2 or c[1] == max(p[1] for p in mapp) - 2
+
+
 def solve(inp: str) -> Iterable[tuple[Literal[1, 2], int | str]]:
     mapp: dict[Vec[int], str] = create_map(inp)
     g: nx.Graph[Vec[int]] = nx.Graph()
@@ -43,16 +47,21 @@ def solve(inp: str) -> Iterable[tuple[Literal[1, 2], int | str]]:
         yield 1, nx.shortest_path_length(donut, labels["AA"][0], labels["ZZ"][0])
 
     def get_layer(i: int) -> nx.Graph[tuple[int, Vec[int]]]:
-        return nx.relabel_nodes(g, {n: (0, n) for n in g}, copy=True)  # ty: ignore[invalid-explicit-return]
+        return nx.relabel_nodes(g, {n: (i, n) for n in g}, copy=True)  # ty: ignore[invalid-explicit-return]
 
     recursive = get_layer(0)
-    for i in tqdm(count(1)):
+    for i in tqdm(range(50)):  # exhaust search after 50 layers
         with contextlib.suppress(nx.NetworkXNoPath):
             yield 2, nx.shortest_path_length(recursive, (0, labels["AA"][0]), (0, labels["ZZ"][0]))
             return
 
-        recursive = nx.compose(recursive, get_layer(i))
-        #TODO attach layers, need to know what is inner and what outer label
+        recursive = nx.compose(recursive, get_layer(i + 1))
+        for portal in labels.values():
+            if len(portal) == 2:
+                outer, inner = portal
+                if is_outer_label(mapp, inner):
+                    outer, inner = inner, outer
+                recursive.add_edge((i, inner), (i + 1, outer))
 
 
 if __name__ == "__main__":
