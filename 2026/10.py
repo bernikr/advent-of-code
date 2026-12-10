@@ -2,8 +2,6 @@ import operator
 from functools import cache, reduce
 from typing import TYPE_CHECKING, Literal
 
-from frozendict import frozendict
-
 from aoc_utils import Vec, a_star, create_map, dirs4
 from aocd_runner import aocd_run_solver
 

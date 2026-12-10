@@ -1,7 +1,6 @@
 import re
 
 from aocd import data, submit, AocdError
-from frozendict import frozendict
 import sympy as sp
 
 exp = re.compile(r"[a-z]{4}")

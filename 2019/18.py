@@ -4,8 +4,6 @@ from enum import Enum
 from functools import cache
 from itertools import chain
 
-from frozendict import frozendict
-
 
 class Dir(Enum):
     UP = (0, -1)

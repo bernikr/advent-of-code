@@ -1,8 +1,6 @@
 import re
 from itertools import chain, combinations
 
-from frozendict import frozendict
-
 from aoc_utils import a_star
 
 

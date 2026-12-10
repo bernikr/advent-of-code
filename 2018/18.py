@@ -3,7 +3,6 @@ from itertools import count
 from operator import itemgetter
 
 from aoc_utils import Vec, dirs8
-from frozendict import frozendict
 from tqdm import tqdm
 
 

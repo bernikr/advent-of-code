@@ -2,7 +2,6 @@ from collections.abc import Callable, Iterable
 from typing import TYPE_CHECKING, Any
 
 from aocd import AocdError, submit
-from frozendict import frozendict
 
 if TYPE_CHECKING:
     from aocd.models import Puzzle
