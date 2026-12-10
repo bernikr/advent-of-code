@@ -76,7 +76,7 @@ def execute(p, inp):
 
 def solve(inp, ispart1):
     inp = list(map(int, inp.split(',')))
-    return next(execute(inp, [1 if ispart1 else 2]))
+    return ",".join(str(x) for x in execute(inp, [1 if ispart1 else 2]))
 
 
 if __name__ == '__main__':

@@ -3,6 +3,10 @@ from collections import defaultdict
 from enum import Enum
 from functools import cache
 from itertools import chain
+from typing import Literal
+lazy from collections.abc import Iterable
+
+from aocd_runner import aocd_run_solver
 
 
 class Dir(Enum):
@@ -65,10 +69,6 @@ def min_steps(mapp, pos, keys):
     return min(d + min_steps(mapp, k, keys.union({k})) for k, d in key_distances.items())
 
 
-def part1(inp):
-    return min_steps(frozendict(inp), '@', frozenset())
-
-
 @cache
 def min_steps_multi(mapp, poss, keys):
     key_distances = list(chain.from_iterable(
@@ -81,27 +81,29 @@ def min_steps_multi(mapp, poss, keys):
 
 def part2(inp):
     new_mapp = inp.copy()
-    new_middle = {
-        (0, 0): '#', (0, 1): '#', (0, -1): '#', (1, 0): '#', (-1, 0): '#',
-        (-1, -1): '1', (1, -1): '2', (-1, 1): '3', (1, 1): '4'
-    }
-    mx, my = find(new_mapp, '@')
-    for (x, y), c in new_middle.items():
-        new_mapp[(mx + x, my + y)] = c
+    if sum(c == "@" for c in inp.values()) == 1:  # some examples already have the middle replaced
+        new_middle = {
+            (0, 0): '#', (0, 1): '#', (0, -1): '#', (1, 0): '#', (-1, 0): '#',
+            (-1, -1): '@', (1, -1): '@', (-1, 1): '@', (1, 1): '@'
+        }
+        mx, my = find(new_mapp, '@')
+        for (x, y), c in new_middle.items():
+            new_mapp[(mx + x, my + y)] = c
+
+    starts = [k for k, v in new_mapp.items() if v == "@"]
+    for i, s in enumerate(starts, 1):
+        new_mapp[s] = str(i)
 
     return min_steps_multi(frozendict(new_mapp), frozenset('1234'), frozenset())
 
 
-def solve(inp, ispart1):
-    inp = {(x, y): c for y, l in enumerate(inp.splitlines()) for x, c in enumerate(l)}
-    return part1(inp) if ispart1 else part2(inp)
+def solve(inp: str) -> Iterable[tuple[Literal[1, 2], int | str]]:
+    inp: dict[tuple[int, int], str] = {(x, y): c for y, l in enumerate(inp.splitlines()) for x, c in enumerate(l)}
+    if sum(c == "@" for c in inp.values()) == 1:  # examples with multiple @ fail at part 1
+        yield 1, min_steps(frozendict(inp), '@', frozenset())
+    if min(map(max, zip(*inp))) > 5:  # too small examples will error in part 2
+        yield 2, part2(inp)
 
 
-if __name__ == '__main__':
-    from aocd import data, submit, AocdError
-
-    try:
-        submit(solve(data, True), part="a")
-        submit(solve(data, False), part="b")
-    except AocdError as e:
-        print(e)
+if __name__ == "__main__":
+    aocd_run_solver(solve)
