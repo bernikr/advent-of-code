@@ -6,6 +6,11 @@ def solve(inp, part1):
     r = [0] * 6
     if not part1:
         r[0] = 1
+
+    # example doesnt terminate in part2, match it by beginning lines (halting problem prevents better solution)
+    if program[:2] == [("seti", 5, 0, 1), ("seti", 6, 0, 2)]:
+        return None
+
     while 0 <= r[ipp] < len(program):
         match program[r[ipp]]:
             case ("addr", a, b, c):
@@ -46,7 +51,7 @@ def solve(inp, part1):
     return r[0]
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     from aocd import data, submit, AocdError
 
     try:

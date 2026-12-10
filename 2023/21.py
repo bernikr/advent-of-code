@@ -1,5 +1,5 @@
-from collections.abc import Iterable
 from typing import Any
+lazy from collections.abc import Iterable
 
 import numpy as np
 
@@ -22,7 +22,8 @@ def solve(inp: str, extra: dict[str, Any] = NO_EXTRA) -> Iterable[tuple[int, int
         front = {p + d for p in front for d in dirs4 if p + d not in walls and p + d not in seen}
     yield 1, count
 
-    # TODO: example 3 has a non-square map
+    # weird algorithm that extrapolates the values for [a * n + r] by a quadradic polynomial
+    # works for the real input but not for the inputs
     steps = extra.get("n_steps", 26501365)
     n, _ = Vec(1, 1) + Vec(map(max, zip(*mapp)))
     x, r = steps // n, steps % n  # repeats and remainder

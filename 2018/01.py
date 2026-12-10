@@ -1,30 +1,28 @@
 import itertools
+from typing import Literal
+lazy from collections.abc import Iterable
+
+from aoc_utils import sign
+from aocd_runner import aocd_run_solver
 
 
-def part1(a):
-    return sum(a)
+def solve(inp: str) -> Iterable[tuple[Literal[1, 2], int | str]]:
+    inp: list[int] = [int(x) for l in inp.splitlines() for x in l.split(", ")]
+    yield 1, sum(inp)
 
+    # not the most robust detection of non-repeating sequences, but it works
+    if all(sign(i) == 1 for i in inp) or all(sign(i) == -1 for i in inp):
+        return
 
-def part2(a):
     seen = set()
     f = 0
-    for i in itertools.cycle(a):
+    for i in itertools.cycle(inp):
         if f in seen:
-            return f
+            yield 2, f
+            break
         seen.add(f)
         f += i
 
 
-def solve(inp, ispart1):
-    inp = list(map(int, inp.splitlines()))
-    return part1(inp) if ispart1 else part2(inp)
-
-
-if __name__ == '__main__':
-    from aocd import data, submit, AocdError
-
-    try:
-        submit(solve(data, True), part="a")
-        submit(solve(data, False), part="b")
-    except AocdError as e:
-        print(e)
+if __name__ == "__main__":
+    aocd_run_solver(solve)

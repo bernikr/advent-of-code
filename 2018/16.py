@@ -3,6 +3,10 @@ from dataclasses import dataclass
 from functools import reduce
 from itertools import groupby
 from operator import itemgetter
+from typing import Any, Literal
+lazy from collections.abc import Iterable
+
+from aocd_runner import NO_EXTRA, aocd_run_solver
 
 
 @dataclass
@@ -43,33 +47,37 @@ def check_sample(sample):
     return res
 
 
-def solve(inp, part1):
-    samples, program = inp.split("\n\n\n\n")
+def solve_old(inp, part1):
+    samples, *program = inp.split("\n\n\n\n")
     exp = re.compile(r"(\d+)[\s,]+(\d+)[\s,]+(\d+)[\s,]+(\d+)")
     samples = [Sample(*[tuple(map(int, r)) for r in exp.findall(s)]) for s in samples.split("\n\n")]
-    program = [tuple(map(int, exp.match(l).groups())) for l in program.splitlines()]
 
     candidates = [(s.ins[0], check_sample(s)) for s in samples]
     if part1:
         return sum(1 for _, s in candidates if len(s) >= 3)
-    candidates = {k: reduce(lambda a, b: a & b, map(itemgetter(1), v))
-                  for k, v in groupby(sorted(candidates), itemgetter(0))}
-    while any(len(c) > 1 for c in candidates.values()):
-        solved = reduce(lambda a, b: a | b, (a for a in candidates.values() if len(a) == 1))
-        candidates = {k: v - solved if len(v) > 1 else v for k, v in candidates.items()}
-    op_map = {k: v.pop() for k, v in candidates.items()}
 
-    regs = [0, 0, 0, 0]
-    for op, a, b, c in program:
-        regs[c] = ops[op_map[op]](a, b, regs)
-    return regs[0]
+    if program:
+        program = [tuple(map(int, exp.match(l).groups())) for l in program[0].splitlines()]
+
+        candidates = {
+            k: reduce(lambda a, b: a & b, map(itemgetter(1), v)) for k, v in groupby(sorted(candidates), itemgetter(0))
+        }
+        while any(len(c) > 1 for c in candidates.values()):
+            solved = reduce(lambda a, b: a | b, (a for a in candidates.values() if len(a) == 1))
+            candidates = {k: v - solved if len(v) > 1 else v for k, v in candidates.items()}
+        op_map = {k: v.pop() for k, v in candidates.items()}
+
+        regs = [0, 0, 0, 0]
+        for op, a, b, c in program:
+            regs[c] = ops[op_map[op]](a, b, regs)
+        return regs[0]
+    return None
 
 
-if __name__ == '__main__':
-    from aocd import data, submit, AocdError
+def solve(inp: str) -> Iterable[tuple[Literal[1, 2], int | str]]:
+    yield 1, solve_old(inp, True)
+    yield 2, solve_old(inp, False)
 
-    try:
-        submit(solve(data, True), part="a")
-        submit(solve(data, False), part="b")
-    except AocdError as e:
-        print(e)
+
+if __name__ == "__main__":
+    aocd_run_solver(solve)
