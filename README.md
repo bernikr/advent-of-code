@@ -5,7 +5,7 @@ Status snapshot for this repository, based on:
 - `aoc -t 120` — full solver run with a 120 second timeout.
 - `aoc -e` — example run with a 60 second timeout per example.
 
-Snapshot date: 2026-12-09.
+Snapshot date: 2026-12-10.
 
 ## Benchmark environment
 
@@ -17,11 +17,13 @@ the reference for future timing comparisons:
 - OS: Debian 13, Linux 6.12.117
 - Python: 3.14.10
 
-The full run reported 1124.81 s of summed batch time for 271 day slots, including
-362.58 s spent in the three runs that hit the 120 s timeout. Rerunning those
-individually: `2026/09` finishes in 166.0 s, while `2018/19` and `2021/22` do not
-finish within a 2 hour guard. The example run covered 608 variants across
-253 days and reported 925.63 s, including 8 runs that hit the 60 s timeout.
+The last full run reported 1124.81 s of summed batch time for 271 day slots,
+including 362.58 s spent in the three runs that hit the 120 s timeout. Rerunning
+those individually: `2026/09` finishes in 166.0 s, while `2018/19` and `2021/22`
+do not finish within a 2 hour guard. The last full example run covered 608
+variants across 253 days and reported 925.63 s, including 8 runs that hit the
+60 s timeout. `2026/10`, added after those runs, was measured separately at
+14.64 s and its single example passes.
 
 A day counts as **solved** when it finishes and both parts are accepted and the solution is deterministic, or when the day is a one-part final day and part A is accepted. Runtime does not affect this: the 120 s timeout only bounds the batch run, and days that hit it are rerun individually. A day that does not finish stays open.
 
@@ -31,8 +33,8 @@ A year counts as **complete** only when every day is solved and no counted examp
 
 | Area | Count |
 | --- | ---: |
-| Day slots in scope | 271 |
-| Solved | 261 (96.3%) |
+| Day slots in scope | 272 |
+| Solved | 262 (96.3%) |
 | Open | 10 |
 | — Missing implementation | 5 |
 | — Does not finish | 2 |
@@ -40,7 +42,7 @@ A year counts as **complete** only when every day is solved and no counted examp
 | — Part B flaky | 1 |
 | Implemented days with a failing example (counted) | 17 |
 
-The 271 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), and the 9 released days of 2026.
+The 272 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), and the 10 released days of 2026.
 
 ## Per-year status
 
@@ -57,13 +59,13 @@ The 271 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 | 2023 | 25 | 25 | 100% | 🟡 Nearly complete | `21` example |
 | 2024 | 25 | 25 | 100% | 🟡 Nearly complete | `24` example |
 | 2025 | 12 | 12 | 100% | 🟡 Nearly complete | `12` example |
-| 2026 | 9 | 9 | 100% of released | 🟢 In progress | Event ongoing |
+| 2026 | 10 | 10 | 100% of released | 🟢 In progress | Event ongoing |
 
 ### Complete years
 
 - **2016** — 25/25
 - **2017** — 25/25
-- **2026** — 9/9 released days solved with no failing examples; the event is still running
+- **2026** — 10/10 released days solved with no failing examples; the event is still running
 
 ### Years still open
 
@@ -99,7 +101,7 @@ The 271 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 
 ## Optimization backlog
 
-Times come from the last full run on the benchmark machine above. The 120 s timeout only bounds the batch run; days that hit it were rerun individually, so `2026/09` has a real time while `2018/19` and `2021/22` did not finish within a 2 h guard. Roughly 0.10 s is process startup overhead, so these times should be compared relatively.
+Times come from the last full run on the benchmark machine above, plus targeted reruns for days added afterwards (`2026/09`, `2026/10`). The 120 s timeout only bounds the batch run; days that hit it were rerun individually, so `2026/09` has a real time while `2018/19` and `2021/22` did not finish within a 2 h guard. Roughly 0.10 s is process startup overhead, so these times should be compared relatively.
 
 ### Critical: >120 s
 
@@ -136,6 +138,7 @@ Times come from the last full run on the benchmark machine above. The 120 s time
 | [2018/05](2018/05.py) | Alchemical Reduction | 17.53 s |
 | [2024/20](2024/20.py) | Race Condition | 16.54 s |
 | [2016/11](2016/11.py) | Radioisotope Thermoelectric Generators | 16.44 s |
+| [2026/10](2026/10.py) | Icy Expanse | 14.64 s |
 | [2018/18](2018/18.py) | Settlers of The North Pole | 12.62 s |
 | [2017/22](2017/22.py) | Sporifica Virus | 12.22 s |
 | [2018/14](2018/14.py) | Chocolate Charts | 11.62 s |
