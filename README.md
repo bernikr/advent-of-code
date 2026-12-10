@@ -35,7 +35,7 @@ A year counts as **complete** only when every day is solved and no counted examp
 | — Does not finish | 2 |
 | — Part B unknown / unimplemented | 2 |
 | — Part B flaky | 1 |
-| Implemented days with a failing example (counted) | 17 |
+| Implemented days with a failing example (counted) | 16 |
 
 The 272 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), and the 10 released days of 2026.
 
@@ -43,7 +43,7 @@ The 272 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 
 | Year | Day slots | Solved | Completion | Status | Open items |
 | --- | ---: | ---: | ---: | --- | --- |
-| 2015 | 25 | 25 | 100% | 🟡 Nearly complete | `19` example |
+| 2015 | 25 | 25 | 100% | ✅ Complete | — |
 | 2016 | 25 | 25 | 100% | ✅ Complete | — |
 | 2017 | 25 | 25 | 100% | ✅ Complete | — |
 | 2018 | 25 | 20 | 80% | ❌ Incomplete | `19` (does not finish), `21`, `22b`, `23b`, `24`; 7 example failures |
@@ -58,13 +58,13 @@ The 272 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 
 ### Complete years
 
+- **2015** — 25/25
 - **2016** — 25/25
 - **2017** — 25/25
 - **2026** — 10/10 released days solved with no failing examples; the event is still running
 
 ### Years still open
 
-- **2015** — day 19 has a failing example
 - **2018** — day 19 does not finish, two days are missing, two part B answers are unverified, and seven days have failing examples
 - **2019** — five days have failing examples
 - **2020** — part B of day 21 is non-deterministic
@@ -126,24 +126,23 @@ The 272 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 | [2020/15](2020/15.py) | Rambunctious Recitation | 22.15 s |
 | [2016/14](2016/14.py) | One-Time Pad | 20.94 s |
 | [2018/05](2018/05.py) | Alchemical Reduction | 20.64 s |
-| [2026/10](2026/10.py) | Icy Expanse | 18.84 s |
+| [2026/10](2026/10.py) | Icy Expanse | 19.34 s |
 | [2018/18](2018/18.py) | Settlers of The North Pole | 18.43 s |
 | [2017/22](2017/22.py) | Sporifica Virus | 17.74 s |
 | [2022/23](2022/23.py) | Unstable Diffusion | 15.63 s |
+| [2016/11](2016/11.py) | Radioisotope Thermoelectric Generators | 15.54 s |
 | [2018/14](2018/14.py) | Chocolate Charts | 15.08 s |
 | [2016/12](2016/12.py) | Leonardo's Monorail | 14.33 s |
 | [2020/23](2020/23.py) | Crab Cups | 14.13 s |
-| [2016/11](2016/11.py) | Radioisotope Thermoelectric Generators | 13.93 s |
 | [2021/18](2021/18.py) | Snailfish | 13.43 s |
 | [2021/20](2021/20.py) | Trench Map | 13.03 s |
 | [2016/18](2016/18.py) | Like a Rogue | 11.52 s |
-| [2022/24](2022/24.py) | Blizzard Basin | 10.52 s |
 
 ### Borderline: 5–10 s
 
 These are not yet a problem, but they are close enough to the 10 s line to watch:
 
-`2015/22` 9.92 s, `2015/20` 9.62 s, `2024/07` 9.62 s, `2017/17` 9.12 s, `2018/06` 7.31 s, `2017/14` 6.31 s, `2018/09` 5.91 s, `2021/19` 5.81 s, `2017/25` 5.41 s, `2019/16` 5.31 s, `2022/20` 5.11 s, `2026/03` 5.01 s.
+`2015/22` 9.92 s, `2015/20` 9.62 s, `2024/07` 9.62 s, `2017/17` 9.12 s, `2022/24` 9.02 s, `2018/06` 7.31 s, `2017/14` 6.31 s, `2018/09` 5.91 s, `2021/19` 5.81 s, `2017/25` 5.41 s, `2019/16` 5.31 s, `2022/20` 5.11 s, `2026/03` 5.01 s.
 
 Several examples are also slow, so fixing these helps both runs. The seven
 `2020/15` examples take about 25.7–27.1 s each, while `2017/15` example 1 takes
@@ -152,15 +151,9 @@ and `2018/14` example 6 now exceeds the 60 s example limit.
 
 ## Example compatibility
 
-`aoc -e` ran 20 days with at least one failing example variant. Three of those are simply the missing modules (`2018/24`, `2021/23`, `2021/25`), leaving **17 implemented days with example failures**. All example parameters are now supplied by the parser. `2020/21` is separately flaky: it passed in this run but failed 4 of 12 isolated reruns. Examples keep a hard 60 s per-variant timeout; they should never need it, so an example timeout is a failure to fix.
+`aoc -e` ran 19 days with at least one failing example variant. Three of those are simply the missing modules (`2018/24`, `2021/23`, `2021/25`), leaving **16 implemented days with example failures**. All example parameters are now supplied by the parser. `2020/21` is separately flaky: it passed in this run but failed 4 of 12 isolated reruns. Examples keep a hard 60 s per-variant timeout; they should never need it, so an example timeout is a failure to fix.
 
 This section only covers implemented days.
-
-### 2015
-
-| Day | Failing examples | Observed | Likely adaptation |
-| --- | --- | --- | --- |
-| [2015/19](2015/19.py) | 4 | Part B `-1` instead of `6`; examples 1–3 pass | TODO: the greedy reduction gets stuck on example 4; needs a search-based part B |
 
 ### 2018
 
