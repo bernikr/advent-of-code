@@ -17,14 +17,6 @@ the reference for future timing comparisons:
 - OS: Debian 13, Linux 6.12.117
 - Python: 3.14.10
 
-The last full run reported 1124.81 s of summed batch time for 271 day slots,
-including 362.58 s spent in the three runs that hit the 120 s timeout. Rerunning
-those individually: `2026/09` finishes in 166.0 s, while `2018/19` and `2021/22`
-do not finish within a 2 hour guard. The last full example run covered 608
-variants across 253 days and reported 925.63 s, including 8 runs that hit the
-60 s timeout. `2026/10`, added after those runs, was measured separately at
-14.64 s and its single example passes.
-
 A day counts as **solved** when it finishes and both parts are accepted and the solution is deterministic, or when the day is a one-part final day and part A is accepted. Runtime does not affect this: the 120 s timeout only bounds the batch run, and days that hit it are rerun individually. A day that does not finish stays open.
 
 A year counts as **complete** only when every day is solved and no counted example fails. A fully solved year with at least one counted failing example is **nearly complete** instead.
@@ -101,15 +93,11 @@ The 272 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 
 ## Optimization backlog
 
-Times come from the last full run on the benchmark machine above, plus targeted reruns for days added afterwards (`2026/09`, `2026/10`). The 120 s timeout only bounds the batch run; days that hit it were rerun individually, so `2026/09` has a real time while `2018/19` and `2021/22` did not finish within a 2 h guard. Roughly 0.10 s is process startup overhead, so these times should be compared relatively.
-
 ### Critical: >120 s
 
 | Day | Title | Time |
 | --- | --- | ---: |
 | [2026/09](2026/09.py) | Peaceful Parlor | 166.01 s |
-
-`2026/09` finishes in 166.0 s. `2018/19` and `2021/22` did not finish within a 2 h guard and need algorithmic work, not just a longer timeout.
 
 ### Heavy: 30–120 s
 
@@ -118,8 +106,6 @@ Times come from the last full run on the benchmark machine above, plus targeted 
 | [2023/23](2023/23.py) | A Long Walk | 112.60 s |
 | [2024/24](2024/24.py) | Crossed Wires | 45.48 s |
 | [2019/20](2019/20.py) | Donut Maze | 42.18 s |
-
-`2023/23` finishes 7.4 s before the 120 s timeout.
 
 ### Moderate: 10–30 s
 
