@@ -19,41 +19,30 @@ def solve(inp: str) -> Iterable[tuple[Literal[1, 2], int | str]]:
 
     reverse_rules = sorted([(b, a) for a, b in rules], key=lambda x: -len(x[0]))
 
-    def possible_next(mol: str) -> Iterable[tuple[str, int]]:
-        # fast track
-        reduced = mol
-        c = 0
-        for a, b in reverse_rules:
-            if a in reduced:
-                reduced = reduced.replace(a, b, 1)
-                c += 1
-                yield reduced, c
+    # dfs with shortcuts
+    stack = [(molecule, 0)]
+    while stack:
+        mol, d = stack.pop()
+        if mol == "e":
+            yield 2, d
+            break
 
-        # comprehensive search
+        # Comprahensive 1 step replacement
         for a, b in reverse_rules:
             start = 0
             while a in mol[start:]:
-                yield mol[:start] + mol[start:].replace(a, b, 1), 1  # not complete only tries first replacement
+                stack.append(
+                    (mol[:start] + mol[start:].replace(a, b, 1), d + 1)
+                )  # not complete only tries first replacement
                 start += mol[start:].index(a) + 1
 
-    strongest_reduction = max(sum(c.isupper() for c in a) - sum(c.isupper() for c in b) for a, b in reverse_rules)
-
-    try:
-        yield (
-            2,
-            int(
-                a_star(
-                    molecule,
-                    "e",
-                    possible_next,
-                    # would maybe work with better heuristic, currently too slow
-                    lambda x: sum(c.isupper() for c in x) / strongest_reduction,
-                    depth_first_tie_break=True,
-                )[1],
-            ),
-        )
-    except ValueError:
-        yield 2, None
+        # shortcut full replacement:
+        c = 0
+        for a, b in reverse_rules:
+            if a in mol:
+                mol = mol.replace(a, b, 1)
+                c += 1
+                stack.append((mol, d + c))
 
 
 if __name__ == "__main__":

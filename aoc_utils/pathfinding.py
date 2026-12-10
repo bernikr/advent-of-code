@@ -23,7 +23,7 @@ def reconstruct_paths[T](predecessors: dict[T, Collection[T]], goal: T) -> Itera
             yield from ([*path, *linear_path] for path in reconstruct_paths(predecessors, pre))
 
 
-def a_star[T: Hashable](  # ruff: ignore[complex-structure, too-many-branches]
+def a_star[T: Hashable](  # ruff: ignore[complex-structure, too-many-arguments, too-many-branches]
     start: T | dict[T, float] | list[T] | set[T],
     is_goal: T | Callable[[T], bool],
     get_neighbors: Callable[[T], Iterable[T | tuple[T, float]]],
