@@ -15,7 +15,10 @@ the reference for future timing comparisons:
 - CPU: 11th Gen Intel Core i5-1135G7 @ 2.40 GHz (4 vCPU KVM guest)
 - Memory: 7.6 GiB
 - OS: Debian 13, Linux 6.12.117
-- Python: 3.14.10
+- Python: 3.15.3
+
+This snapshot is a full re-run after the interpreter upgrade to Python 3.15, so
+its timings are not directly comparable with earlier snapshots taken on 3.14.
 
 A day counts as **solved** when it finishes and both parts are accepted and the solution is deterministic, or when the day is a one-part final day and part A is accepted. Runtime does not affect this: the 120 s timeout only bounds the batch run, and days that hit it are rerun individually. A day that does not finish stays open.
 
@@ -85,11 +88,11 @@ The 272 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 
 | Day | Title | Part | State | Notes |
 | --- | --- | --- | --- | --- |
-| [2018/19](2018/19.py) | Go With The Flow | both | ⏳ Does not finish | Part A finishes in 1.8 s; part B evaluates ~10,551,292² ≈ 1.1 × 10¹⁴ loop iterations, so it did not finish in 2 h; the example also times out |
+| [2018/19](2018/19.py) | Go With The Flow | both | ⏳ Does not finish | Part A finishes in ~2 s; part B evaluates ~10,551,292² ≈ 1.1 × 10¹⁴ loop iterations, so it did not finish under a 1 h guard in this run (nor in 2 h previously); the example also times out |
 | [2018/22](2018/22.py) | Mode Maze | b | ❔ Unknown | Part A passes; part B returns `None`, so the answer is unverified |
 | [2018/23](2018/23.py) | Experimental Emergency Teleportation | b | ❔ Unknown | Part A passes; part B returns `None`, so the answer is unverified |
 | [2020/21](2020/21.py) | Allergen Assessment | b | 🎲 Flaky | Part B passed in this run but failed 4 of 12 isolated runs with `KeyError`; the source has a TODO saying it is non-deterministic |
-| [2021/22](2021/22.py) | Reactor Reboot | both | ⏳ Does not finish | Did not finish in 2 h without a timeout; examples pass |
+| [2021/22](2021/22.py) | Reactor Reboot | both | ⏳ Does not finish | Did not finish under a 1 h guard in this run (nor in 2 h previously); examples pass |
 
 ## Optimization backlog
 
@@ -97,52 +100,55 @@ The 272 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 
 | Day | Title | Time |
 | --- | --- | ---: |
-| [2026/09](2026/09.py) | Peaceful Parlor | 166.01 s |
+| [2026/09](2026/09.py) | Peaceful Parlor | 189.17 s |
+| [2023/23](2023/23.py) | A Long Walk | 166.63 s |
 
 ### Heavy: 30–120 s
 
 | Day | Title | Time |
 | --- | --- | ---: |
-| [2023/23](2023/23.py) | A Long Walk | 112.60 s |
-| [2024/24](2024/24.py) | Crossed Wires | 45.48 s |
-| [2019/20](2019/20.py) | Donut Maze | 42.18 s |
+| [2024/24](2024/24.py) | Crossed Wires | 66.72 s |
+| [2019/20](2019/20.py) | Donut Maze | 42.01 s |
+| [2024/14](2024/14.py) | Restroom Redoubt | 33.36 s |
+| [2018/15](2018/15.py) | Beverage Bandits | 32.68 s |
+| [2017/15](2017/15.py) | Dueling Generators | 31.96 s |
 
 ### Moderate: 10–30 s
 
 | Day | Title | Time |
 | --- | --- | ---: |
-| [2018/15](2018/15.py) | Beverage Bandits | 28.45 s |
-| [2020/15](2020/15.py) | Rambunctious Recitation | 24.04 s |
-| [2022/18](2022/18.py) | Boiling Boulders | 22.84 s |
-| [2024/06](2024/06.py) | Guard Gallivant | 22.64 s |
-| [2022/16](2022/16.py) | Proboscidea Volcanium | 22.56 s |
-| [2016/05](2016/05.py) | How About a Nice Game of Chess? | 22.55 s |
-| [2022/15](2022/15.py) | Beacon Exclusion Zone | 22.34 s |
-| [2017/15](2017/15.py) | Dueling Generators | 21.84 s |
-| [2024/14](2024/14.py) | Restroom Redoubt | 20.34 s |
-| [2016/14](2016/14.py) | One-Time Pad | 17.94 s |
-| [2018/05](2018/05.py) | Alchemical Reduction | 17.53 s |
-| [2024/20](2024/20.py) | Race Condition | 16.54 s |
-| [2016/11](2016/11.py) | Radioisotope Thermoelectric Generators | 16.44 s |
-| [2026/10](2026/10.py) | Icy Expanse | 14.64 s |
-| [2018/18](2018/18.py) | Settlers of The North Pole | 12.62 s |
-| [2017/22](2017/22.py) | Sporifica Virus | 12.22 s |
-| [2018/14](2018/14.py) | Chocolate Charts | 11.62 s |
-| [2020/23](2020/23.py) | Crab Cups | 11.53 s |
-| [2022/23](2022/23.py) | Unstable Diffusion | 11.23 s |
-| [2016/12](2016/12.py) | Leonardo's Monorail | 10.92 s |
-| [2015/20](2015/20.py) | Infinite Elves and Infinite Houses | 10.42 s |
+| [2022/16](2022/16.py) | Proboscidea Volcanium | 28.43 s |
+| [2022/15](2022/15.py) | Beacon Exclusion Zone | 28.26 s |
+| [2022/18](2022/18.py) | Boiling Boulders | 28.16 s |
+| [2024/06](2024/06.py) | Guard Gallivant | 27.45 s |
+| [2016/05](2016/05.py) | How About a Nice Game of Chess? | 27.25 s |
+| [2024/20](2024/20.py) | Race Condition | 23.85 s |
+| [2020/15](2020/15.py) | Rambunctious Recitation | 22.15 s |
+| [2016/14](2016/14.py) | One-Time Pad | 20.94 s |
+| [2018/05](2018/05.py) | Alchemical Reduction | 20.64 s |
+| [2026/10](2026/10.py) | Icy Expanse | 18.84 s |
+| [2018/18](2018/18.py) | Settlers of The North Pole | 18.43 s |
+| [2017/22](2017/22.py) | Sporifica Virus | 17.74 s |
+| [2022/23](2022/23.py) | Unstable Diffusion | 15.63 s |
+| [2018/14](2018/14.py) | Chocolate Charts | 15.08 s |
+| [2016/12](2016/12.py) | Leonardo's Monorail | 14.33 s |
+| [2020/23](2020/23.py) | Crab Cups | 14.13 s |
+| [2016/11](2016/11.py) | Radioisotope Thermoelectric Generators | 13.93 s |
+| [2021/18](2021/18.py) | Snailfish | 13.43 s |
+| [2021/20](2021/20.py) | Trench Map | 13.03 s |
+| [2016/18](2016/18.py) | Like a Rogue | 11.52 s |
+| [2022/24](2022/24.py) | Blizzard Basin | 10.52 s |
 
 ### Borderline: 5–10 s
 
 These are not yet a problem, but they are close enough to the 10 s line to watch:
 
-`2016/18` 9.22 s, `2021/18` 8.92 s, `2021/20` 8.82 s, `2022/24` 8.82 s, `2015/22` 7.11 s, `2024/07` 6.42 s, `2017/17` 6.11 s, `2018/09` 5.31 s.
+`2015/22` 9.92 s, `2015/20` 9.62 s, `2024/07` 9.62 s, `2017/17` 9.12 s, `2018/06` 7.31 s, `2017/14` 6.31 s, `2018/09` 5.91 s, `2021/19` 5.81 s, `2017/25` 5.41 s, `2019/16` 5.31 s, `2022/20` 5.11 s, `2026/03` 5.01 s.
 
 Several examples are also slow, so fixing these helps both runs. The seven
-`2020/15` examples take about 23.8–24.4 s each, while `2017/15` takes 22.4 s and
-`2016/14` takes 21.1 s. `2015/11` example 2 takes 19.8 s, and `2018/14`
-example 6 finishes just under the limit at 57.9 s.
+`2020/15` examples take about 25.7–27.1 s each, while `2017/15` example 1 takes
+32.6 s and `2016/14` example 1 takes 23.6 s. `2015/11` example 2 takes 25.9 s,
+and `2018/14` example 6 now exceeds the 60 s example limit.
 
 ## Example compatibility
 
@@ -162,7 +168,7 @@ This section only covers implemented days.
 | --- | --- | --- | --- |
 | [2018/01](2018/01.py) | 1–8 | Entry point returned no answers for every example | Make the solver handle example data and terminate |
 | [2018/13](2018/13.py) | 1, 2 | Timeout (60 s) | Optimize cart simulation / collision handling |
-| [2018/14](2018/14.py) | 5, 7, 8 | Timeout (60 s); examples 1–4 and 6 pass | Optimize part B for large example sequences |
+| [2018/14](2018/14.py) | 5–8 | Timeout (60 s); examples 1–4 pass | Optimize part B for large example sequences |
 | [2018/16](2018/16.py) | 1 | Entry point returned no answers | Input split assumes the full puzzle file layout |
 | [2018/19](2018/19.py) | 1 | Timeout (60 s) | Optimize the register machine |
 | [2018/22](2018/22.py) | 1 | Part B `None` instead of `45` | Part B is not implemented |
