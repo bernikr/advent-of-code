@@ -1,40 +1,37 @@
 import itertools
 import re
-from collections.abc import Iterable
+from typing import Literal
+lazy from collections.abc import Iterable
 
 from aocd_runner import aocd_run_solver
 
 
-def part1(a):
-    def custom_replace(s, rule):
-        return [s[: match.start()] + rule[1] + s[match.end() :] for match in re.finditer(rule[0], s)]
-
-    return len(set(itertools.chain.from_iterable(custom_replace(a[1], rule) for rule in a[0])))
+def custom_replace(s: str, rule: tuple[str, str]) -> list[str]:
+    return [s[: match.start()] + rule[1] + s[match.end() :] for match in re.finditer(rule[0], s)]
 
 
-def part2(a):
+def solve(inp: str) -> Iterable[tuple[Literal[1, 2], int | str]]:
+    rules, molecule = inp.split("\n\n")
+    rules: list[tuple[str, str]] = [(l.split(" =>")[0], l.split("=> ")[1]) for l in rules.splitlines()]
+
+    yield 1, len(set(itertools.chain.from_iterable(custom_replace(molecule, rule) for rule in rules)))
+
     # greedy algorithm, could get stuck, but works for the given input
     # TODO: fails on example 4
-    reverse_rules = sorted([(b, a) for a, b in a[0]], key=lambda x: -len(x[0]))
-    mol = a[1]
+    reverse_rules = sorted([(b, a) for a, b in rules], key=lambda x: -len(x[0]))
+    mol = molecule
     c = 0
     prev_mol = None
     while mol != "e":
         if mol == prev_mol:
-            return -1
+            raise RuntimeError
         prev_mol = mol
         for a, b in reverse_rules:
             if a in mol:
                 mol = mol.replace(a, b, 1)
                 c += 1
-    return c
+    yield 2, c
 
-
-def solve(inp: str) -> Iterable[tuple[int, int | str]]:
-    inp = inp.split("\n\n")
-    inp[0] = [(l.split(" =>")[0], l.split("=> ")[1]) for l in inp[0].splitlines()]
-    yield 1, part1(inp)
-    yield 2, part2(inp)
 
 
 if __name__ == "__main__":
