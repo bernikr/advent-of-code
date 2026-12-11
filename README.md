@@ -74,26 +74,6 @@ The 273 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 | 2025 | 12 | 12 | 100% | 🟡 Nearly complete | `12` example |
 | 2026 | 11 | 11 | 100% of released | 🟢 In progress | Event ongoing |
 
-### Complete years
-
-- **2016** — 25/25 days solved on every account with no failing examples
-- **2026** — 11/11 released days solved on every account with no failing examples; the event is still running
-
-2016 is the only completed year before 2026.
-
-### Years still open
-
-- **2015** — `19` does not finish on one account
-- **2017** — `23b` is hardcoded to the main input
-- **2018** — day 19 does not finish, two days are missing, two part B answers are unverified, and three days have failing examples
-- **2019** — `17b` and `25a` fail on alternate inputs
-- **2020** — part B of day 21 is non-deterministic
-- **2021** — day 22 does not finish and three days are missing
-- **2022** — day 22 has a failing example
-- **2023** — day 21 has a failing example
-- **2024** — day 24 has a failing example
-- **2025** — day 12 has a failing example
-
 ## Missing implementations
 
 | Day | Title | Evidence |
