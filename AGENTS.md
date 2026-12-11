@@ -80,9 +80,11 @@ When the user asks to "update" (or "update the readme"), do only this:
    benchmark-machine description intact and only replace timing figures with
    measurements from that same machine.
 
-7. As part of an update, only `README.md` may be committed. Commit the README
-   directly to `main` and push it; do not create a branch or pull request for a
-   README update. Never commit competition-code changes on your own.
+7. As part of an update, only `README.md` (plus any `AGENTS.md` clarification
+   the user explicitly requested) may be committed. The user has pre-authorized
+   these snapshot updates: commit directly to `main` and push it without asking
+   for push approval again. Do not create a branch or pull request for a README
+   update. Never commit competition-code changes on your own.
 
 ## Running selected days
 
