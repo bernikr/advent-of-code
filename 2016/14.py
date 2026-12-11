@@ -1,9 +1,10 @@
 from functools import cache
 from hashlib import md5
+from itertools import count
 
 from aoc_utils import nth
 
-hexdigits = '0123456789abcdef'
+hexdigits = "0123456789abcdef"
 
 
 @cache
@@ -33,10 +34,10 @@ def is_valid_hash(i, salt, stretched=False):
 
 
 def solve(inp, part1):
-    return nth((i for i in range(22729) if is_valid_hash(i, inp, not part1)), 63)
+    return nth((i for i in count() if is_valid_hash(i, inp, not part1)), 63)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     from aocd import data, submit, AocdError
 
     try:
