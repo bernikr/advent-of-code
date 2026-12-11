@@ -28,16 +28,16 @@ def overlay_px(x, y):
         return y
 
 
-def part2(a):
+def part2(a, w):
     res = reduce(overlay_img, reversed(a))
-    return ocr({(x, y) for y, l in enumerate(split_by_length(res, 25)) for x, c in enumerate(l) if c == "1"})
+    return ocr({(x, y) for y, l in enumerate(split_by_length(res, w)) for x, c in enumerate(l) if c == "1"})
 
 
 def solve(inp: str, extra: dict[str, Any] = NO_EXTRA) -> Iterable[tuple[int, int | str]]:
     w, h = extra.get("image_width", 25), extra.get("image_height", 6)
     inp = list(split_by_length(inp, w * h))
     yield 1, part1(inp)
-    yield 2, part2(inp)
+    yield 2, part2(inp, w)
 
 
 if __name__ == "__main__":

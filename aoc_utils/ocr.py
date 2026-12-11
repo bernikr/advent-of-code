@@ -42,8 +42,7 @@ LETTERS = {
     1095486148863: "H",
     8519553: "I",
     # Test pattern for 2019/08 example input
-    1: ".",
-    3: "⟋",  # ruff: ignore[ambiguous-unicode-character-string]
+    9: "⟋",  # ruff: ignore[ambiguous-unicode-character-string]
     # Test pattern for 2021/13 example input
     33080895: "□",
     # Test pattern for 2022/10 example input
