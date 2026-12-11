@@ -46,8 +46,8 @@ non-deterministic day, is **nearly complete** instead.
 | Area | Count |
 | --- | ---: |
 | Day slots in scope | 273 |
-| Solved (all accounts) | 257 (94.1%) |
-| Partially complete (some accounts fail) | 6 |
+| Solved (all accounts) | 259 (94.9%) |
+| Partially complete (some accounts fail) | 4 |
 | Open (fails on the primary account) | 10 |
 | — Missing implementation | 5 |
 | — Does not finish | 2 |
@@ -61,8 +61,8 @@ The 273 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 
 | Year | Day slots | Solved | Completion | Status | Open / partial items |
 | --- | ---: | ---: | ---: | --- | --- |
-| 2015 | 25 | 23 | 92% | 🟠 Partially complete | `19` (does not finish), `20b` |
-| 2016 | 25 | 24 | 96% | 🟠 Partially complete | `14a` |
+| 2015 | 25 | 24 | 96% | 🟠 Partially complete | `19` (does not finish) |
+| 2016 | 25 | 25 | 100% | ✅ Complete | — |
 | 2017 | 25 | 24 | 96% | 🟠 Partially complete | `23b` |
 | 2018 | 25 | 20 | 80% | ❌ Incomplete | `19` (does not finish), `21`, `22b`, `23b`, `24`; 3 example failures |
 | 2019 | 25 | 23 | 92% | 🟠 Partially complete | `17b`, `25a` |
@@ -76,14 +76,14 @@ The 273 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 
 ### Complete years
 
+- **2016** — 25/25 days solved on every account with no failing examples
 - **2026** — 11/11 released days solved on every account with no failing examples; the event is still running
 
-No earlier year is complete under the all-account rule.
+2016 is the only completed year before 2026.
 
 ### Years still open
 
-- **2015** — `20b` fails on an alternate input, and `19` does not finish on one account
-- **2016** — `14a` fails on alternate inputs
+- **2015** — `19` does not finish on one account
 - **2017** — `23b` is hardcoded to the main input
 - **2018** — day 19 does not finish, two days are missing, two part B answers are unverified, and three days have failing examples
 - **2019** — `17b` and `25a` fail on alternate inputs
@@ -126,15 +126,9 @@ part; `✖ timeout` means the solver did not finish.
 | Day | Title | `github` | `google` | `twitter` | Notes |
 | --- | --- | --- | --- | --- | --- |
 | [2015/19](2015/19.py) | [Medicine for Rudolph](https://adventofcode.com/2015/day/19) | ✔ | ✔ | ✖ timeout | Hit the 120 s batch timeout and did not finish under a 1 h guard. Google finishes in 0.1 s, so the search order is input-dependent |
-| [2015/20](2015/20.py) | [Infinite Elves and Infinite Houses](https://adventofcode.com/2015/day/20) | ✔ | ✔ | ✖ b | Part B returns `718200`, rejected as too high. Each elf visits 49 houses instead of 50 because the range stops one short |
-| [2016/14](2016/14.py) | [One-Time Pad](https://adventofcode.com/2016/day/14) | ✔ | ✖ a | ✖ a | Part A raises `StopIteration`: the search is capped at `range(22729)`, which is too short for the alternate salt. Part B computes `22045` but cannot be scored until part A is solved |
 | [2017/23](2017/23.py) | [Coprocessor Conflagration](https://adventofcode.com/2017/day/23) | ✔ | ✖ b | ✖ b | Part B is hardcoded (`manually_decompiled_code(1)`), so it always returns the main account's `913` |
 | [2019/17](2019/17.py) | [Set and Forget](https://adventofcode.com/2019/day/17) | ✔ | ✖ b | ✖ b | Part B hardcodes the starting direction (`WEST`) and manually tweaked compression; the alternate maps fail an assertion and return `None` |
 | [2019/25](2019/25.py) | [Cryostasis](https://adventofcode.com/2019/day/25) | ✔ | ✖ a | ✖ a | The exploration path is hardcoded for the main input's ship layout, so the alternate programs return no answer |
-
-Some days do not have independent alternate inputs: AoC served the same input to
-`google` and `twitter` for `2016/14`. The columns reflect the inputs each account
-actually received.
 
 ## Optimization backlog
 
@@ -179,8 +173,8 @@ For comparison, `2022/16` takes 28.43 s on `github`, and `2015/19` takes 0.1 s o
 | [2016/05](2016/05.py) | [How About a Nice Game of Chess?](https://adventofcode.com/2016/day/5) | 27.25 s |
 | [2024/20](2024/20.py) | [Race Condition](https://adventofcode.com/2024/day/20) | 23.85 s |
 | [2020/15](2020/15.py) | [Rambunctious Recitation](https://adventofcode.com/2020/day/15) | 22.15 s |
-| [2016/14](2016/14.py) | [One-Time Pad](https://adventofcode.com/2016/day/14) | 20.94 s |
 | [2018/05](2018/05.py) | [Alchemical Reduction](https://adventofcode.com/2018/day/5) | 20.64 s |
+| [2016/14](2016/14.py) | [One-Time Pad](https://adventofcode.com/2016/day/14) | 20.54 s |
 | [2026/10](2026/10.py) | [Icy Expanse](https://adventofcode.com/2026/day/10) | 19.34 s |
 | [2018/18](2018/18.py) | [Settlers of The North Pole](https://adventofcode.com/2018/day/18) | 18.43 s |
 | [2017/22](2017/22.py) | [Sporifica Virus](https://adventofcode.com/2017/day/22) | 17.74 s |
@@ -193,16 +187,17 @@ For comparison, `2022/16` takes 28.43 s on `github`, and `2015/19` takes 0.1 s o
 | [2026/11](2026/11.py) | [Sprawling Warehouse](https://adventofcode.com/2026/day/11) | 13.43 s |
 | [2021/20](2021/20.py) | [Trench Map](https://adventofcode.com/2021/day/20) | 13.03 s |
 | [2016/18](2016/18.py) | [Like a Rogue](https://adventofcode.com/2016/day/18) | 11.52 s |
+| [2015/20](2015/20.py) | [Infinite Elves and Infinite Houses](https://adventofcode.com/2015/day/20) | 10.43 s |
 
 ### Borderline: 5–10 s
 
 These are not yet a problem, but they are close enough to the 10 s line to watch:
 
-`2015/22` 9.92 s, `2015/20` 9.62 s, `2024/07` 9.62 s, `2017/17` 9.12 s, `2022/24` 9.02 s, `2018/06` 7.31 s, `2017/14` 6.31 s, `2018/09` 5.91 s, `2021/19` 5.81 s, `2017/25` 5.41 s, `2019/16` 5.31 s, `2022/20` 5.11 s, `2026/03` 5.01 s.
+`2015/22` 9.92 s, `2024/07` 9.62 s, `2017/17` 9.12 s, `2022/24` 9.02 s, `2018/06` 7.31 s, `2017/14` 6.31 s, `2018/09` 5.91 s, `2021/19` 5.81 s, `2017/25` 5.41 s, `2019/16` 5.31 s, `2022/20` 5.11 s, `2026/03` 5.01 s.
 
 Several examples are also slow, so fixing these helps both runs. The seven
 `2020/15` examples take about 25.7–27.1 s each, while `2017/15` example 1 takes
-32.6 s and `2016/14` example 1 takes 23.6 s. `2015/11` example 2 takes 25.9 s.
+32.6 s and `2016/14` example 1 takes 23.2 s. `2015/11` example 2 takes 25.9 s.
 
 ## Example compatibility
 
