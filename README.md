@@ -20,9 +20,6 @@ the reference for future timing comparisons:
 - OS: Debian 13, Linux 6.12.117
 - Python: 3.15.3
 
-This snapshot is a full re-run after the interpreter upgrade to Python 3.15, so
-its timings are not directly comparable with earlier snapshots taken on 3.14.
-
 ## Status rules
 
 A day counts as **solved** when it finishes and both parts are accepted on
@@ -54,8 +51,6 @@ non-deterministic day, is **nearly complete** instead.
 | — Part B unknown / unimplemented | 2 |
 | — Part B flaky | 1 |
 | Implemented days with a failing example (counted) | 7 |
-
-The 273 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), and the 11 released days of 2026.
 
 ## Per-year status
 
@@ -181,9 +176,9 @@ Several examples are also slow, so fixing these helps both runs. The seven
 
 ## Example compatibility
 
-`aoc -e` ran 10 days with at least one failing example variant. Three of those are simply the missing modules (`2018/24`, `2021/23`, `2021/25`), leaving **7 implemented days with example failures**. All example parameters are now supplied by the parser. `2020/21` is separately flaky: it passed in this run but failed 4 of 12 isolated reruns. Examples keep a hard 60 s per-variant timeout; they should never need it, so an example timeout is a failure to fix.
+`aoc -e` ran 10 days with at least one failing example variant. Three of those are simply the missing modules (`2018/24`, `2021/23`, `2021/25`), leaving **7 implemented days with example failures**. `2020/21` is separately flaky: it passed in this run but failed 4 of 12 isolated reruns. Examples keep a hard 60 s per-variant timeout; they should never need it, so an example timeout is a failure to fix.
 
-Examples are account-independent, so this section is unchanged by the account split.
+Examples are account-independent, so only one run is needed.
 
 This section only covers implemented days.
 
