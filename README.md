@@ -5,7 +5,7 @@ Status snapshot for this repository, based on:
 - `aoc -t 120` — full solver run with a 120 second timeout.
 - `aoc -e` — example run with a 60 second timeout per example.
 
-Snapshot date: 2026-12-10.
+Snapshot date: 2026-12-11.
 
 ## Benchmark environment
 
@@ -28,8 +28,8 @@ A year counts as **complete** only when every day is solved and no counted examp
 
 | Area | Count |
 | --- | ---: |
-| Day slots in scope | 272 |
-| Solved | 262 (96.3%) |
+| Day slots in scope | 273 |
+| Solved | 263 (96.3%) |
 | Open | 10 |
 | — Missing implementation | 5 |
 | — Does not finish | 2 |
@@ -37,7 +37,7 @@ A year counts as **complete** only when every day is solved and no counted examp
 | — Part B flaky | 1 |
 | Implemented days with a failing example (counted) | 7 |
 
-The 272 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), and the 10 released days of 2026.
+The 273 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), and the 11 released days of 2026.
 
 ## Per-year status
 
@@ -54,7 +54,7 @@ The 272 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 | 2023 | 25 | 25 | 100% | 🟡 Nearly complete | `21` example |
 | 2024 | 25 | 25 | 100% | 🟡 Nearly complete | `24` example |
 | 2025 | 12 | 12 | 100% | 🟡 Nearly complete | `12` example |
-| 2026 | 10 | 10 | 100% of released | 🟢 In progress | Event ongoing |
+| 2026 | 11 | 11 | 100% of released | 🟢 In progress | Event ongoing |
 
 ### Complete years
 
@@ -62,7 +62,7 @@ The 272 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 - **2016** — 25/25
 - **2017** — 25/25
 - **2019** — 25/25
-- **2026** — 10/10 released days solved with no failing examples; the event is still running
+- **2026** — 11/11 released days solved with no failing examples; the event is still running
 
 ### Years still open
 
@@ -134,6 +134,7 @@ The 272 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 | [2020/23](2020/23.py) | Crab Cups | 14.13 s |
 | [2018/14](2018/14.py) | Chocolate Charts | 13.63 s |
 | [2021/18](2021/18.py) | Snailfish | 13.43 s |
+| [2026/11](2026/11.py) | Sprawling Warehouse | 13.43 s |
 | [2021/20](2021/20.py) | Trench Map | 13.03 s |
 | [2016/18](2016/18.py) | Like a Rogue | 11.52 s |
 
@@ -141,7 +142,7 @@ The 272 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 
 These are not yet a problem, but they are close enough to the 10 s line to watch:
 
-`2015/22` 9.92 s, `2015/20` 9.62 s, `2024/07` 9.62 s, `2017/17` 9.12 s, `2022/24` 9.02 s, `2019/20` 7.82 s, `2018/06` 7.31 s, `2017/14` 6.31 s, `2018/09` 5.91 s, `2021/19` 5.81 s, `2017/25` 5.41 s, `2019/16` 5.31 s, `2022/20` 5.11 s, `2026/03` 5.01 s.
+`2015/22` 9.92 s, `2015/20` 9.62 s, `2024/07` 9.62 s, `2017/17` 9.12 s, `2022/24` 9.02 s, `2018/06` 7.31 s, `2017/14` 6.31 s, `2018/09` 5.91 s, `2021/19` 5.81 s, `2017/25` 5.41 s, `2019/16` 5.31 s, `2022/20` 5.11 s, `2026/03` 5.01 s.
 
 Several examples are also slow, so fixing these helps both runs. The seven
 `2020/15` examples take about 25.7–27.1 s each, while `2017/15` example 1 takes
