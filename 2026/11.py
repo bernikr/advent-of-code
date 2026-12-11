@@ -30,36 +30,23 @@ def solve(inp: str) -> Iterable[tuple[Literal[1, 2], int | str]]:  # ruff: ignor
     yield 1, acc
 
     values = P.singleton(2026)
-    for ins in tqdm(inp[::-1]):
-        new_values = P.empty()
+    for ins in tqdm(inp[::-1], miniters=1):
         match ins:
-            case (_, "+", val, None, None):
-                new_values |= values.apply(lambda x: (x.left, x.lower - int(val), x.upper - int(val), x.right))
-            case (val, "-", _, None, None):
-                new_values |= values.apply(lambda x: (x.right, int(val) - x.upper, int(val) - x.lower, x.left))
-            case (_, "+", val, ">", split):
-                new_values |= values & P.closed(-P.inf, int(split))
-                new_values |= values.apply(
-                    lambda x: (x.left, x.lower - int(val), x.upper - int(val), x.right),
-                ) & P.open(int(split), P.inf)
-            case (val, "-", _, ">", split):
-                new_values |= values & P.closed(-P.inf, int(split))
-                new_values |= values.apply(
-                    lambda x: (x.right, int(val) - x.upper, int(val) - x.lower, x.left),
-                ) & P.open(int(split), P.inf)
-            case (_, "+", val, "<", split):
-                new_values |= values & P.closed(int(split), P.inf)
-                new_values |= values.apply(
-                    lambda x: (x.left, x.lower - int(val), x.upper - int(val), x.right),
-                ) & P.open(-P.inf, int(split))
-            case (val, "-", _, "<", split):
-                new_values |= values & P.closed(int(split), P.inf)
-                new_values |= values.apply(
-                    lambda x: (x.right, int(val) - x.upper, int(val) - x.lower, x.left),
-                ) & P.open(-P.inf, int(split))
+            case (_, "+", val, _, _):
+                new = values.apply(lambda x: (x.left, x.lower - int(val), x.upper - int(val), x.right))
+            case (val, "-", _, _, _):
+                new = values.apply(lambda x: (x.right, int(val) - x.upper, int(val) - x.lower, x.left))
             case _:
                 raise NotImplementedError
-        values = new_values
+        match ins:
+            case (_, _, _, None, None):
+                values = new
+            case (_, _, _, ">", split):
+                values = (values & P.closed(-P.inf, int(split))) | (new & P.open(int(split), P.inf))
+            case (_, _, _, "<", split):
+                values = (values & P.closed(int(split), P.inf)) | (new & P.open(-P.inf, int(split)))
+            case _:
+                raise NotImplementedError
     yield 2, sum(v.upper - v.lower + 1 for v in values)
 
 
