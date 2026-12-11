@@ -17,6 +17,22 @@ the user's competition work.
 
 Running solutions is expected. Changing them is not.
 
+## Check every account
+
+The runner has several accounts configured, each with different puzzle inputs.
+`github` is the main account; `google` and `twitter` are additional accounts.
+Always validate on **all** of them, including for a normal (non-full) update.
+
+- Run real-input checks with every account: `-u github google twitter` (or no
+  `-u`, which defaults to all configured accounts). Examples are
+  account-independent, so `-e` still runs once per day.
+- A day is **solved** only when it passes on every account.
+- If a day passes on the main account (`github`) but fails on any other
+  account, count it as **partially complete**, not solved. The README must show
+  the per-account failure.
+- In the README, record per-account status; a day that is solved on some
+  accounts and not others is never listed as fully solved.
+
 ## "Update" means update the README
 
 When the user asks to "update" (or "update the readme"), do only this:
@@ -42,7 +58,7 @@ When the user asks to "update" (or "update the readme"), do only this:
    ```
 
 4. Run **only** the day slots (`YYYY/DD.py`) that changed since `$base`, in both
-   real-input and example mode. Do not run the whole suite.
+   real-input and example mode, and on every account. Do not run the whole suite.
 
 5. If shared code changed, include the affected days:
    - `aoc_utils/*` changed: run every day that imports the changed module(s):
@@ -57,11 +73,12 @@ When the user asks to "update" (or "update the readme"), do only this:
      affected days as changed, or propose a full update.
    - Never edit `uv.lock` by hand; change dependencies with `uv add` / `uv sync`.
 
-6. Update `README.md` from the results: snapshot date, counts, per-year status,
-   open/failing items, timings, and example-compatibility rows that were
-   actually covered by this run. Leave sections and numbers for days that were
-   not run unchanged. Keep the benchmark-machine description intact and only
-   replace timing figures with measurements from that same machine.
+6. Update `README.md` from the results: snapshot date, per-account counts,
+   per-year status, open/failing/partially complete items, timings, and
+   example-compatibility rows that were actually covered by this run. Leave
+   sections and numbers for days that were not run unchanged. Keep the
+   benchmark-machine description intact and only replace timing figures with
+   measurements from that same machine.
 
 7. As part of an update, only `README.md` may be committed. Commit the README
    directly to `main` and push it; do not create a branch or pull request for a
@@ -77,13 +94,13 @@ uv run aoc -y 2026 -d 8 -t 120   # real input
 uv run aoc -y 2026 -d 8 -e       # examples (default 60 s timeout)
 ```
 
-Or loop over the changed slots:
+Or loop over the changed slots, checking every account:
 
 ```sh
 for slot in 2025/12 2026/08; do
   year=${slot%/*}
   day=${slot#*/}
-  uv run aoc -y "$year" -d "$day" -t 120
+  uv run aoc -y "$year" -d "$day" -t 120 -u github google twitter
   uv run aoc -y "$year" -d "$day" -e
 done
 ```
@@ -119,13 +136,15 @@ user explicitly asks for a "full update" (or "run all days" / "rerun
 everything"), after pulling and syncing as above:
 
 ```sh
-uv run aoc -t 120
+uv run aoc -t 120 -u github google twitter
 uv run aoc -e
 ```
 
-Then run each day that hit the 120 s batch timeout individually as described
-above, and regenerate the whole README snapshot, including all per-year, timing,
-and example tables. Record real runtimes for days that finish; keep days that do
-not finish in the open list. The reference benchmark machine is described in
+Omitting `-u` also runs every configured account. Then run each day that hit the
+120 s batch timeout individually as described above, and regenerate the whole
+README snapshot, including all per-year, per-account, timing, and example
+tables. Record real runtimes for days that finish; keep days that do not finish
+in the open list. A day solved on `github` but failing on another account is
+reported as partially complete. The reference benchmark machine is described in
 `README.md`; if you are not running on that machine, do not overwrite its timing
 figures.
