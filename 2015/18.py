@@ -16,19 +16,21 @@ def simulate(m, rounds, stuck_corners=False):
         "#": lambda m, x, y: "#" if 2 <= neighbors(m, x, y) <= 3 else ".",
     }
 
-    new = m
+    pattern = m
     size = len(m)
     for _ in range(rounds):
-        old = new
-        new = [[rules[s](old, x, y) for y, s in enumerate(row)] for x, row in enumerate(old)]
         if stuck_corners:
             for x, y in itertools.product([0, size - 1], repeat=2):
-                new[x][y] = "#"
-    return new
+                pattern[x][y] = "#"
+        pattern = [[rules[s](pattern, x, y) for y, s in enumerate(row)] for x, row in enumerate(pattern)]
+    if stuck_corners:
+        for x, y in itertools.product([0, size - 1], repeat=2):
+            pattern[x][y] = "#"
+    return pattern
 
 
 def solve(inp: str, extra: dict[str, Any] = NO_EXTRA) -> Iterable[tuple[int, int | str]]:
-    inp = inp.splitlines()
+    inp: list[list[str]] = [list(l) for l in inp.splitlines()]
     iters = extra.get("iterations", 100)
     yield 1, sum(row.count("#") for row in simulate(inp, iters, False))
     yield 2, sum(row.count("#") for row in simulate(inp, iters, True))
