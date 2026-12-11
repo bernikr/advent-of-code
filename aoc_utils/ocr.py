@@ -14,8 +14,8 @@ LETTERS = {
     8555071: "F",
     6183006: "G",
     16548415: "H",
-    238743: "I",
-    8910912: "I",  # prepended with 1 empty col
+    139233: "I",
+    139233 * 64: "I",  # prepended with 1 empty col
     16388162: "J",
     8741439: "K",
     266367: "L",
