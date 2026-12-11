@@ -27,7 +27,7 @@ def is_outer_label(mapp: dict[Vec[int], str], c: Vec[int]) -> bool:
     return min(c) == 2 or c[0] == max(p[0] for p in mapp) - 2 or c[1] == max(p[1] for p in mapp) - 2
 
 
-def solve(inp: str) -> Iterable[tuple[Literal[1, 2], int | str]]:
+def solve(inp: str) -> Iterable[tuple[Literal[1, 2], int | str]]:  # ruff: ignore[complex-structure]
     mapp: dict[Vec[int], str] = create_map(inp)
     g: nx.Graph[Vec[int]] = nx.Graph()
     g.add_edges_from((p, p + d) for p, c in mapp.items() for d in dirs4 if c == "." and mapp[p + d] == ".")
@@ -38,13 +38,19 @@ def solve(inp: str) -> Iterable[tuple[Literal[1, 2], int | str]]:
         if l:
             labels[l].append(n)
 
+    for n in list(g.nodes()):
+        if g.degree(n) == 2:
+            n1, n2 = g.neighbors(n)
+            g.add_edge(n1, n2, weight=g.get_edge_data(n, n1).get("weight", 1) + g.get_edge_data(n, n2).get("weight", 1))
+            g.remove_node(n)
+
     donut = g.copy()
     for portal in labels.values():
         if len(portal) == 2:
             donut.add_edge(*portal)
 
     with contextlib.suppress(nx.NetworkXNoPath):
-        yield 1, nx.shortest_path_length(donut, labels["AA"][0], labels["ZZ"][0])
+        yield 1, nx.shortest_path_length(donut, labels["AA"][0], labels["ZZ"][0], weight="weight")
 
     def get_layer(i: int) -> nx.Graph[tuple[int, Vec[int]]]:
         return nx.relabel_nodes(g, {n: (i, n) for n in g}, copy=True)  # ty: ignore[invalid-explicit-return]
@@ -52,7 +58,7 @@ def solve(inp: str) -> Iterable[tuple[Literal[1, 2], int | str]]:
     recursive = get_layer(0)
     for i in tqdm(range(50)):  # exhaust search after 50 layers
         with contextlib.suppress(nx.NetworkXNoPath):
-            yield 2, nx.shortest_path_length(recursive, (0, labels["AA"][0]), (0, labels["ZZ"][0]))
+            yield 2, nx.shortest_path_length(recursive, (0, labels["AA"][0]), (0, labels["ZZ"][0]), weight="weight")
             return
 
         recursive = nx.compose(recursive, get_layer(i + 1))
