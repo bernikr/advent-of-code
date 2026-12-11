@@ -23,20 +23,7 @@ the reference for future timing comparisons:
 This snapshot is a full re-run after the interpreter upgrade to Python 3.15, so
 its timings are not directly comparable with earlier snapshots taken on 3.14.
 
-## Accounts
-
-Every real-input check runs against all configured accounts. The accounts have
-different puzzle inputs, so a solution is only trusted when it passes on each of
-them.
-
-| Account | Role | Solved days |
-| --- | --- | ---: |
-| `github` | main account | 263 / 273 |
-| `google` | additional account | 258 / 273 |
-| `twitter` | additional account | 255 / 273 |
-
-`2020/21b` passed on `github` in this run but is non-deterministic; it failed on
-both alternate accounts, so it is not counted as solved anywhere.
+## Status rules
 
 A day counts as **solved** when it finishes and both parts are accepted on
 every account, and the solution is deterministic, or when the day is a one-part
@@ -59,9 +46,9 @@ non-deterministic day, is **nearly complete** instead.
 | Area | Count |
 | --- | ---: |
 | Day slots in scope | 273 |
-| Solved on all accounts | 255 (93.4%) |
-| Partially complete (passes `github`, fails another account) | 8 |
-| Open on `github` | 10 |
+| Solved (all accounts) | 255 (93.4%) |
+| Partially complete (some accounts fail) | 8 |
+| Open (fails on the primary account) | 10 |
 | — Missing implementation | 5 |
 | — Does not finish | 2 |
 | — Part B unknown / unimplemented | 2 |
@@ -72,20 +59,20 @@ The 273 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 
 ## Per-year status
 
-| Year | Day slots | Solved on all | `github` | `google` | `twitter` | Completion | Status | Open / partial items |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| 2015 | 25 | 22 | 25 | 24 | 22 | 88% | 🟠 Partially complete | `18b` (google, twitter), `19` (twitter, does not finish), `20b` (twitter) |
-| 2016 | 25 | 23 | 25 | 24 | 23 | 92% | 🟠 Partially complete | `08b` (twitter), `14a` (google, twitter) |
-| 2017 | 25 | 24 | 25 | 24 | 24 | 96% | 🟠 Partially complete | `23b` (google, twitter) |
-| 2018 | 25 | 20 | 20 | 20 | 20 | 80% | ❌ Incomplete | `19` (does not finish), `21`, `22b`, `23b`, `24`; 3 example failures |
-| 2019 | 25 | 23 | 25 | 23 | 23 | 92% | 🟠 Partially complete | `17b`, `25a` (google, twitter) |
-| 2020 | 25 | 24 | 24 | 24 | 24 | 96% | 🟡 Nearly complete | `21b` flaky; failed google, twitter |
-| 2021 | 25 | 21 | 21 | 21 | 21 | 84% | ❌ Incomplete | `22` (does not finish), `23`, `24`, `25` |
-| 2022 | 25 | 25 | 25 | 25 | 25 | 100% | 🟡 Nearly complete | `22` example |
-| 2023 | 25 | 25 | 25 | 25 | 25 | 100% | 🟡 Nearly complete | `21` example |
-| 2024 | 25 | 25 | 25 | 25 | 25 | 100% | 🟡 Nearly complete | `24` example |
-| 2025 | 12 | 12 | 12 | 12 | 12 | 100% | 🟡 Nearly complete | `12` example |
-| 2026 | 11 | 11 | 11 | 11 | 11 | 100% of released | 🟢 In progress | Event ongoing |
+| Year | Day slots | Solved | Completion | Status | Open / partial items |
+| --- | ---: | ---: | ---: | --- | --- |
+| 2015 | 25 | 22 | 88% | 🟠 Partially complete | `18b`, `19` (does not finish), `20b` |
+| 2016 | 25 | 23 | 92% | 🟠 Partially complete | `08b`, `14a` |
+| 2017 | 25 | 24 | 96% | 🟠 Partially complete | `23b` |
+| 2018 | 25 | 20 | 80% | ❌ Incomplete | `19` (does not finish), `21`, `22b`, `23b`, `24`; 3 example failures |
+| 2019 | 25 | 23 | 92% | 🟠 Partially complete | `17b`, `25a` |
+| 2020 | 25 | 24 | 96% | 🟡 Nearly complete | `21b` flaky |
+| 2021 | 25 | 21 | 84% | ❌ Incomplete | `22` (does not finish), `23`, `24`, `25` |
+| 2022 | 25 | 25 | 100% | 🟡 Nearly complete | `22` example |
+| 2023 | 25 | 25 | 100% | 🟡 Nearly complete | `21` example |
+| 2024 | 25 | 25 | 100% | 🟡 Nearly complete | `24` example |
+| 2025 | 12 | 12 | 100% | 🟡 Nearly complete | `12` example |
+| 2026 | 11 | 11 | 100% of released | 🟢 In progress | Event ongoing |
 
 ### Complete years
 
@@ -95,12 +82,12 @@ No earlier year is complete under the all-account rule.
 
 ### Years still open
 
-- **2015** — `18b` fails on both alternates, `19` does not finish on twitter, and `20b` fails on twitter
-- **2016** — `08b` fails on twitter and `14a` fails on both alternates
-- **2017** — `23b` is hardcoded to the main input and fails on both alternates
+- **2015** — `18b` and `20b` fail on an alternate input, and `19` does not finish on one account
+- **2016** — `08b` and `14a` fail on alternate inputs
+- **2017** — `23b` is hardcoded to the main input
 - **2018** — day 19 does not finish, two days are missing, two part B answers are unverified, and three days have failing examples
-- **2019** — `17b` and `25a` fail on both alternate accounts
-- **2020** — part B of day 21 is non-deterministic; it failed on both alternates
+- **2019** — `17b` and `25a` fail on alternate inputs
+- **2020** — part B of day 21 is non-deterministic
 - **2021** — day 22 does not finish and three days are missing
 - **2022** — day 22 has a failing example
 - **2023** — day 21 has a failing example
@@ -119,8 +106,8 @@ No earlier year is complete under the all-account rule.
 
 ## Open or failing solutions
 
-These items are open or failing on the main account. Alternate-account-only
-failures are listed under [Partially complete solutions](#partially-complete-solutions).
+These items are open or failing on the primary account. Days that pass on some
+accounts but not all are listed under [Mixed account results](#mixed-account-results).
 
 | Day | Title | Part | State | Notes |
 | --- | --- | --- | --- | --- |
@@ -130,25 +117,27 @@ failures are listed under [Partially complete solutions](#partially-complete-sol
 | [2020/21](2020/21.py) | [Allergen Assessment](https://adventofcode.com/2020/day/21) | b | 🎲 Flaky | Part B passed on `github` in this run but failed 4 of 12 isolated runs with `KeyError`, and it failed on both alternate accounts in this snapshot (part B `None`); the source has a TODO saying it is non-deterministic |
 | [2021/22](2021/22.py) | [Reactor Reboot](https://adventofcode.com/2021/day/22) | both | ⏳ Does not finish | Did not finish under a 1 h guard in this run (nor in 2 h previously); examples pass |
 
-## Partially complete solutions
+## Mixed account results
 
-These days pass on the main account (`github`) but fail on at least one
-alternate account, so they are not counted as solved.
+These days pass on some accounts but not all, so they are not counted as solved.
+`✔` means both required parts were accepted; `✖ a` / `✖ b` identifies the failing
+part; `✖ timeout` means the solver did not finish.
 
-| Day | Title | Failed on | Part | Notes |
-| --- | --- | --- | --- | --- |
-| [2015/18](2015/18.py) | [Like a GIF For Your Yard](https://adventofcode.com/2015/day/18) | google, twitter | b | Part A passes. Part B returns `861`, rejected as too low. The stuck-corner rule is applied only after each step, not to the initial grid; the alternate input starts with three corners off, while the main input starts with all four on |
-| [2015/19](2015/19.py) | [Medicine for Rudolph](https://adventofcode.com/2015/day/19) | twitter | both | Hit the 120 s batch timeout and did not finish under a 1 h guard. Google finishes in 0.1 s, so the search order is input-dependent |
-| [2015/20](2015/20.py) | [Infinite Elves and Infinite Houses](https://adventofcode.com/2015/day/20) | twitter | b | Part A passes. Part B returns `718200`, rejected as too high. Each elf visits 49 houses instead of 50 because the range stops one short |
-| [2016/08](2016/08.py) | [Two-Factor Authentication](https://adventofcode.com/2016/day/8) | twitter | b | Part A passes. OCR returns `EFEFRFJ` instead of `EFEYKFRFIJ`; the alternate message uses glyphs missing from `aoc_utils/ocr.py`, so letters are dropped |
-| [2016/14](2016/14.py) | [One-Time Pad](https://adventofcode.com/2016/day/14) | google, twitter | a | Part A raises `StopIteration`: the search is capped at `range(22729)`, which is too short for the alternate salt. Part B computes `22045` but cannot be scored until part A is solved |
-| [2017/23](2017/23.py) | [Coprocessor Conflagration](https://adventofcode.com/2017/day/23) | google, twitter | b | Part B is hardcoded (`manually_decompiled_code(1)`), so it always returns the main account's `913` |
-| [2019/17](2019/17.py) | [Set and Forget](https://adventofcode.com/2019/day/17) | google, twitter | b | Part B hardcodes the starting direction (`WEST`) and manually tweaked compression; the alternate maps fail an assertion and return `None` |
-| [2019/25](2019/25.py) | [Cryostasis](https://adventofcode.com/2019/day/25) | google, twitter | a | The exploration path is hardcoded for the main input's ship layout, so the alternate programs return no answer |
+| Day | Title | `github` | `google` | `twitter` | Notes |
+| --- | --- | --- | --- | --- | --- |
+| [2015/18](2015/18.py) | [Like a GIF For Your Yard](https://adventofcode.com/2015/day/18) | ✔ | ✖ b | ✖ b | Part B returns `861`, rejected as too low. The stuck-corner rule is applied only after each step, not to the initial grid; the alternate input starts with three corners off, while the main input starts with all four on |
+| [2015/19](2015/19.py) | [Medicine for Rudolph](https://adventofcode.com/2015/day/19) | ✔ | ✔ | ✖ timeout | Hit the 120 s batch timeout and did not finish under a 1 h guard. Google finishes in 0.1 s, so the search order is input-dependent |
+| [2015/20](2015/20.py) | [Infinite Elves and Infinite Houses](https://adventofcode.com/2015/day/20) | ✔ | ✔ | ✖ b | Part B returns `718200`, rejected as too high. Each elf visits 49 houses instead of 50 because the range stops one short |
+| [2016/08](2016/08.py) | [Two-Factor Authentication](https://adventofcode.com/2016/day/8) | ✔ | ✔ | ✖ b | OCR returns `EFEFRFJ` instead of `EFEYKFRFIJ`; the alternate message uses glyphs missing from `aoc_utils/ocr.py`, so letters are dropped |
+| [2016/14](2016/14.py) | [One-Time Pad](https://adventofcode.com/2016/day/14) | ✔ | ✖ a | ✖ a | Part A raises `StopIteration`: the search is capped at `range(22729)`, which is too short for the alternate salt. Part B computes `22045` but cannot be scored until part A is solved |
+| [2017/23](2017/23.py) | [Coprocessor Conflagration](https://adventofcode.com/2017/day/23) | ✔ | ✖ b | ✖ b | Part B is hardcoded (`manually_decompiled_code(1)`), so it always returns the main account's `913` |
+| [2019/17](2019/17.py) | [Set and Forget](https://adventofcode.com/2019/day/17) | ✔ | ✖ b | ✖ b | Part B hardcodes the starting direction (`WEST`) and manually tweaked compression; the alternate maps fail an assertion and return `None` |
+| [2019/25](2019/25.py) | [Cryostasis](https://adventofcode.com/2019/day/25) | ✔ | ✖ a | ✖ a | The exploration path is hardcoded for the main input's ship layout, so the alternate programs return no answer |
 
 Some days do not have independent alternate inputs: AoC served the same input to
 `google` and `twitter` for `2015/18` and `2016/14`, and `google` shares the main
-input for `2016/08`. Those rows list the accounts whose input actually differs.
+input for `2016/08`. The columns reflect the inputs each account actually
+received.
 
 ## Optimization backlog
 
