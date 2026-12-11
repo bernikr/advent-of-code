@@ -46,8 +46,8 @@ non-deterministic day, is **nearly complete** instead.
 | Area | Count |
 | --- | ---: |
 | Day slots in scope | 273 |
-| Solved (all accounts) | 255 (93.4%) |
-| Partially complete (some accounts fail) | 8 |
+| Solved (all accounts) | 257 (94.1%) |
+| Partially complete (some accounts fail) | 6 |
 | Open (fails on the primary account) | 10 |
 | — Missing implementation | 5 |
 | — Does not finish | 2 |
@@ -61,8 +61,8 @@ The 273 day slots in this snapshot are 2015–2024 (250 days), 2025 (12 days), a
 
 | Year | Day slots | Solved | Completion | Status | Open / partial items |
 | --- | ---: | ---: | ---: | --- | --- |
-| 2015 | 25 | 22 | 88% | 🟠 Partially complete | `18b`, `19` (does not finish), `20b` |
-| 2016 | 25 | 23 | 92% | 🟠 Partially complete | `08b`, `14a` |
+| 2015 | 25 | 23 | 92% | 🟠 Partially complete | `19` (does not finish), `20b` |
+| 2016 | 25 | 24 | 96% | 🟠 Partially complete | `14a` |
 | 2017 | 25 | 24 | 96% | 🟠 Partially complete | `23b` |
 | 2018 | 25 | 20 | 80% | ❌ Incomplete | `19` (does not finish), `21`, `22b`, `23b`, `24`; 3 example failures |
 | 2019 | 25 | 23 | 92% | 🟠 Partially complete | `17b`, `25a` |
@@ -82,8 +82,8 @@ No earlier year is complete under the all-account rule.
 
 ### Years still open
 
-- **2015** — `18b` and `20b` fail on an alternate input, and `19` does not finish on one account
-- **2016** — `08b` and `14a` fail on alternate inputs
+- **2015** — `20b` fails on an alternate input, and `19` does not finish on one account
+- **2016** — `14a` fails on alternate inputs
 - **2017** — `23b` is hardcoded to the main input
 - **2018** — day 19 does not finish, two days are missing, two part B answers are unverified, and three days have failing examples
 - **2019** — `17b` and `25a` fail on alternate inputs
@@ -125,19 +125,16 @@ part; `✖ timeout` means the solver did not finish.
 
 | Day | Title | `github` | `google` | `twitter` | Notes |
 | --- | --- | --- | --- | --- | --- |
-| [2015/18](2015/18.py) | [Like a GIF For Your Yard](https://adventofcode.com/2015/day/18) | ✔ | ✖ b | ✖ b | Part B returns `861`, rejected as too low. The stuck-corner rule is applied only after each step, not to the initial grid; the alternate input starts with three corners off, while the main input starts with all four on |
 | [2015/19](2015/19.py) | [Medicine for Rudolph](https://adventofcode.com/2015/day/19) | ✔ | ✔ | ✖ timeout | Hit the 120 s batch timeout and did not finish under a 1 h guard. Google finishes in 0.1 s, so the search order is input-dependent |
 | [2015/20](2015/20.py) | [Infinite Elves and Infinite Houses](https://adventofcode.com/2015/day/20) | ✔ | ✔ | ✖ b | Part B returns `718200`, rejected as too high. Each elf visits 49 houses instead of 50 because the range stops one short |
-| [2016/08](2016/08.py) | [Two-Factor Authentication](https://adventofcode.com/2016/day/8) | ✔ | ✔ | ✖ b | OCR returns `EFEFRFJ` instead of `EFEYKFRFIJ`; the alternate message uses glyphs missing from `aoc_utils/ocr.py`, so letters are dropped |
 | [2016/14](2016/14.py) | [One-Time Pad](https://adventofcode.com/2016/day/14) | ✔ | ✖ a | ✖ a | Part A raises `StopIteration`: the search is capped at `range(22729)`, which is too short for the alternate salt. Part B computes `22045` but cannot be scored until part A is solved |
 | [2017/23](2017/23.py) | [Coprocessor Conflagration](https://adventofcode.com/2017/day/23) | ✔ | ✖ b | ✖ b | Part B is hardcoded (`manually_decompiled_code(1)`), so it always returns the main account's `913` |
 | [2019/17](2019/17.py) | [Set and Forget](https://adventofcode.com/2019/day/17) | ✔ | ✖ b | ✖ b | Part B hardcodes the starting direction (`WEST`) and manually tweaked compression; the alternate maps fail an assertion and return `None` |
 | [2019/25](2019/25.py) | [Cryostasis](https://adventofcode.com/2019/day/25) | ✔ | ✖ a | ✖ a | The exploration path is hardcoded for the main input's ship layout, so the alternate programs return no answer |
 
 Some days do not have independent alternate inputs: AoC served the same input to
-`google` and `twitter` for `2015/18` and `2016/14`, and `google` shares the main
-input for `2016/08`. The columns reflect the inputs each account actually
-received.
+`google` and `twitter` for `2016/14`. The columns reflect the inputs each account
+actually received.
 
 ## Optimization backlog
 
