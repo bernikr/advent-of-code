@@ -54,7 +54,7 @@ def part1(a):
 def part2(a):
     d = Display(6, 50)
     run_instructions(d, a)
-    return ocr({(x, y) for y, l in enumerate(str(d).splitlines()) for x, c in enumerate(l) if c == '#'})
+    return ocr({(x, y) for y, l in enumerate(str(d).splitlines()) for x, c in enumerate(l) if c == "#"}, 5)
 
 
 def solve(inp, ispart1):
